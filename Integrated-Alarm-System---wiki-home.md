@@ -4,4 +4,4 @@ The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) is
 
 The IAS source code is released under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
 
-Developer and user help will be offered in the wiki pages
+Developer and user help will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Integrated-Alarm-System---wiki-home).
