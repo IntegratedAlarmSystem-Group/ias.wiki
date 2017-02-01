@@ -6,5 +6,5 @@ The &brvbar;AS source code is released under the [LGPL](https://www.gnu.org/lice
 
 Developer and user help will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Integrated-Alarm-System---wiki-home):
 * Developer twiki pages
-    * ConfigurationDatabase
+    * [[Configuration database|ConfigurationDatabase]]
 * User twiki pgaes
