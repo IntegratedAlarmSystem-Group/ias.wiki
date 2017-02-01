@@ -1,0 +1,187 @@
+# Motivation 
+
+The configuration database stores configuration properties of the various items of the &brvbar;AS. At the present a RDB seems to suffice.  Browsing the web for free of charge RDB, it seems that oracle and postgres are the best alternatives (MySQL passed under Oracle' wings but the community now complains that it is too slow fixing bugs and inefficient while postgres is gaining momentum). I am personally in favor of postgres but considering that we already use oracle in ALMA, the latter could be the best choice. However note that the free version that Oracle distributes comes with  the [OTN license](http://www.oracle.com/technetwork/licenses/database-11g-express-license-459621.html) that has some limitation. 
+
+If it not too much work, a separation layer between the database and code would be great as this would allow to develop and run the CDB with postgres and deploy in operation with our licensed oracle database. Hibernate for mapping java objects to and from RDB seems the best option. Spring allow dependency-injection so it could be great to get configurations from RDB, test files and whatever else. Spring could also be useful for testing so spring+hibernate over text files (XML? Json? Comma-separated? I would not deal with XML complexity if possible) or a RDB seems the best option at the present. 
+
+There will be 2 areas in the server: 
+* Production: the database to use in operation 
+* Test: a database with the configuration for testing with some limitations to keep the tool easy 
+    * Only one test is executed at a time
+    * The test database is cleaned before running a test
+    * The test database is populated with the data provided by the user by means of text file in the test folder of the module to test
+    * Possibly the test database is cleaned when the test is over 
+
+Running the tests against a database instead of text files ensures that test follows the same pattern of the production system i.e. even reading/writing data in the configuration database. 
+
+# Tables 
+
+IAS 
+
+This table contains global IAS properties 
+
+    Name: (PK, String) 
+
+    Value: String 
+
+IASSUPERVISOR 
+
+This is needed if we want to allow to run more than one DASU in a single JVM. IN principle if we are happy with one DASU running as a single process we could simplify the deployment... 
+
+    ID: (PK, String) unique identifier 
+
+    Host: the Host to run the JVM process 
+
+ 
+
+DASU 
+
+The following fields needs to be stored for each DASU 
+
+    ID: (PK, String) unique identifier 
+
+    SUPERVISOR-ID: (FK, String) the ID of the IASSUPERVISOR to deploy the DASU 
+
+ASCE 
+
+The following fields need to be stored for each ASCE 
+
+    ID: (PK, String) unique identifier 
+
+    DASU-ID: (FK, String) the ID of the DASU to deploy this ASCE 
+
+    IN-IASIO-IDS: (list of FKs, Strings) list of IDS of the IASIOS in input 
+
+    OUT-IASIO-ID: (FK, String) the ID of the IASIO produced buy this ASCE 
+
+    TF-Class: (String) Name of the class implementing the TF 
+
+    PROPS: list of user defined properties in the form <name, value>  
+
+ 
+
+ASCEPROPS 
+
+The user defined properties for an ASCE allows to run the same TF on different contexts. 
+
+    ASCEID: (FK, String) the ID of  the ACS that owns this property 
+
+    Name: (string) The name of the property 
+
+    Value: (string) the value of the property. The type of this values must be translated by the ASCE when it reads the property. 
+
+Constraint: there can't be two entries for the same ACSEID that have the same Name 
+
+IASIO 
+
+    ID: (PK, String) the unique ID of the IASIO 
+
+    Type: (FK) one of the types recognized by the IAS core 
+
+    RefreshRate: (Integer, msec) the expected refresh rate of the IASIO 
+
+ 
+
+IASTYPES 
+
+    Type (PK, String): one entry for each recognized IAS type 
+
+ 
+
+GUI 
+
+A GUI helps editing the production database. The test database is always populated from the test files in the test folder of the module. 
+
+ 
+
+There should be 2 type of user 
+
+    Manager: read/write permission 
+
+    Operator: read only permission 
+
+To keep the project simple we hardcode the passwords and do not implement  a user login + a role even if it is a very nice-to-have feature to implement sooner or later. 
+
+ 
+
+The GUI shall allow to 
+
+    Add, remove, change IAS properties 
+
+    Add, remove, change, IASIOs 
+
+    Edit IASTypes (note that one type exist for each IASIO types defined in the code so this feature must be used carefully) 
+
+    Add, remove, change supervisors 
+
+    Create a new DASU deployed in a supervisor 
+
+    Re-deploy an existing DASU in other supervisor 
+
+    Create a ASCE deployed in an existing DASU; it shall have at least one input, the output and the TF 
+
+    Edit a ASCE and its properties 
+
+    Re-deploy an existing ASCE in other DASU 
+
+ 
+
+It is desirable to have some complex operation automatically supported 
+
+    Creation of duplicated ASCE (also DASU?) where the inputs and outputs have an incremental name as described in the architecture of the IAS. 
+
+    Export/import the entire database into a set of JSON files (as we do not implement any version control at the moment, we could easily use a CVS software for saving the json files for that purpose) 
+
+ 
+
+The GUI shall ensure the consistency of the data when not already provided by the database definition. 
+
+A consistency check at system startup is highly desirable as it catches errors before running the system introduced by errors while editing or manipulating the database through the command line instead of the provided GUI. 
+
+ A fail-fast policy should be put in place here. The same consistency check must be run while inserting data and before staring the system. If the consistency check results too slow for real-time editing, then the GUI could build a in-memory model of the database adding more coding complexity. Another option could be that of mirroring the database into an in-memory database like Redis just for the purpose of editing. 
+
+ 
+
+If not already provided by the database definition, the consistency check must as a minimum check 
+
+    That same DASU is not deployed into more than one supervisor 
+
+    The same ASCE is not deployed into more than one DASU 
+
+ 
+
+The consistency check run at IAS boot time issues warning in case of minor inconsistencies like for a example a DASU or an ASCE not deployed because in this case the output they produce will never be updated. In case we want to allow to have undeployed elements we could define special sink supervisor that never runs but even in this case the consistency should at least issue a info or debug log at startup. 
+
+ 
+
+CDB on JSON files 
+
+Configuration database on JSON files is foreseen for 
+
+    Testing purposes: a set of JSON files must be written in the test folder of a module 
+
+    Import/export of the content of the RDB CDB 
+
+ 
+
+As already said, as there is no version control of the content of the RDB CDB, a version control can be implemented by exporting the content of the CDB into JSON files and committing them into a VCS. 
+
+ 
+
+Before running a test, the JSON files are flushed into the RDB: tests read configuration data from RDB the same way the tool does in operation. Consistency check with a fails-safe policy is done while injecting JSON data into the RDB. 
+
+ 
+
+JSON files resemble the structure of the table we described upon and subject to change if we modify the tables. At a first glance: 
+
+    CDB/ias.json: array of properties for the ias in the form <name,value>* 
+
+    CDB/Supervisor/SupervisorID.json: an entry for the supervisor having as ID the name of the file (this implicitly avoid duplication as the files system does not allow 2 files with the same name in the folder). It contains at least the name of the host to deploy the supervisor 
+
+    CDB/DASU/DasuId.json: Each entry contains at least the name of the supervisor that runs the DASU 
+
+    CDB/ASCE/AsceId.json: one entry for each ASCE with the name of the files equal top the ID of the ASCE. It contains at least the ID of the DASU that runs the ASCE, the name of the TF class, the IDs of the IASIOs in input and the output. It might also contain a array of properties in the form <name, value>* 
+
+    CDB/IASIO/IASIO.json: a single file with all IASIOs: an array of <ID, type, refreshRate>* 
+
+ 
