@@ -15,76 +15,50 @@ There will be 2 areas in the server:
 Running the tests against a database instead of text files ensures that test follows the same pattern of the production system i.e. even reading/writing data in the configuration database. 
 
 # Tables 
-
-IAS 
+## IAS 
 
 This table contains global IAS properties 
+* Name: (PK, String) 
+* Value: String 
 
-    Name: (PK, String) 
+## IASSUPERVISOR 
 
-    Value: String 
+The supervisor is needed if we want to allow to run more than one DASU in a single JVM. In principle if we are happy with only one DASU running as a single process we could simplify the deployment. 
+* ID: (PK, String) unique identifier 
+* Host: the Host to run the JVM process 
 
-IASSUPERVISOR 
-
-This is needed if we want to allow to run more than one DASU in a single JVM. IN principle if we are happy with one DASU running as a single process we could simplify the deployment... 
-
-    ID: (PK, String) unique identifier 
-
-    Host: the Host to run the JVM process 
-
- 
-
-DASU 
+## DASU 
 
 The following fields needs to be stored for each DASU 
+* ID: (PK, String) unique identifier 
+* SUPERVISOR-ID: (FK, String) the ID of the IASSUPERVISOR to deploy the DASU 
 
-    ID: (PK, String) unique identifier 
-
-    SUPERVISOR-ID: (FK, String) the ID of the IASSUPERVISOR to deploy the DASU 
-
-ASCE 
+## ASCE 
 
 The following fields need to be stored for each ASCE 
-
-    ID: (PK, String) unique identifier 
-
-    DASU-ID: (FK, String) the ID of the DASU to deploy this ASCE 
-
-    IN-IASIO-IDS: (list of FKs, Strings) list of IDS of the IASIOS in input 
-
-    OUT-IASIO-ID: (FK, String) the ID of the IASIO produced buy this ASCE 
-
-    TF-Class: (String) Name of the class implementing the TF 
-
-    PROPS: list of user defined properties in the form <name, value>  
-
+* ID: (PK, String) unique identifier 
+* DASU-ID: (FK, String) the ID of the DASU to deploy this ASCE
+* IN-IASIO-IDS: (list of FKs, Strings) list of IDS of the IASIOS in input
+* OUT-IASIO-ID: (FK, String) the ID of the IASIO produced buy this ASCE
+* TF-Class: (String) Name of the class implementing the TF
+* PROPS: list of user defined properties in the form <name, value>  
  
-
-ASCEPROPS 
+## ASCEPROPS 
 
 The user defined properties for an ASCE allows to run the same TF on different contexts. 
+* ASCEID: (FK, String) the ID of  the ACS that owns this property
+* Name: (string) The name of the property
+* Value: (string) the value of the property. The type of this values must be translated by the ASCE when it reads the property. 
 
-    ASCEID: (FK, String) the ID of  the ACS that owns this property 
+_Constraint_: there can't be two entries for the same ACSEID that have the same Name 
 
-    Name: (string) The name of the property 
+## IASIO
+* ID: (PK, String) the unique ID of the IASIO
+* Type: (FK) one of the types recognized by the IAS core
+* RefreshRate: (Integer, msec) the expected refresh rate of the IASIO 
 
-    Value: (string) the value of the property. The type of this values must be translated by the ASCE when it reads the property. 
-
-Constraint: there can't be two entries for the same ACSEID that have the same Name 
-
-IASIO 
-
-    ID: (PK, String) the unique ID of the IASIO 
-
-    Type: (FK) one of the types recognized by the IAS core 
-
-    RefreshRate: (Integer, msec) the expected refresh rate of the IASIO 
-
- 
-
-IASTYPES 
-
-    Type (PK, String): one entry for each recognized IAS type 
+## IASTYPES 
+* Type (PK, String): one entry for each recognized IAS type 
 
  
 
