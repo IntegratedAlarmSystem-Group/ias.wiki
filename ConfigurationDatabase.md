@@ -60,102 +60,56 @@ _Constraint_: there can't be two entries for the same ACSEID that have the same 
 ## IASTYPES 
 * Type (PK, String): one entry for each recognized IAS type 
 
- 
-
-GUI 
+# GUI 
 
 A GUI helps editing the production database. The test database is always populated from the test files in the test folder of the module. 
 
- 
+There are 2 type of user
+* Manager: read/write permission
+* Operator: read only permission 
 
-There should be 2 type of user 
+To keep the project simple we hardcode the passwords and do not implement a user login + a role even if it is a very nice-to-have feature to implement sooner or later. 
 
-    Manager: read/write permission 
+The GUI shall allow to
+* Add, remove, change IAS properties
+* Add, remove, change, IASIOs
+* Edit IASTypes (note that one type exist for each IASIO types defined in the code so this feature must be used carefully) 
+* Add, remove, change supervisors
+* Create a new DASU deployed in a supervisor
+* Re-deploy an existing DASU in other supervisor
+* Create a ASCE deployed in an existing DASU; it shall have at least one input, the output and the TF
+* Edit a ASCE and its properties
+* Re-deploy an existing ASCE in other DASU 
 
-    Operator: read only permission 
-
-To keep the project simple we hardcode the passwords and do not implement  a user login + a role even if it is a very nice-to-have feature to implement sooner or later. 
-
- 
-
-The GUI shall allow to 
-
-    Add, remove, change IAS properties 
-
-    Add, remove, change, IASIOs 
-
-    Edit IASTypes (note that one type exist for each IASIO types defined in the code so this feature must be used carefully) 
-
-    Add, remove, change supervisors 
-
-    Create a new DASU deployed in a supervisor 
-
-    Re-deploy an existing DASU in other supervisor 
-
-    Create a ASCE deployed in an existing DASU; it shall have at least one input, the output and the TF 
-
-    Edit a ASCE and its properties 
-
-    Re-deploy an existing ASCE in other DASU 
-
- 
-
-It is desirable to have some complex operation automatically supported 
-
-    Creation of duplicated ASCE (also DASU?) where the inputs and outputs have an incremental name as described in the architecture of the IAS. 
-
-    Export/import the entire database into a set of JSON files (as we do not implement any version control at the moment, we could easily use a CVS software for saving the json files for that purpose) 
-
- 
+It is desirable to have some complex operation automatically supported:
+* Creation of duplicated ASCE (also DASU?) where the inputs and outputs have an incremental name as described in the architecture of the IAS.
+* Export/import the entire database into a set of JSON files (as we do not implement any version control at the moment, we could easily use a CVS software for saving the json files for that purpose) 
 
 The GUI shall ensure the consistency of the data when not already provided by the database definition. 
 
 A consistency check at system startup is highly desirable as it catches errors before running the system introduced by errors while editing or manipulating the database through the command line instead of the provided GUI. 
 
- A fail-fast policy should be put in place here. The same consistency check must be run while inserting data and before staring the system. If the consistency check results too slow for real-time editing, then the GUI could build a in-memory model of the database adding more coding complexity. Another option could be that of mirroring the database into an in-memory database like Redis just for the purpose of editing. 
+A fail-fast policy should be put in place here. The same consistency check must be run while inserting data and before staring the system. If the consistency check results too slow for real-time editing, then the GUI could build a in-memory model of the database adding more coding complexity. Another option could be that of mirroring the database into an in-memory database like Redis just for the purpose of editing.
 
- 
+If not already provided by the database definition, the consistency check must as a minimum check
+* That same DASU is not deployed into more than one supervisor
+* The same ASCE is not deployed into more than one DASU 
 
-If not already provided by the database definition, the consistency check must as a minimum check 
+The consistency check run at &brvbar;AS boot time issues warning in case of minor inconsistencies like for a example a DASU or an ASCE not deployed because in this case the output they produce will never be updated. In case we want to allow to have undeployed elements we could define a special sink supervisor that never runs but even in this case the consistency should at least issue a info or debug log at startup. 
 
-    That same DASU is not deployed into more than one supervisor 
+# CDB on JSON files 
 
-    The same ASCE is not deployed into more than one DASU 
+Configuration database on JSON files is foreseen for
+* Testing purposes: a set of JSON files must be written in the test folder of a module
+* Import/export of the content of the RDB CDB 
 
- 
-
-The consistency check run at IAS boot time issues warning in case of minor inconsistencies like for a example a DASU or an ASCE not deployed because in this case the output they produce will never be updated. In case we want to allow to have undeployed elements we could define special sink supervisor that never runs but even in this case the consistency should at least issue a info or debug log at startup. 
-
- 
-
-CDB on JSON files 
-
-Configuration database on JSON files is foreseen for 
-
-    Testing purposes: a set of JSON files must be written in the test folder of a module 
-
-    Import/export of the content of the RDB CDB 
-
- 
-
-As already said, as there is no version control of the content of the RDB CDB, a version control can be implemented by exporting the content of the CDB into JSON files and committing them into a VCS. 
-
- 
+As already said, as there is no version control of the content of the RDB CDB, a version control can be implemented by exporting the content of the CDB into JSON files and committing them into a [VCS](https://en.wikipedia.org/wiki/Version_control). 
 
 Before running a test, the JSON files are flushed into the RDB: tests read configuration data from RDB the same way the tool does in operation. Consistency check with a fails-safe policy is done while injecting JSON data into the RDB. 
 
- 
-
-JSON files resemble the structure of the table we described upon and subject to change if we modify the tables. At a first glance: 
-
-    CDB/ias.json: array of properties for the ias in the form <name,value>* 
-
-    CDB/Supervisor/SupervisorID.json: an entry for the supervisor having as ID the name of the file (this implicitly avoid duplication as the files system does not allow 2 files with the same name in the folder). It contains at least the name of the host to deploy the supervisor 
-
-    CDB/DASU/DasuId.json: Each entry contains at least the name of the supervisor that runs the DASU 
-
-    CDB/ASCE/AsceId.json: one entry for each ASCE with the name of the files equal top the ID of the ASCE. It contains at least the ID of the DASU that runs the ASCE, the name of the TF class, the IDs of the IASIOs in input and the output. It might also contain a array of properties in the form <name, value>* 
-
-    CDB/IASIO/IASIO.json: a single file with all IASIOs: an array of <ID, type, refreshRate>* 
-
- 
+JSON files resemble the structure of the table we described upon and subject to change if we modify the tables. At a first glance:
+* CDB/ias.json: array of properties for the ias in the form <name,value>*
+* CDB/Supervisor/SupervisorID.json: an entry for the supervisor having as ID the name of the file (this implicitly avoid duplication as the files system does not allow 2 files with the same name in the folder). It contains at least the name of the host to deploy the supervisor
+* CDB/DASU/DasuId.json: Each entry contains at least the name of the supervisor that runs the DASU
+* CDB/ASCE/AsceId.json: one entry for each ASCE with the name of the files equal top the ID of the ASCE. It contains at least the ID of the DASU that runs the ASCE, the name of the TF class, the IDs of the IASIOs in input and the output. It might also contain a array of properties in the form <name, value>*
+* CDB/IASIO/IASIO.json: a single file with all IASIOs: an array of <ID, type, refreshRate>*
