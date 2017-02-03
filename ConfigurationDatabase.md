@@ -54,6 +54,7 @@ _Constraint_: there can't be two entries for the same ACSEID that have the same 
 
 ## IASIO
 * ID: (PK, String) the unique ID of the IASIO
+* Tag: (String) human readable description of th emonitor point
 * Type: (FK) one of the types recognized by the IAS core
 * RefreshRate: (Integer, msec) the expected refresh rate of the IASIO 
 
