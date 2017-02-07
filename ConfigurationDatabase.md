@@ -19,19 +19,23 @@ Running the tests against a database instead of text files ensures that test fol
 
 This table contains global IAS properties 
 * Name: (PK, String) 
-* Value: String 
+* Value: String
+
+One of such property is the log level. Such log level will be used by all other components unless overridden locally i.e. a DASU logs at the minimum log level between the log level defined in the IAS and those defined in the DASU. 
 
 ## IASSUPERVISOR 
 
 The supervisor is needed if we want to allow to run more than one DASU in a single JVM. In principle if we are happy with only one DASU running as a single process we could simplify the deployment. 
 * ID: (PK, String) unique identifier 
-* Host: the Host to run the JVM process 
+* Host: the Host to run the JVM process
+* LOGLVL (FK, String): the log level
 
 ## DASU 
 
 The following fields needs to be stored for each DASU 
 * ID: (PK, String) unique identifier 
 * SUPERVISOR-ID: (FK, String) the ID of the IASSUPERVISOR to deploy the DASU 
+* LOGLVL (FK, String): the log level
 
 ## ASCE 
 
@@ -60,6 +64,9 @@ _Constraint_: there can't be two entries for the same ACSEID that have the same 
 
 ## IASTYPES 
 * Type (PK, String): one entry for each recognized IAS type 
+
+## LOGLEVELS
+* LEVEL (String): Possible log level
 
 # GUI 
 
