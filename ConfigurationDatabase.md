@@ -50,7 +50,7 @@ The following fields need to be stored for each ASCE
 ## ASCEPROPS 
 
 The user defined properties for an ASCE allows to run the same TF on different contexts. 
-* ASCEID: (FK, String) the ID of  the ACS that owns this property
+* ID: (FK, String) the ID of  the owner of the  property (it can b a IAS, a ASCE, a DASU...)
 * Name: (string) The name of the property
 * Value: (string) the value of the property. The type of this values must be translated by the ASCE when it reads the property. 
 
