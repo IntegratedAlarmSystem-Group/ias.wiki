@@ -17,11 +17,12 @@ Running the tests against a database instead of text files ensures that test fol
 # Tables 
 ## IAS 
 
-This table contains global IAS properties 
+This table contains global IAS properties
 * Name: (PK, String) 
 * Value: String
 
-One of such property is the log level. Such log level will be used by all other components unless overridden locally i.e. a DASU logs at the minimum log level between the log level defined in the IAS and those defined in the DASU. 
+One of such property is the log level. Such log level will be used by all other components unless overridden locally i.e. a DASU logs at the minimum log level between the log level defined in the IAS and those defined in the DASU.
+The log level defaults to WARN (reasonable in operations) 
 
 ## IASSUPERVISOR 
 
