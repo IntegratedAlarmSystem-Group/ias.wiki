@@ -1,1 +1,1 @@
-<IMG href="https://integratedalarmsystem-group.github.io/images/ias-logo.png"/>
+[<IMG src="https://integratedalarmsystem-group.github.io/images/ias-logo.png">](https://integratedalarmsystem-group.github.io/)
