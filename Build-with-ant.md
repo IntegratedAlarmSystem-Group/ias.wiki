@@ -59,3 +59,13 @@ Python scripts are installed in the `bin` folder while python modules are instal
 The `classes` folder contains `*.class` files generated while building the java and scala sources. They can be removed after the building because the classpath is generated from the jars in the `lib` folder only.
 
 `config` contains configuration files while `log` is used to save log files generated at run-time.
+
+## User provided `build.xml`
+
+The user provides a customized `build.xml` for ant in the `src` and `test` folders of the module. It must include the &brvbar;AS build script, `CommonAnt.xml`. That script is fully documented and we kindly suggest to go through its targets to fully understand the building process. The main concept is that all the source files that are in the `src` or `test` folder will be built and finally installed into `lib` and `bin`. At run time only the files in `lib` and `bin` will be used. Customization is done by setting ant properties:
+| Property name | Value | Effect | Example |
+| jarName | The name of the jar to build | Build the java and scala sources into the jar with the passed name | JarName=test.jar |
+
+
+
+
