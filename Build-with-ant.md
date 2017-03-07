@@ -1,4 +1,4 @@
-# Build system.
+# Build system
 
 `ant` is the tool used to build, &brvbar;AS provides a script to be used while writing of the `build.xml` files of each modules. The purpose of the script is, from one side, to shorten and simplify the build configuration of each module and from the other side, to ensure that all the builds and folders are consistent along the project.
 
@@ -69,6 +69,7 @@ The user provides a customized `build.xml` for ant in the `src` and `test` folde
 | jarName | The name of the jar to build | Build the java and scala sources into the jar with the passed name | JarName=test.jar |
 | exttools | Comma separated jars | Install the jars with the given names from `exttools` | exttools=tools.jar,log.jar |
 
-
-
-
+The ant targets are provided by the &brvbar;AS script: `build.xml` usually delegates its target to the ones in `CommonAnt.xml` providing a further customization if needed:
+* clean delegates to ias.clean
+* build delegates to ias.build
+* install delegates to ias.install
