@@ -4,6 +4,8 @@ The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) (&
 
 The &brvbar;AS source code is released under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
 
+To install and run the &brvbar;AS, read the [[installation howto|Build-and-run]].
+
 Developer and user help will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Integrated-Alarm-System---wiki-home):
 * Developer twiki pages
     * [[Configuration database|ConfigurationDatabase]]
