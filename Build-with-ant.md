@@ -48,7 +48,7 @@ The `resources` folder contains files to be added to the jar, like xml configura
 
 `build.xml` is the user provided script for the building. It basically is a customization of the build script provided by the &brvbar;AS.
 
-`test` folders contain source for testing and a configuration database to be used for testing.
+`test` folders contain source for testing and a [[configuration database|ConfigurationDatabase]] to be used for testing.
 
 `exttools` contains external tools and libraries to be instaled in th eintegration area. They are redistributable third-party jars like junit or slf4j.
 
