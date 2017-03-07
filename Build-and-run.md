@@ -1,6 +1,6 @@
-# How to build and run the IAS
+# How to build and run the &brvbar;AS
 
-This twiki pages explains how to install and run the IAS after you checkout the sources from the repository.
+This twiki pages explains how to install and run the &brvbar;AS after you checkout the sources from the repository.
 
 ## Prerequisites
 
