@@ -8,5 +8,6 @@ To install and run the &brvbar;AS, read the [[installation howto|Build-and-run]]
 
 Developer and user help will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Integrated-Alarm-System---wiki-home):
 * Developer twiki pages
+    * [[Build system|Build-with-ant]]
     * [[Configuration database|ConfigurationDatabase]]
 * User twiki pgaes
