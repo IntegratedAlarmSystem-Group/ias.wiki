@@ -73,3 +73,23 @@ The ant targets are provided by the &brvbar;AS script: `build.xml` usually deleg
 * clean delegates to ias.clean
 * build delegates to ias.build
 * install delegates to ias.install
+
+The following example shows the easiste case where on customization is needed, taken from the `BasicTypes` module:
+
+```xml
+<project name="BasicTypes" default="build" basedir=".">
+	
+	<property environment="env" />
+	<property name="iasRoot" value="${env.IAS_ROOT}" />
+	<include file="${iasRoot}/config/CommonAnt.xml" as="ias" />
+	
+	<property name="jarName" value="ias-basic-types.jar"/>
+	
+	<target name="clean" depends="ias.clean" />
+		
+	<target name="install" depends="ias.install" />
+	
+	<target name="build" depends="ias.build" />
+	
+</project>
+```
