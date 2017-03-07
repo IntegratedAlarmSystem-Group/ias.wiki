@@ -67,7 +67,7 @@ The user provides a customized `build.xml` for ant in the `src` and `test` folde
 | Property name | Value | Effect | Example |
 | ------------- | ----- | ------ | ------- |
 | jarName | The name of the jar to build | Build the java and scala sources into the jar with the passed name | JarName=test.jar |
-| exttools | Comma separated jars | Install the jars with the given names from `exttools` | exttools="scalactic_2.11-3.0.1.jar,scalatest_2.11-3.0.1.jar |
+| exttools | Comma separated jars | Install the jars with the given names from `exttools` | exttools=tools.jar,log.jar |
 
 
 
