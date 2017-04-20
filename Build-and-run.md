@@ -6,12 +6,16 @@ This twiki pages explains how to install and run the &brvbar;AS after you checko
 
 IAS is built on CentOS, v7.2 64bit, at the time of writing. We plan to upgrade the tools and the operating system until almost ready to deliver the tool in operation. At that time the operating system and the tools will be frozen in favour of stability.
 
+### Dependencies
+
 The following tools must be installed on the linux box:
 * ant
 * ant-contrib
 * java jdk (at the present we adopt [OpenJDk](http://openjdk.java.net/))
-* [scala](http://www.scala-lang.org/)
+* [scala](http://www.scala-lang.org/) v.2.12
 * python 2.7 is usually installed together with the operating system
+
+### Environment
 
 Some environment variable must be set to let the build succeed:
 - `JAVA_HOME`
