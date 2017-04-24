@@ -27,7 +27,7 @@ The plugin API transparently sends filtered monitor point values and alarms to t
 
 The configuration of a plugin consists at least of
 * the unique identifier of the plugin
-* the identifier, type, filter and sending time interval of each of the monitor point values and alarms it collects from the monitored system and send to the BSDB
+* the identifier, filter and sending time interval of each of the monitor point values and alarms it collects from the monitored system and send to the BSDB
 * the host and port to send the values to the BSDB
 
 All those values need to be send to the plugin API. For plugins collecting a few number of monitor point values they can be hardcoded but for more complex situation it is better to have the configuration saved somewhere and read at startup or when convenient for the implementation.
@@ -36,6 +36,21 @@ There are cases of plugins that cannot access the &brvbar;AS Configuraton DataBa
 A plugin that runs as a component of a monitored system generally stores its configuration the configuration database of the monitored system. For example, a ALMA Common Software (ACS) Component its configuration in the ACS configuration database.
 
 The &brvbar;AS plugin API allows the developer to hardcode the configuration or store it as his/her prefers. The only support provided by the plugin API is the reading of the configuration from a user provided JSON file.
+
+### Configuration in a JSON file
+
+The configuration can be passed to the &brvbar;AS plugin API with a single JSON files with the following format:
+* plugin ID: the unique ID of this plugin i.e. there is only one plugin in the &brvbar;AS with this ID
+* sink server host and port: the host and port to send monitor point values and alarms to i.e. the BSDB; they way the host and port will be finally used depends on the adopted framework, if any
+* an array of monitor point values and alarms read from the monitored system and forwarded to the &brvbar;AS; each values is composed of
+** unique ID of the value
+** time interval in msec: the value is sent to the &brvbar;AS on change or after this time interval elapses
+** the name of the filter to apply, if any; the API provides a set of predefined filters in the filters package
+*** options to the filter: a string of comma-separated options to pass as they are to the filter
+
+There is no need to specify the type of the value at this stage: it will be required later when converting the value into a IASIO the, in fact, contains the type of the value in the configuration. A type mismatch will be detected by reading the logs of the type converter; a mismatched value will be discarded by the converter and never sent to the 
+core.
+A type mismatch is detected by the plugin if the filter to apply is incompatible with the monitor point value for example trying to average a string.
 
 ## Notes for developers
 
