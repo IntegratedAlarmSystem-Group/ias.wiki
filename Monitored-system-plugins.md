@@ -16,3 +16,7 @@ To ease the work of the developer, the API allows the developer to push the moni
 
 A monitor point value or alarm, after being filtered, must sent to &brvbar;AS core on change or, if its values does not change, at the latest when a specified time interval elapses. The latter ensures that the source is still alive and the value up-to-date.
 
+Sending monitor point values and alarms to the &brvbar;AS happens in two times: monitor point values and alarms are initially sent to the BackSage DataBase (BSDB) and later on converted into a common data type (the Integrated Alarm System Input/Output, or IASIO) understood by the &brvbar;AS core. 
+The plugin API takes care of sending monitor point values and alarms to the BSDB while the convertion of such values into IASIOs is performed by other software tools.
+
+The plugin API transparently sends filtered monitor point values and alarms to the BSDB: no knowledge of low level details is requested to the developer. An abstraction layer allows to transparently change the implementation of the sending.
