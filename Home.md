@@ -10,4 +10,4 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 * Developer wiki pages
     * [[Build system and module structure|Build-with-ant]]
     * [[Configuration database|ConfigurationDatabase]]
-* User wiki pgaes
+* User wiki pages
