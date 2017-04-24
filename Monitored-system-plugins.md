@@ -40,3 +40,5 @@ The &brvbar;AS plugin API allows the developer to hardcode the configuration or 
 ## Notes for developers
 
 There is no need to build and install the whole &brvbar;AS to write plugin: the required jars can be taken from a &brvbar;AS build and added to the plugin classpath. This is to minimize the impact of plugins running as part of monitored software system. For the same reason, the plugin API is written entirely in java to not require a scala installation in the remote software system.
+
+The required jars include not only those implementing the plugin API but also those required by external tools. For example if the sending of data is done with the help of a middleware there could be the need to add to the java classpath of the plugin some third-party jars. This is the only place where a third-party dependency will be visible: changing the midllware will require to change the classpath but will not require to rebuild the plugin whose source code is independent of the middleware.
