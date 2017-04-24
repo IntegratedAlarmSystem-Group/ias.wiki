@@ -36,3 +36,7 @@ There are cases of plugins that cannot access the &brvbar;AS Configuraton DataBa
 A plugin that runs as a component of a monitored system generally stores its configuration the configuration database of the monitored system. For example, a ALMA Common Software (ACS) Component its configuration in the ACS configuration database.
 
 The &brvbar;AS plugin API allows the developer to hardcode the configuration or store it as his/her prefers. The only support provided by the plugin API is the reading of the configuration from a user provided JSON file.
+
+## Notes for developers
+
+There is no need to build and install the whole &brvbar;AS to write plugin: the required jars can be taken from a &brvbar;AS build and added to the plugin classpath. This is to minimize the impact of plugins running as part of monitored software system. For the same reason, the plugin API is written entirely in java to not require a scala installation in the remote software system.
