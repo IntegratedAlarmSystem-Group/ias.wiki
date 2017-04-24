@@ -52,6 +52,8 @@ There is no need to specify the type of the value at this stage: it will be requ
 core.
 A type mismatch is detected by the plugin if the filter to apply is incompatible with the monitor point value for example trying to average a string.
 
+Examples of valid and not valid JSON configuration files can be read from `plugin/test/resources/org/eso/iasplugin/config/test/jsonfiles`.
+
 ## Notes for developers
 
 There is no need to build and install the whole &brvbar;AS to write plugin: the required jars can be taken from a &brvbar;AS build and added to the plugin classpath. This is to minimize the impact of plugins running as part of monitored software system. For the same reason, the plugin API is written entirely in java to not require a scala installation in the remote software system.
