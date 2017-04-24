@@ -8,7 +8,7 @@ The &brvbar;AS provides an API, in the `plugin` module, to
 * filter monitor point values and alarms against noise
 * send the values to the &brvbar;AS core for processing
 
-Each plugin has its own unique identifier that allows the &brvbar;AS core to understand who is the producer of a given monitor point value or alarm.
+Each plugin has its own unique identifier that allows the &brvbar;AS core to understand who is the producer of a given monitor point value or alarm. The ID of the plugin must also be saved in the &brvbar;AS configuration database to let it know of the remote software system.
 
 ## Filtering values
 
@@ -35,4 +35,4 @@ All those values need to be send to the plugin API. For plugins collecting a few
 There are cases of plugins that cannot access the &brvbar;AS Configuraton DataBase (CDB) for example those that cannot access the network where the &brvbar;AS CDB runs so it does not make sense to provide a plugin configuration into the CDB.
 A plugin that runs as a component of a monitored system generally stores its configuration the configuration database of the monitored system. For example, a ALMA Common Software (ACS) Component its configuration in the ACS configuration database.
 
-The &brvbar;AS plugin API allows the developer to hardocode the configuration or store it as his/her prefers. The only support provided by the plugin API is the reading of the configuration from a user provided JSON file.
+The &brvbar;AS plugin API allows the developer to hardcode the configuration or store it as his/her prefers. The only support provided by the plugin API is the reading of the configuration from a user provided JSON file.
