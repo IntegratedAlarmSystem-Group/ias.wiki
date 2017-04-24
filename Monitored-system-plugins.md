@@ -8,6 +8,8 @@ The &brvbar;AS provides an API, in the `plugin` module, to
 * filter monitor point values and alarms against noise
 * send the values to the &brvbar;AS core for processing
 
+Each plugin has its own unique identifier that allows the &brvbar;AS core to understand who is the producer of a given monitor point value or alarm.
+
 ## Filtering values
 
 To ease the work of the developer, the API allows the developer to push the monitor point value or alarm when it is provided by the monitored system without cleaning for noise: the &brvbar;AS takes care of mitigating the noise by applying the user specified filter selected from a library of available filters.
@@ -17,6 +19,20 @@ To ease the work of the developer, the API allows the developer to push the moni
 A monitor point value or alarm, after being filtered, must sent to &brvbar;AS core on change or, if its values does not change, at the latest when a specified time interval elapses. The latter ensures that the source is still alive and the value up-to-date.
 
 Sending monitor point values and alarms to the &brvbar;AS happens in two times: monitor point values and alarms are initially sent to the BackSage DataBase (BSDB) and later on converted into a common data type (the Integrated Alarm System Input/Output, or IASIO) understood by the &brvbar;AS core. 
-The plugin API takes care of sending monitor point values and alarms to the BSDB while the convertion of such values into IASIOs is performed by other software tools.
+The plugin API takes care of sending monitor point values and alarms to the BSDB while the conversion of such values into IASIOs is performed by other software tools.
 
-The plugin API transparently sends filtered monitor point values and alarms to the BSDB: no knowledge of low level details is requested to the developer. An abstraction layer allows to transparently change the implementation of the sending.
+The plugin API transparently sends filtered monitor point values and alarms to the BSDB: no knowledge of low level details is requested to the developer. An abstraction layer allows to transparently change the implementation of the sending. The only requested piece of information that the developer must provide is the host and port to send data to but the way they will be used is out of his/her control.
+
+## Plugin configuration
+
+The configuration of a plugin consists at least of
+* the unique identifier of the plugin
+* the identifier, type, filter and sending time interval of each of the monitor point values and alarms it collects from the monitored system and send to the BSDB
+* the host and port to send the values to the BSDB
+
+All those values need to be send to the plugin API. For plugins collecting a few number of monitor point values they can be hardcoded but for more complex situation it is better to have the configuration saved somewhere and read at startup or when convenient for the implementation.
+
+There are cases of plugins that cannot access the &brvbar;AS Configuraton DataBase (CDB) for example those that cannot access the network where the &brvbar;AS CDB runs so it does not make sense to provide a plugin configuration into the CDB.
+A plugin that runs as a component of a monitored system generally stores its configuration the configuration database of the monitored system. For example, a ALMA Common Software (ACS) Component its configuration in the ACS configuration database.
+
+The &brvbar;AS plugin API allows the developer to hardocode the configuration or store it as his/her prefers. The only support provided by the plugin API is the reading of the configuration from a user provided JSON file.
