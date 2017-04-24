@@ -10,4 +10,5 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 * Developer wiki pages
     * [[Build system and module structure|Build-with-ant]]
     * [[Configuration database|ConfigurationDatabase]]
+    * [[Injecting monitor point values and alarms from the monitored systems|Monitored-system-plugins]]
 * User wiki pages
