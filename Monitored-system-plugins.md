@@ -60,6 +60,24 @@ There is no need to build and install the whole &brvbar;AS to write plugin: the 
 
 The required jars include not only those implementing the plugin API but also those required by external tools. For example if the sending of data is done with the help of a middleware there could be the need to add to the java classpath of the plugin some third-party jars. This is the only place where a third-party dependency will be visible: changing the midllware will require to change the classpath but will not require to rebuild the plugin whose source code is independent of the middleware.
 
+### Filtering
+
+The `plugin` module provides a set of filters in the `org.eso.ias.plugin.filter` package.
+If the user wants to use one of that filter, it must be passed at construction time or the name of the class (without the package) provided in the configuration file.
+
+Each filter implements the `Filter` interface and extends the `FilterBase` abstract class that provides useful methods to handle the history.
+
+Each time a new sample is submitted, it is added to the history and passed down to the implementation if it needs a customization.
+This filter is finally applied when the `apply` method is invoked and it returns the value together with a snapshot of the history, i.e. the samples, used to generate the new value. The history can be important for time based filtering i.e. those filters that for example averages the returned value from the sample received in a defined time interval.
+
+The final implementation of the filter, must take care of keep the size of the history under control: it cannot be done by the base class because it closely depends on the algorithm of the filter. But the base class provides methods to shorten the size of the history to a given number of samples or the most recent samples.
+
+We kindly suggest implementers of filters to look at the existing filters in the `org.eso.ias.plugin.filter` package at least to `FilterBase` and `NoneFilter` that is simplest filter in the library.
+
+#### NoneFilter
+If the user does not provide a filter to apply, the `NoneFilter` is used by default.
+This filter simply returns the last sample provided by the monitored system.
+
 ### Dependencies
 
 * [slf4j](https://www.slf4j.org/): the plugin logs messages with slf4j with no binding: the binding is left to the developer as it depends on the environment where the plugin runs
