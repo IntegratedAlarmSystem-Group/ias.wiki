@@ -72,7 +72,7 @@ This filter is finally applied when the `apply` method is invoked and it returns
 
 The final implementation of the filter, must take care of keep the size of the history under control: it cannot be done by the base class because it closely depends on the algorithm of the filter. But the base class provides methods to shorten the size of the history to a given number of samples or the most recent samples.
 
-We kindly suggest implementers of filters to look at the existing filters in the `org.eso.ias.plugin.filter` package at least to `FilterBase` and `NoneFilter` that is simplest filter in the library.
+We kindly suggest implementers of filters to look at the existing filters in the [org.eso.ias.plugin.filter](https://github.com/IntegratedAlarmSystem-Group/ias/tree/master/plugin/src/java/org/eso/ias/plugin/filter) package at least to `FilterBase` and `NoneFilter` that is simplest filter in the library.
 
 #### NoneFilter
 If the user does not provide a filter to apply, the `NoneFilter` is used by default.
