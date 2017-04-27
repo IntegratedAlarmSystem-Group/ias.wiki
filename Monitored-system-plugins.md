@@ -54,6 +54,19 @@ A type mismatch is detected by the plugin if the filter to apply is incompatible
 
 Examples of valid and not valid JSON configuration files can be read from `plugin/test/resources/org/eso/iasplugin/config/test/jsonfiles`.
 
+### Runtime configuration
+
+It is a developer task to retrieve the samples of monitor point and alarms from the monitored system and feed the plugin; it is a plugin task to get the filtered values and send them to the IAS core at the proper time interval.
+Internally the plugin sets a pool of threads for that.
+The number of threads in the pools is generated at startup depending on the number of available CPUs unless differently set in the `org.eso.ias.plugin.scheduledthread.poolsize` java property.
+
+The table summarize the available java properties for the plugin
+
+| Name | Type | Meaning |
+| ---- | ---- | ------- |
+| org.eso.ias.plugin.scheduledthread.poolsize | int >0 | The number of threads for getting and sending values to the IAS core |
+
+
 ## Notes for developers
 
 There is no need to build and install the whole &brvbar;AS to write plugin: the required jars can be taken from a &brvbar;AS build and added to the plugin classpath. This is to minimize the impact of plugins running as part of monitored software system. For the same reason, the plugin API is written entirely in java to not require a scala installation in the remote software system.
