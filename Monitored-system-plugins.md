@@ -94,12 +94,12 @@ This filter simply returns the last sample provided by the monitored system.
 ### Statistics
 
 If requested, the plugin collects and publishes statistics about submitted samples to ease the identification and fixing of problematic monitor points.
-We have seen in the past that misbehaving monitor points or algorithms to get values from the hardware or software components of the monitored systems, could cause instability. 
+We have seen in the past that misbehaving monitor points, or algorithms to get values from the hardware or software components of the monitored systems, could cause instability. 
 For example taking samples at an unreasonable rate could overload the CPU, the network.
-Filtering can for sure mitigate issues like that but ensuring to not overload the system or being able to catch th problematic monitor points is of great help.
+Filtering can for sure mitigate issues like that but ensuring to not overload the system or being able to catch the problematic monitor points is of great help.
 
 The plugin collects statistics and publish them in form of logs at a given time interval (10 minutes by default).
-
+A basic log is submitted at INFO level whenever the time interval elapses provided that the user did not disabled the collection of statistics.
 
 ### Dependencies
 
