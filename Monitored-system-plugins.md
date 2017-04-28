@@ -64,8 +64,8 @@ The table summarize the available java properties for the plugin
 
 | Name | Default | Type | Meaning |
 | ---- | ------- | ---- | ------- |
-| org.eso.ias.plugin.scheduledthread.poolsize | (#available processors)/2 | int >0 | The number of threads for getting and sending values to the IAS core |
-
+| `org.eso.ias.plugin.scheduledthread.poolsize` | (#available processors)/2 | int>0 | The number of threads for getting and sending values to the IAS core |
+| `org.eso.ias.plugin.stats.frequency` | 10 | int>=0 | The number of minutes to log statistics (0 disabled) |
 
 ## Notes for developers
 
