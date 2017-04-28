@@ -62,9 +62,9 @@ The number of threads in the pools is generated at startup depending on the numb
 
 The table summarize the available java properties for the plugin
 
-| Name | Type | Meaning |
-| ---- | ---- | ------- |
-| org.eso.ias.plugin.scheduledthread.poolsize | int >0 | The number of threads for getting and sending values to the IAS core |
+| Name | Default | Type | Meaning |
+| ---- | ------- | ---- | ------- |
+| org.eso.ias.plugin.scheduledthread.poolsize | (#available processors)/2 | int >0 | The number of threads for getting and sending values to the IAS core |
 
 
 ## Notes for developers
