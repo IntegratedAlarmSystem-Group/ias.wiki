@@ -27,9 +27,9 @@ If possible, and to reduce network traffic, the plugin collects monitor points a
 * plugin ID
 * timestamp when the message is published
 * list monitor point values and alarms each of which has the following fields
-** timestamp when the sample has been provided by the monitored system
-** timestamp when the samples have been submitted to the filter and the value to send to the IAS has been produced
-** the value (string) of the monitor point or value
+  * timestamp when the sample has been provided by the monitored system
+  * timestamp when the samples have been submitted to the filter and the value to send to the IAS has been produced
+  * the value (string) of the monitor point or value
 
 ## Plugin configuration
 
