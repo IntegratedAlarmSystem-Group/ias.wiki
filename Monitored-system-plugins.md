@@ -68,13 +68,13 @@ It is a developer task to retrieve the samples of monitor point and alarms from 
 Internally the plugin sets a pool of threads for that.
 The number of threads in the pools is generated at startup depending on the number of available CPUs unless differently set in the `org.eso.ias.plugin.scheduledthread.poolsize` java property.
 
-The table summarize the available java properties for the plugin
+The table summarize the available java properties for the plugin (`org.eso.ias.plugin` prefix omitted for readability):
 
 | Name | Default | Type | Meaning |
 | ---- | ------- | ---- | ------- |
-| `org.eso.ias.plugin.scheduledthread.poolsize` | (#available processors)/2 | int>0 | The number of threads for getting and sending values to the IAS core |
-| `org.eso.ias.plugin.stats.frequency` | 10 | int>=0 | The time interval in minutes to log statistics (0 disabled) |
-| `org.eso.ias.plugin.throttling` | 500 | 100<=int<=1000 | The throttling time (msec) to send monitor point values to the IAS |
+| `scheduledthread.poolsize` | (#available processors)/2 | int>0 | The number of threads for getting and sending values to the IAS core |
+| `plugin.stats.frequency` | 10 | int>=0 | The time interval in minutes to log statistics (0 disabled) |
+| `plugin.throttling` | 500 | 100<=int<=1000 | The throttling time (msec) to send monitor point values to the IAS |
 
 ## Notes for developers
 
