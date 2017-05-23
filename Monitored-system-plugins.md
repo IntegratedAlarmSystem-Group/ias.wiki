@@ -111,7 +111,7 @@ Filtering can for sure mitigate issues like that but ensuring to not overload th
 The plugin collects statistics and publish them in form of logs at a given time interval (10 minutes by default).
 A basic log is submitted at INFO level whenever the time interval elapses provided that the user did not disabled the collection of statistics. Such log shows the number of submitted updates in the elapsed time interval.
 
-More detailed statistics can be collected by setting the `stats.detailed` java property to `true`. In such a case, aside of the standard statistic message, the plugin logs another messages with the IDs of the must frequently updated monitor points together with the number of occurrences. The generation of detailed statistics can be computationally intensive and must be used carefully.
+More detailed statistics can be collected by setting the `stats.detailed` java property to `true`. In such a case, aside of the standard statistic message, the plugin logs another message with the IDs of the must frequently updated monitor points together with their number of occurrences. The generation of detailed statistics can be computationally intensive and must be used carefully.
 
 ### Dependencies
 
