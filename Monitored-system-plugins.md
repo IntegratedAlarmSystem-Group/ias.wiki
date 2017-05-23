@@ -74,6 +74,7 @@ The table summarize the available java properties for the plugin (`org.eso.ias.p
 | ---- | ------- | ---- | ------- |
 | `scheduledthread.poolsize` | (#available processors)/2 | int>0 | The number of threads for getting and sending values to the IAS core |
 | `stats.frequency` | 10 | int>=0 | The time interval in minutes to log statistics (0 disabled) |
+| `stats.detailed`| `false` | boolean | If `true`enables the generation of detailed statistics |
 | `throttling` | 500 | 100<=int<=1000 | The throttling time (msec) to send monitor point values to the IAS |
 
 ## Notes for developers
