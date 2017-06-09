@@ -78,7 +78,7 @@ The table summarize the available java properties for the plugin (`org.eso.ias.p
 | `stats.frequency` | 10 | int>=0 | The time interval in minutes to log statistics (0 disabled) |
 | `stats.detailed`| `false` | boolean | If `true`enables the generation of detailed statistics |
 | `throttling` | 500 | 100<=int<=1000 | The throttling time (msec) to send monitor point values to the IAS |
-| `buffersize` | `Integer.MAX_VALUE` | int>=0 | The max number of monitor point values to buffer in the throttling; 0 means unlimited |
+| `buffersize` | `Integer.MAX_VALUE` | int>0 | The max number of monitor point values to buffer in the throttling time interval |
 
 ## Notes for developers
 
