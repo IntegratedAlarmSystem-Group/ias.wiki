@@ -23,7 +23,9 @@ The plugin API takes care of sending monitor point values and alarms to the BSDB
 
 The plugin API transparently sends filtered monitor point values and alarms to the BSDB: no knowledge of low level details is requested to the developer. An abstraction layer allows to transparently change the implementation of the sending. The only requested piece of information that the developer must provide is the host and port to send data to but the way they will be used is out of his/her control.
 
-If possible, and to reduce network traffic, the plugin collects monitor points and sends them in bounce instead of sending one by one. Monitor points and alarms read from the monitored system and filtered for noise reduction are sent as strings. Each message is composed of the following fields:
+If possible, and to reduce network traffic, the plugin collects monitor points and sends them in bounce instead of sending one by one. The sending is triggered at definite time intervals or when the max number of items in the buffer is reached. However, note that depending on the adopted message passing framework, the buffering can be done by framework itself.
+
+Monitor points and alarms read from the monitored system and filtered for noise reduction are sent as strings. Each message is composed of the following fields:
 * plugin ID
 * timestamp when the message is published
 * list of monitor point values and alarms produced by the monitored system each of which has the following fields
