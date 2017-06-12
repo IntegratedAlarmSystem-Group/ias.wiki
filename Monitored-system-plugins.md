@@ -23,7 +23,7 @@ The plugin API takes care of sending monitor point values and alarms to the BSDB
 
 The plugin API transparently sends filtered monitor point values and alarms to the BSDB: no knowledge of low level details is requested to the developer. An abstraction layer allows to transparently change the implementation of the sending. The only requested piece of information that the developer must provide is the host and port to send data to but the way they will be used is out of his/her control.
 
-If possible, and to reduce network traffic, the plugin collects monitor points and sends them in bounce instead of sending one by one. The sending is triggered at definite time intervals or when the max number of items in the buffer is reached. However, note that depending on the adopted message passing framework, the buffering can be done by framework itself.
+The plugin collects the monitor point values collected during a time interval (the throttling time): if the value of a monitor point is refreshed during the throttling time, only the last value will be sent to the core of the &brvbar;AS. The sending is triggered at definite time intervals or when the max number of items in the buffer is reached. However, note that depending on the adopted message passing framework, the buffering can be done by framework itself so the collected monitor point values can be sent one by one or all in one single message: the former allows to take advantage of the buffering offered by the framework.
 
 Monitor points and alarms read from the monitored system and filtered for noise reduction are sent as strings. Each message is composed of the following fields:
 * plugin ID
@@ -103,6 +103,12 @@ We kindly suggest implementers of filters to look at the existing filters in the
 #### NoneFilter
 If the user does not provide a filter to apply, the `NoneFilter` is used by default.
 This filter simply returns the last sample provided by the monitored system.
+
+### Publishing monitor point values
+
+The plugin provides a buffered and unbuffered version of the publishers. In this context the buffering means that more monitor point values are encapsulated in one single message instead of being sent one by one. The latter implies more network messages but allow to take advantage of the buffering and optimization of the adopted framework.
+
+The plugin provide the following publishers, the choice to which one to use is left to developer by dependency injection (i.e. switching from one publisher to another does not require changes in the plugin source cose):
 
 ### Statistics
 
