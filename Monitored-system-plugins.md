@@ -39,6 +39,7 @@ The configuration of a plugin consists at least of
 * the unique identifier of the plugin
 * the identifier, filter and sending time interval of each of the monitor point values and alarms it collects from the monitored system and send to the BSDB
 * the host and port to send the values to the BSDB
+* a user defined set of properties in the form key,value
 
 All those values need to be send to the plugin API. For plugins collecting a few number of monitor point values they can be hardcoded but for more complex situation it is better to have the configuration saved somewhere and read at startup or when convenient for the implementation.
 
@@ -52,6 +53,7 @@ The &brvbar;AS plugin API allows the developer to hardcode the configuration or 
 The configuration can be passed to the &brvbar;AS plugin API with a single JSON files with the following format:
 * plugin ID: the unique ID of this plugin i.e. there is only one plugin in the &brvbar;AS with this ID
 * sink server host and port: the host and port to send monitor point values and alarms to i.e. the BSDB; they way the host and port will be finally used depends on the adopted framework, if any
+* an array of user defined properties composed of key and value
 * an array of monitor point values and alarms read from the monitored system and forwarded to the &brvbar;AS; each values is composed of
 ** unique ID of the value
 ** time interval in msec: the value is sent to the &brvbar;AS on change or after this time interval elapses
