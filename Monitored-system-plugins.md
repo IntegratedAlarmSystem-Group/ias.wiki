@@ -142,10 +142,10 @@ The `KafkaPublisher` accepts the following additional properties from the JSON c
 | org.eso.ias.plugin.kafka.partition || int>0 | The partition of the kafka topic |
 
 The publisher gets the values of the kafka configuration properties in the following order:
-1 java properties in the command line
-1 properties from the plugin JSON configuration file
-1 the configuration file whose name is passed in the command line, if present
-1 the default configuration file
+1. java properties in the command line
+1. properties from the plugin JSON configuration file
+1. the configuration file whose name is passed in the command line, if present
+1. the default configuration file
 
 The number of the partition is required: _ensure to assign to each plugin a different partition in the deployment_.
 
