@@ -136,6 +136,13 @@ The `KafkaPublisher` accepts the following additional properties
 | Name | Default | Type | Meaning |
 | ---- | ------- | ---- | ------- |
 | org.eso.ias.plugin.kafka.config | | String | The path to the configuration file |
+| org.eso.ias.plugin.kafka.partition | 0 | Integer | The partition of the kafka topic |
+
+The publisher gets the values of the kafka configuration properties in the following order:
+1 java property in the command line
+1 the configuration file whose name is passed in the command line, if present
+1 the default configuration file
+
 ### Statistics
 
 If requested, the plugin collects and publishes statistics about submitted samples to ease the identification and fixing of problematic monitor points.
