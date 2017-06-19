@@ -139,7 +139,7 @@ The `KafkaPublisher` accepts the following additional properties from the JSON c
 | Name | Default | Type | Meaning |
 | ---- | ------- | ---- | ------- |
 | org.eso.ias.plugin.kafka.config || String | The path to the configuration file |
-| org.eso.ias.plugin.kafka.partition || Integer | The partition of the kafka topic |
+| org.eso.ias.plugin.kafka.partition || int>0 | The partition of the kafka topic |
 
 The publisher gets the values of the kafka configuration properties in the following order:
 1 java properties in the command line
