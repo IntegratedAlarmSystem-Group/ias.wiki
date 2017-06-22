@@ -112,7 +112,7 @@ This filter simply returns the last sample provided by the monitored system.
 
 The plugin provides a buffered and unbuffered version of the publishers. In this context the buffering means that more monitor point values are encapsulated in one single message instead of being sent one by one. The latter implies more network messages but allow to take advantage of the buffering and optimization of the adopted framework.
 
-The plugin provide the following publishers, the choice to which one to use is left to developer by dependency injection (i.e. switching from one publisher to another does not require changes in the plugin source code):
+The plugin provide the following publishers, the choice to which one to use is left to developer by dependency injection in the constructor (i.e. switching from one publisher to another does not require changes in the plugin source code):
 * Listener: monitor point values to be published are sent to a listener
 * FilePublisher: write monitor points on file
 * JsonFilePublisher: write monitor points on a JSON file
