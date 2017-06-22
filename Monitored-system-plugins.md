@@ -164,5 +164,4 @@ More detailed statistics can be collected by setting the `stats.detailed` java p
 ### Dependencies
 
 * [slf4j](https://www.slf4j.org/): the plugin logs messages with slf4j with no binding: the binding is left to the developer as it depends on the environment where the plugin runs.
-* [guice](https://github.com/google/guice): Google Guice is needed for dependency injection.
 * [jackson2](https://www.mkyong.com/java/jackson-2-convert-java-object-to-from-json/): to convert from JSON to java pojos and vice-versa
