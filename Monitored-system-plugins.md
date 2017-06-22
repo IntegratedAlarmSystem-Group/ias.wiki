@@ -171,7 +171,7 @@ More detailed statistics can be collected by setting the `stats.detailed` java p
 The test folder of the `plugin`module contains a simple example in the `org.eso.ias.plugin.test.example`package.
 The example shows how to use the plugin API to create a plugin that interfaces to a remote monitored system and publishes the monitor point values to the core of the IAS.
 
-The example simulates a dumb simple weather station with 5 monitor points:
+The example simulates a fantasy weather station with 5 monitor points:
 * Temperature
 * WindDirection
 * WindSpeed
