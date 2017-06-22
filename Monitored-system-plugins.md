@@ -194,4 +194,6 @@ In general, the refresh time must be lower then the refresh rate of the value in
 This example shows how to develop such a plugin against a simulated weather station that represents our monitored control system. 
 In real case, the developer of the plugin must access the monitor points with the API provided by the monitored control system that can range for a socket, REST API, a databse, a file system and so on.
 
-To show what is effectively sent to the core of the &brvbar;AS, the plugin publishes the values of the monitored points in a JSON file, the MonitorPointSender passed in the constructor of the Plugin. 
+To show what is effectively sent to the core of the &brvbar;AS, the plugin publishes the values of the monitored points in a JSON file, the MonitorPointSender passed in the constructor of the Plugin.
+
+We kindly suggest to read all the javadoc and the comments of the sources because not all the informations provided there are reported here.
