@@ -190,3 +190,8 @@ The core of the &brvbar;AS requires each value to be refreshed often for 2 reaso
 The sending of the values to the core of the &brvbar;AS is done automatically by the plugin API: the user needs only to send new values when the monitored system produces them. 
 For example, if the humidity is updated by the hardware device at a rate of once per minute, the developer provides such value once per minute to the plugin API but the same value will be sent many times to the core of the &brvbar;AS as specified by the Humidity `refreshTime`.
 In general, the refresh time must be lower then the refresh rate of the value in the monitored system.
+
+This example shows how to develop such a plugin against a simulated weather station that represents our monitored control system. 
+In real case, the developer of the plugin must access the monitor points with the API provided by the monitored control system that can range for a socket, REST API, a databse, a file system and so on.
+
+To show what is effectively sent to the core of the &brvbar;AS, the plugin publishes the values of the monitored points in a JSON file, the MonitorPointSender passed in the constructor of the Plugin. 
