@@ -11,4 +11,8 @@ For that reason, initially there is only one kafka broker.
 ## Ingestion of monitor point values produced by plugins
 
 [Plugins](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Monitored-system-plugins) collect monitor point values from the monitored control software and send them to the core off the ¦AS.
+
+All the plugins publish monitor point values and alarms red from the monitored software system in a single topic named **PluginsKTopic.**. 
+The partition can be configured by setting a java property; if not defined the unique ID, set as key of the record will be used by kafka to assign a records to partitions.
+
 The receivers convert the monitor point values and alarms into IASIOs that will be elaborated by the core of the alarm system.
