@@ -4,7 +4,7 @@ This twiki pages explains how to install and run the &brvbar;AS after you checko
 
 ## Prerequisites
 
-IAS is built on CentOS, v7.2 64bit, at the time of writing. We plan to upgrade the tools and the operating system until almost ready to deliver the tool in operation. At that time the operating system and the tools will be frozen in favour of stability.
+IAS is built on CentOS, v7.3 64bit, at the time of writing. We plan to upgrade the tools and the operating system until almost ready to deliver the tool in operation. At that time the operating system and the tools will be frozen in favour of stability.
 
 ### Dependencies
 
@@ -14,6 +14,8 @@ The following tools must be installed on the linux box:
 * java jdk (at the present we adopt [OpenJDk](http://openjdk.java.net/))
 * [scala](http://www.scala-lang.org/) v.2.12
 * python 2.7 is usually installed together with the operating system
+* [zookeeper](https://zookeeper.apache.org/) 
+* [kafka](https://kafka.apache.org/)
 
 ### Environment
 
