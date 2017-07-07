@@ -9,7 +9,7 @@ To install and run the &brvbar;AS, read the [[installation howto|Build-and-run]]
 Developer and user help will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki):
 * [Java API](https://integratedalarmsystem-group.github.io/apidocs/java/index.html) documentation
 * [Scala API](https://integratedalarmsystem-group.github.io/apidocs/scala/index.html) documentation
-* [Python API]() documentation 
+* [Python API](https://integratedalarmsystem-group.github.io/apidocs/python) documentation 
 * Developer wiki pages
     * [[Build system and module structure|Build-with-ant]]
     * [[Configuration database|ConfigurationDatabase]]
