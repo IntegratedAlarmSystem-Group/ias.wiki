@@ -1,7 +1,7 @@
 # Raw type converter
 
-Raw monitor points and alarms retrieved by heterogeneous monitored systems needs to be converter in the proper &brvbar;AS data type to be processed by the core.
-Converters are simple workers with a loop that repeats the same sequence of actions:
+Raw monitor points and alarms retrieved by heterogeneous monitored systems needs to be converted in the proper &brvbar;AS data type to be processed by the core.
+Converters are stand alone software tools that consists of a loop that repeats the same sequence of actions:
 * read a value received from one plugin
 * covert the value in the proper &brvbar;AS data type
 * inject the value in the core for processing
