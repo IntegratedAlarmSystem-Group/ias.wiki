@@ -14,6 +14,6 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Build system and module structure|Build-with-ant]]
     * [[Configuration database|ConfigurationDatabase]]
     * [[Injecting monitor point values and alarms from the monitored systems|Monitored-system-plugins]]
-    * [[Covert raw monitor point and values in &brvbar;AS data type][Raw-type-converter]]
+    * [[Covert raw monitor point and values in &brvbar;AS data type|Raw-type-converter]]
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
