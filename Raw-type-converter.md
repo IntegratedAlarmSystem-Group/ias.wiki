@@ -5,3 +5,5 @@ Converters are simple workers with a loop that repeats the same sequence of acti
 * read a value received from one plugin
 * covert the value in the proper &brvbar;AS data type
 * inject the value in the core for processing
+
+The conversion phase needs to get, from the configuration database, the type of the data to convert from its identifier.
