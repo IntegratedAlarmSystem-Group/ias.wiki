@@ -1,0 +1,7 @@
+# Raw type converter
+
+Raw monitor points and alarms retrieved by heterogeneous monitored systems needs to be converter in the proper IAS data type to be processed by the core.
+Converters are simple workers with a loop that repeats the same sequence of actions:
+* read a value received from one plugin
+* covert the value in the proper IAS data type
+* inject the value in the core for processing
