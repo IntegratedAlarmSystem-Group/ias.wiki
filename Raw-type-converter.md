@@ -9,7 +9,7 @@ Converters are stand alone software tools that consists of a loop that repeats t
 The conversion phase needs to get, from the configuration database, the type of the data to convert from its identifier.
 
 In the actual implementation, the converter reads from the CDB and keeps in memory the configuration of all the IASIOs. 
-However, for each IASIO it saves in the cache only the fields it need fro the conversion.
+However, for each IASIO it saves in the cache only the fields it need for the conversion.
 This implementation could not be optimal depending on the number of IASIOs in the CDB, in that case we will need to implement some strategy to save memory.
 
 The object to get raw data from plugins, teh one to read the CDB and the one to feed the IASIO to the core of the alarm system are injectd at startup: dependency injection (DI) is handled by [spring](https://spring.io/) with annotations.
