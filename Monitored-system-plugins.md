@@ -10,6 +10,12 @@ The &brvbar;AS provides an API, in the `plugin` module, to
 
 Each plugin has its own unique identifier that allows the &brvbar;AS core to understand who is the producer of a given monitor point value or alarm. The ID of the plugin must also be saved in the &brvbar;AS configuration database to let it know of the remote software system.
 
+## Supported data type
+
+The plugins support all the primitive data types plus the alarm (with the `AlarmSample` java class).
+
+Support for complex data type like user defined objects or arrays of primtives is not yet supported (@see [Issue18](https://github.com/IntegratedAlarmSystem-Group/ias/issues/18))
+
 ## Filtering values
 
 To ease the work of the developer, the API allows the developer to push the monitor point value or alarm when it is provided by the monitored system without cleaning for noise: the &brvbar;AS takes care of mitigating the noise by applying the user specified filter selected from a library of available filters.
