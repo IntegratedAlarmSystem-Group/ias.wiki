@@ -33,6 +33,7 @@ The plugin collects the monitor point values collected during a time interval (t
 
 Monitor points and alarms read from the monitored system and filtered for noise reduction are sent as strings. Each message is composed of the following fields:
 * plugin ID
+* monitored system ID
 * timestamp when the message is published
 * list of monitor point values and alarms produced by the monitored system each of which has the following fields
   * timestamp when the sample has been provided by the monitored system
@@ -43,6 +44,7 @@ Monitor points and alarms read from the monitored system and filtered for noise 
 
 The configuration of a plugin consists at least of
 * the unique identifier of the plugin
+* the identifier of the monitored system
 * the identifier, filter and sending time interval of each of the monitor point values and alarms it collects from the monitored system and send to the BSDB
 * the host and port to send the values to the BSDB
 * a user defined set of properties in the form key,value
