@@ -1,5 +1,7 @@
 # Integrated Alarm System
 
+## General information
+
 The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) (&brvbar;AS)is an open source project developed at the [European Southern Observatory](http://www/eso.org) for the [Atacama Large Millimiter/submillimiter Array](http://www.almaobservatory.org/).
 
 The &brvbar;AS source code is released under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
@@ -17,3 +19,13 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Covert raw monitor point and values in &brvbar;AS data type|Raw-type-converter]]
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
+
+------
+## Project development and progress
+
+This wiki page describes the actual git branching schema and the purpose of each branch.
+
+# Minutes of meetings
+
+* Videocon 07 Sept. 2017
+
