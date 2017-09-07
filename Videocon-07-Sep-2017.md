@@ -1,1 +1,34 @@
-# Minutes
+# 2017-09-7 Weekly Meeting
+
+## Participants:
+- Alessandro Caproni (ESO)
+- Maximiliano Olivares (Inria Chile)
+- Jazmine Maldonado (Inria Chile)
+- Sebastián Fehlandt(Inria Chile)
+
+## Summary of discussed topics:
+- Repository and development environment configuration
+- Some tests (e.g. Cdb tests) require Oracle Express to be run -> proposal to change to MySQL
+- InOut.scala is transformed into a IASValue.java by the Converter
+- Validity:
+  - Reliable: the alarm is still working ok
+  - Unreliable: the alarms is not working properly, e.g. value way out of range or exceeded timeout
+- Discusssed Operational Modes and what each of them mean
+- Values runningID contain at their ends an identifier of the device that triggers the alarm. This identifier is unique and should be used to map to the real device representation for GUI purposes
+
+## Conclusions and Decisions:
+### Core:
+- Validity property is lost when converting InOut.scala to IASValue.java
+- Alessandro is working on a test that mocks Plugin messages, in order to test the whole architecture upwards
+
+### UI:
+- Webserver for GUIs should listen to the Kafka queue and expect instances of IASValue<T> objects in JSON format
+- Webserver should check validity after an amount of time defined by the specific alarm timeout
+- Webserver must be fast, if we need a DB, we should use one in memory (e.g. Redis)
+- Only Operator on duty should be able to Acknowledge an alarm
+- Every operator should shelve the alarms by their own and only for themselves
+- Inria team will either extend the configuration database or create a new one to define the graphical display of monitoring points in the GUIs
+
+### Short-term Tasks:
+- Inria team will create this wiki page and git branching wiki page
+- Alessandro will create issue: Add validity to the IASValue
