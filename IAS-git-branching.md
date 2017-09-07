@@ -8,5 +8,5 @@ We adopt the **Git Flow** [branching model](http://nvie.com/posts/a-successful-g
 * the **hotfix** or **bugfix** branches are used to work on hotfixes and bugfixes respectively. Once finished they are merged to BOTH *develop* and *master*
 * the **release** branches are used to make final adjustments when putting code in production, from *develop* branch to *master* branch
 
-## Git Flow:
+## git flow tool:
 In order to facilitate this, we use the [git flow](https://github.com/nvie/gitflow) tool. To understand how to use git flow (a.k.a the workflow of git flow) check the [cheatsheet](https://danielkummer.github.io/git-flow-cheatsheet/) created by Daniel Kummer
