@@ -25,7 +25,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 
 This wiki page describes the actual git branching schema and the purpose of each branch.
 
-# Minutes of meetings
+### Minutes of meetings
 
 * Videocon 07 Sept. 2017
 
