@@ -25,6 +25,8 @@
 
 ### UI:
 - Webserver for GUIs should listen to the Kafka queue and expect instances of IASValue<T> objects in JSON format
+   * **Ale**: the web server consumes instances of [IASValue](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/BasicTypes/src/java/org/eso/ias/prototype/input/java/IASValue.java) from the IASIO queue in the same way the ASCEs do. The same library to be developed for ACSE will be used iby the web server that will not get directly a string but a java object. If really needed we can let the library ofeer to the listener a RAW JSON string.
+   * We use [jakson2](https://www.mkyong.com/java/jackson-2-convert-java-object-to-from-json/) for marshallin/unmarshalling java objects into JSON
 - Webserver should check validity after an amount of time defined by the specific alarm timeout
 - Webserver must be fast, if we need a DB, we should use one in memory (e.g. Redis)
 - Only Operator on duty should be able to Acknowledge an alarm
