@@ -25,13 +25,19 @@
 
 ### UI:
 - Webserver for GUIs should listen to the Kafka queue and expect instances of IASValue<T> objects in JSON format
-   * **Ale**: the web server consumes instances of [IASValue](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/BasicTypes/src/java/org/eso/ias/prototype/input/java/IASValue.java) from the IASIO queue in the same way the ASCEs do. The same library to be developed for ACSE will be used iby the web server that will not get directly a string but a java object. If really needed we can let the library ofeer to the listener a RAW JSON string.
-   * We use [jakson2](https://www.mkyong.com/java/jackson-2-convert-java-object-to-from-json/) for marshallin/unmarshalling java objects into JSON
+   * **Ale**: the web server consumes instances of [IASValue](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/BasicTypes/src/java/org/eso/ias/prototype/input/java/IASValue.java) from the IASIO queue in the same way the ASCEs do. The same library to be developed for ACSEs will be used by the web server that will not get directly a string but a java object. If really needed we can let the library offer to the listener a JSON string.
+   * We use [jakson2](https://www.mkyong.com/java/jackson-2-convert-java-object-to-from-json/) for marshalling/unmarshalling java objects into JSON
 - Webserver should check validity after an amount of time defined by the specific alarm timeout
+   * **Ale**: the library will update the validity before passing the value read from the queue to the listener. This ensures that the same logic is applied everywhere in the IAS (i.e. in the core and in the web server).
 - Webserver must be fast, if we need a DB, we should use one in memory (e.g. Redis)
 - Only Operator on duty should be able to Acknowledge an alarm
-- Every operator should shelve the alarms by their own and only for themselves
+   * **Ale**: we concluded that we need 3 type users instead of 2:
+      * Operator on duty: operator view with ACK and SHELVE capability
+      * Operator: operator view with SHELVE capability only
+      * Enginer: engineer view with SHELVE capability only
+- Every operator should ~~shelve~~ be able to shelve the alarms by their own and only for themselves
 - Inria team will either extend the configuration database or create a new one to define the graphical display of monitoring points in the GUIs
+   * **Ale**: IMO the same database server must be used for the GUIs. A new set of table will be added aside of the ones defined for the core. This allows to check for consistency (for example be sure that the identifier of a IASIO used by the GUI really exists in the core)
 
 ### Short-term Tasks:
 - Inria team will create this wiki page and git branching wiki page
