@@ -34,4 +34,4 @@
 ### Short-term Tasks:
 - Inria team will create this wiki page and git branching wiki page
 - Alessandro will create issue: Add validity to the IASValue
-   * **Ale**: [#19](/user/project/issues/19)
+   * **Ale**: [#19](../../19)
