@@ -23,7 +23,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 ------
 ## Project development and progress
 
-[[&brvbar;AS git branching]] wiki page describes the actual git branching schema and the purpose of each branch.
+[[IAS git branching]] wiki page describes the actual git branching schema and the purpose of each branch.
 
 ### Minutes of meetings
 
