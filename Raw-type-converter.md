@@ -15,3 +15,16 @@ This implementation could not be optimal depending on the number of IASIOs in th
 The object to get raw data from plugins, the one to read the CDB and the one to feed the IASIO to the core of the alarm system are injecetd at startup: dependency injection (DI) is handled by [spring](https://spring.io/) with annotations.
 The DI configuration is provided by `ConverterConfig`.
 For testing purposes you have to provide your own config and initialize the mock objects as done in `Converter#main(String[])`.
+
+## Getting data from plugins
+
+Objects implementing `RawDataReader`interface provides `MonitorPointData`objects published by plugins to the converter.
+
+## Translation
+
+The translation of `MonitorPointData` objects received by plugins into IAS data type is performed by objects implementing the `ConverterEngine` interface.
+The conversion requires to 
+* convert the stringified value of the monitor point or alarm in the proper object type for the core of the IAS
+* build the `fullRunningID` of the monitor point or alarm
+
+## Publishing to the core of the &brvbar;AS
