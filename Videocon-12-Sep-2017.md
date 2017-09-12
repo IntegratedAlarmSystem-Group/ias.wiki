@@ -22,6 +22,7 @@
 ## General comments
 
 - Consider only options independent of kafka. Use core consumer.
+- Define due date for the visit report. Add pictures to the conclusions. 
 
 # Decisions and  Conclusions
 
