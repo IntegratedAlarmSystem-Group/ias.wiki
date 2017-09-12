@@ -28,3 +28,11 @@ The conversion requires to
 * build the `fullRunningID` of the monitor point or alarm
 
 ## Publishing to the core of the &brvbar;AS
+
+The final step of the converter is publishing values to the core of the &brvbar;AS.
+The `CoreFeeder` interface defines a `push(..)` method for sending data to the core. 
+The purpose of the interface is to be able to select the best publishing mechanism without changing the core.
+
+There are several implementation of the interface that provides different publishing mechanisms:
+* `ListenerPublisher`: sends values to a listener, useful for testing;
+* `KafkaCorePublisher `: sends the monitor point values and alarms to a kafka queue
