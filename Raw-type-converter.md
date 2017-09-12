@@ -35,4 +35,4 @@ The purpose of the interface is to be able to select the best publishing mechani
 
 There are several implementation of the interface that provides different publishing mechanisms:
 * `ListenerPublisher`: sends values to a listener, useful for testing;
-* `KafkaCorePublisher `: sends the monitor point values and alarms to a kafka queue
+* `KafkaPublisher `: sends the monitor point values and alarms to a kafka queue
