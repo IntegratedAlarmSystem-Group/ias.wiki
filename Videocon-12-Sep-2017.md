@@ -22,17 +22,18 @@
 ## General comments
 
 - Consider only options independent of kafka. Use core consumer.
-- Define due date for the visit report. Add pictures to the conclusions. 
+- Define due date for the visit report. Add pictures to the conclussions.
 
-# Decisions and  Conclusions
+# Decisions and  Conclussions
 
 - Develop a mockcore to test web server based on the core listener 
 - Develop a preliminar Web Server in Java that receive IasValues
 - Web server will be, for the time being, in the ias repository. 
 - GUI will be in the ias-display repository.
+- Pending coordination about the use of branches. To start after finishing the current work on Converters.  
 
 # Next Steps
 
 - Next meeting on next thursday 
-- Minutes for meeting and the GUI related arquitecture.
+- Minutes for meeting and the GUI related architecture.
 
