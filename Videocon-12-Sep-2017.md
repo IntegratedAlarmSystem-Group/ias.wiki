@@ -22,6 +22,7 @@
 ## General comments
 
 - Consider only options independent of kafka. Use core consumer.
+   - **Ale**: just one work more to clarify even if I believe that there is no need anymore. IAS entities receiving alarms or synthetic parameters (i.e. `AISValue`) will receive them by using a library provided by the core. The underlying transport system, like kafka, will not be visible outside of the core. This allows for an easy replacement of the transport if we want. To develop the mokup, you can have a java interface with  method notified when a new value is available: your implementation can provide IASValue objects as needed.
 - Define due date for the visit report. Add pictures to the conclusions.
 
 # Decisions and  Conclusions
