@@ -38,3 +38,4 @@
 - Next meeting on next Thursday 
 - Minutes for meeting and the GUI related architecture.
    - **Ale**: before start writing the code, it is very important to define the architecture of the GUIs keeping in mind the specifications of the IAS. When ready we can discuss the architecture and converge to a good design and start the development
+   - **Ale**: it has been agreed the Sabastian, Maximiliano and Jasmine writes the proposal in a wiki page
