@@ -222,6 +222,7 @@ Form the core of the &brvbar;AS there are 2 possibilities:
 The plugin provides methods to stop and resume the periodic sending of monitor point values to the core of the &brvbar;AS. You can try the effect of calling such methods by modifying the source code of the example.
 
 The kafka converter needs the following properties passed in the command line
+
 | Property | Default value | Type | Meaning | 
 | org.eso.ias.converter.identifier | | String | The unique identifier of the converter |
 | org.eso.ias.converter.kafka.servers | | String | Kafka servers and ports |
