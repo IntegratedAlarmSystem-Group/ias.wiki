@@ -43,3 +43,14 @@ There are several implementation of the interface that provides different publis
 
 The converter basically transforms the input JSON string (representing a MonitorPointData) in another SON string (representing a IASValue) i.e. something like
 ``iasValuJsonString = transform(monitorPointDataJsonString)``
+
+The actual version of the converter does not cope with the concept of stream but is structured in a more traditional way:
+* poll for the next json string
+* build a ``MonitorPointData``, mpd, out of the received json string
+* build a ``IASValue<?>``, iasVal
+* serialize iasVal into a json string
+* send the json string to the core
+
+Kafka streams makes this concept fairly easy with something like:
+    KStream<String, String> source = builder.stream("plugin-input-stream");
+    source.flatMapValues(value -> transformvalue)).to("ias-core-stream")
