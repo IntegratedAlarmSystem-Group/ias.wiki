@@ -36,3 +36,10 @@ The purpose of the interface is to be able to select the best publishing mechani
 There are several implementation of the interface that provides different publishing mechanisms:
 * `ListenerPublisher`: sends values to a listener, useful for testing;
 * `KafkaPublisher `: sends the monitor point values and alarms to a kafka queue
+
+---------
+
+# Using [kafka streams](https://kafka.apache.org/0110/documentation/streams/tutorial)
+
+The converter basically transforms the input JSON string (representing a MonitorPointData) in another SON string (representing a IASValue) i.e. something like
+``iasValuJsonString = transform(monitorPointDataJsonString)``
