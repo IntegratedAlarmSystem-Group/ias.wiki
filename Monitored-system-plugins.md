@@ -219,4 +219,11 @@ Form the core of the &brvbar;AS there are 2 possibilities:
 * the plugin is not running, no monitor point is received: the user panel shows that the controlled system is not connected
 * the plugin is running but it is not possible to get the values of the monitored points: the plugin continues to send the last acquired value, the core of &brvbar;AS knows that the plugin is alive but that the values it provides are invalid.
 
-The plugin provides methods to stop and resume the periodic sending of monitor point values to the coire of the &brvbar;AS. You can try the effect of calling such methods by modifying the souce code of the example.
+The plugin provides methods to stop and resume the periodic sending of monitor point values to the core of the &brvbar;AS. You can try the effect of calling such methods by modifying the source code of the example.
+
+The kafka converter needs the following properties passed in the command line
+| Property | Default value | Type | Meaning | 
+| org.eso.ias.converter.identifier | | String | The unique identifier of the converter |
+| org.eso.ias.converter.kafka.servers | | String | Kafka servers and ports |
+| org.eso.ias.converter.kafka.inputstream | PluginsKTopic | String | The topic wher plugins pushes monitor points and alarms |
+| org.eso.ias.converter.kafka.outputstream | | String | The topic to send values to the core of IAS |
