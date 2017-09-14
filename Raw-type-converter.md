@@ -52,5 +52,7 @@ The actual version of the converter does not cope with the concept of stream but
 * send the json string to the core
 
 Kafka streams makes this concept fairly easy with something like:
-    KStream<String, String> source = builder.stream("plugin-input-stream");
-    source.flatMapValues(value -> transformvalue)).to("ias-core-stream")
+```
+KStream<String, String> source = builder.stream("plugin-input-stream");
+source.flatMapValues(value -> transformvalue)).to("ias-core-stream")
+```
