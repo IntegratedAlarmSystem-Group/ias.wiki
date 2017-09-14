@@ -223,7 +223,8 @@ The plugin provides methods to stop and resume the periodic sending of monitor p
 
 The kafka converter needs the following properties passed in the command line
 
-| Property | Default value | Type | Meaning | 
+| Property | Default value | Type | Meaning |
+| -------- | ------------- | ---- | ------- |
 | org.eso.ias.converter.identifier | | String | The unique identifier of the converter |
 | org.eso.ias.converter.kafka.servers | | String | Kafka servers and ports |
 | org.eso.ias.converter.kafka.inputstream | PluginsKTopic | String | The topic wher plugins pushes monitor points and alarms |
