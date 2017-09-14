@@ -41,7 +41,7 @@ There are several implementation of the interface that provides different publis
 
 # Using [kafka streams](https://kafka.apache.org/0110/documentation/streams/tutorial)
 
-The converter basically transforms the input JSON string (representing a MonitorPointData) in another SON string (representing a IASValue) i.e. something like
+The converter basically transforms the input JSON string (representing a MonitorPointData) in another JSON string (representing a IASValue) i.e. something like
 ``iasValuJsonString = transform(monitorPointDataJsonString)``
 
 The actual version of the converter does not cope with the concept of stream but is structured in a more traditional way:
@@ -56,3 +56,11 @@ Kafka streams makes this concept fairly easy with something like:
 KStream<String, String> source = builder.stream("plugin-input-stream");
 source.flatMapValues(value -> transformvalue)).to("ias-core-stream")
 ```
+
+We want to
+1. let the converter use kafka streams
+1. be able to replace kafka streams with another technology without the need to change the code
+
+The latter point is particularly useful for testing without the need to have a kafka server available but it can also be useful if, in future, we want to replace kafka with some other more promising technology.
+
+We havecreated a new feature branch for that, ``KafkaConverter`` and the idea is to first change the converter to use kafka streams and later on make it more generic t be used with some other technology.
