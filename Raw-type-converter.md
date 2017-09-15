@@ -63,4 +63,12 @@ We want to
 
 The latter point is particularly useful for testing without the need to have a kafka server available but it can also be useful if, in future, we want to replace kafka with some other more promising technology.
 
-We havecreated a new feature branch for that, ``KafkaConverter`` and the idea is to first change the converter to use kafka streams and later on make it more generic t be used with some other technology.
+We have created a new feature branch for that, ``KafkaConverter`` and the idea is to first change the converter to use kafka streams and later on make it more generic t be used with some other technology.
+
+
+| Property | Default value | Type | Meaning |
+| -------- | ------------- | ---- | ------- |
+| org.eso.ias.converter.identifier | | String | The unique identifier of the converter |
+| org.eso.ias.converter.kafka.servers | | String | Kafka servers and ports |
+| org.eso.ias.converter.kafka.inputstream | PluginsKTopic | String | The topic wher plugins pushes monitor points and alarms |
+| org.eso.ias.converter.kafka.outputstream | IasCoreKTopic | String | The topic to send values to the core of IAS |
