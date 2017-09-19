@@ -33,3 +33,5 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 ------
 
 ## Other telecons and events
+
+* [[Telecon with ASTRI CTA]]
