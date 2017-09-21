@@ -42,7 +42,6 @@ The following diagram shows a more detailed (conceptual) view of the architectur
 ![IASWebServer Components Diagram](https://lh3.googleusercontent.com/Z7h-aN5mG4oJWsdb7B8EdRDn5pVU2cerYGIlJpY9Blh7R9s2eGeg6AS4wJlxwLXsfF4AEXP-ljlUbpI=w1920-h966-rw)
 
 
-
 ### IASGUI (Frontend)
 
 ## Example use cases:
