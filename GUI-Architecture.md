@@ -21,7 +21,7 @@ The design of this solution is presented considering 3 logical layers:
 
 This design is summarized in the following diagram:
 
-![Basic Diagram](https://lh3.googleusercontent.com/yfs9HEIBQfDqxO8TIrYxTOkaH-ivb4mgNzTaxZNnknUT0ALkfMx4aPQdpQc9gI9aR8Jbpndr7FB9EGc=w1920-h966)
+![Basic Diagram](https://lh4.googleusercontent.com/1s42LhyV8q8XpaGLM5cQkzANMdTIikNXTxkF37sud5TXJTt7WUHD4ja2v26ZuoneqiBy6OevSGuTyts=w1920-h966)
 
 ### Web Server (Backend)
 
