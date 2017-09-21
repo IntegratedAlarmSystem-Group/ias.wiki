@@ -23,7 +23,7 @@ The design of this solution is presented considering 3 logical layers:
 
 This design is summarized in the following diagram:
 
-![Basic Diagram](https://lh6.googleusercontent.com/BGtcxuCYXwLGCbsIPmM7rGyuV4Gk8aJEDVkpG5jvJbPQmd4moTtvD9RgJ6huwDSuhrluZhDQ5zIfBH8=w1366-h653-rw)
+![Basic Diagram](https://lh4.googleusercontent.com/-8pPNh2aQFMKGo2vYMfA627_mDhwqqeuDbC1gLfoMvnKGvp5PdGcFTyTnlA-Fk53SyBxN7odZWjy3bU=w1366-h653)
 
 ### IASWebServer (Backend)
 
