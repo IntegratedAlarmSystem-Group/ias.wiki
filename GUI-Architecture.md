@@ -10,9 +10,9 @@ The IAS Manager will notify two observers, the GUI Observer Controller will send
 
 The push mechanism for the alarms could be replaced by an API REST.
 
-## UML Diagram
+## Class Diagram
 
-[UML Diagram](https://drive.google.com/open?id=0Bz0Fg8BmY24mYXNkNG9nX2xaVDA)
+[Class Diagram](https://drive.google.com/open?id=0Bz0Fg8BmY24mYXNkNG9nX2xaVDA)
 
 ## Components Diagram
 
@@ -21,7 +21,7 @@ The push mechanism for the alarms could be replaced by an API REST.
 
 ### Diagrams (Links to edit)
 
-[UML Diagram](https://drive.google.com/open?id=0B7KJMlIvS-KBT3ZRaG1pamNEMmM)
+[Class Diagram](https://drive.google.com/open?id=0B7KJMlIvS-KBT3ZRaG1pamNEMmM)
 
 [Component Diagram](https://drive.google.com/open?id=0Bx4VmHTx71pKMUVhM0RDV2RvWUE)
 
