@@ -11,6 +11,8 @@ Specifically, the whole system must be able to perform the following tasks:
   - **Shelving:** mark the alarm as "seen", in order to avoid confusion uppon the triggering of new alarms. This is not an acknowledgement because the user does not specify a course of action to be taken. In case a user shelves an alarm, the "shelved" state should have a timeout after which the alarms is "unshelved"
 3. Make automatic acknowledging (and possibly shelving) of alarms according to their dependencies. This is information is stored in the Configuration Database and should be obtained from there.
 
+The following sections present a an architecture proposal for the GUIs. They represent an evolving architecture and its main components. This document is NOT intended to be a constraint for the development, but merely a guide and support.
+
 ## Architecture
 The design of this solution is presented considering 3 logical layers:
 - **IAS GUI:** a set of Graphical User Interfaces (GUI) whose purpose is display alarms to user and enable them to take specific actions, such as acknowledgement, shelving, etc.
@@ -23,15 +25,31 @@ This design is summarized in the following diagram:
 
 ![Basic Diagram](https://lh4.googleusercontent.com/1s42LhyV8q8XpaGLM5cQkzANMdTIikNXTxkF37sud5TXJTt7WUHD4ja2v26ZuoneqiBy6OevSGuTyts=w1920-h966)
 
-### Web Server (Backend)
+### IASWebServer (Backend)
 
-### GUI (Frontend)
+#### Actions:
+The ***IASWebServer*** is the backend of the ***IASGUIs***. As discussed in the introduction, this component needs to:
+- Receive alarms from the core, send them to the ***IASGUI*** and store them in a local Database
+- Receive acknowledgement and other actions from the ***IASGUI***, update the state of the alarms in the local database and send changes or log info to the ***IASCore***
+- Retrieve configuration information from the ***IASCore***, in order to auto-acknowledge alarms according to their dependencies and composition (which is stored in the Configuration Database of the ***IASCore***)
+
+#### Implementation:
+The ***IASWebServer*** will be implemented using the Java Spring framework with a Tomcat Server. The Observers pattern is considered for the design, in order to parallelize sending alarms to the ***IASGUI*** and storing them in the local database
+
+#### Architecture:
+The following diagram shows a more detailed (conceptual) view of the architecture of the ***IASWebServer***. Some parts of the ***IASCore*** are also detailed for easier understanding of the architecture.
+
+![IASWebServer Components Diagram](https://lh3.googleusercontent.com/Z7h-aN5mG4oJWsdb7B8EdRDn5pVU2cerYGIlJpY9Blh7R9s2eGeg6AS4wJlxwLXsfF4AEXP-ljlUbpI=w1920-h966-rw)
+
+
+
+### IASGUI (Frontend)
 
 ## Example use cases:
 
 ### Alarm Triggering Flow
 
-### Alarm Acknowledging Flow
+### Alarm Aknowledging Flow
 
 ## Class Diagram
 
