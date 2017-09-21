@@ -20,7 +20,7 @@ The design of this solution is presented considering 3 logical layers:
 - **IAS Core:** whose purpose is to get, process and send the alarms from the different subsystems to the IAS WebServer.
 
 This design is summarized in the following diagram:
-![Basic Diagram](https://drive.google.com/file/d/0Bx4VmHTx71pKUWEyVVR1NkpFVE0/view?usp=sharing)
+![Basic Diagram](https://lh3.googleusercontent.com/yfs9HEIBQfDqxO8TIrYxTOkaH-ivb4mgNzTaxZNnknUT0ALkfMx4aPQdpQc9gI9aR8Jbpndr7FB9EGc=w1920-h966)
 
 ### Web Server (Backend)
 
