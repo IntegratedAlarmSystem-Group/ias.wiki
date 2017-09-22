@@ -2,7 +2,7 @@
 
 ## Clone the wiki repo:
 This way we can make changes locally and commit them. Only changes in the master branch will be reflected on the web
-`git clone https://github.com/IntegratedAlarmSystem-Group/ias.wiki`
+`git clone git@github.com:IntegratedAlarmSystem-Group/ias.wiki.git`
 
 Please note that this is NOT the project repo, it is just the wiki repo.
 
