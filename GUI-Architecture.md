@@ -39,7 +39,7 @@ The ***IASWebServer*** will be implemented using the Java Spring framework with 
 #### Architecture:
 The following diagram shows a more detailed (conceptual) view of the architecture of the ***IASWebServer***. Some parts of the ***IASCore*** are also detailed for easier understanding of the architecture. Please note that the name of most interfaces (at this moment) is just for explanation purposes, and thus, it is not definitive.
 
-![IASWebServer Components Diagram](https://drive.google.com/file/d/0Bx4VmHTx71pKLVZvUmFTT0dUY1E/preview)
+![IASWebServer Components Diagram](https://drive.google.com/file/d/0Bx4VmHTx71pKLVZvUmFTT0dUY1E)
 
 
 
