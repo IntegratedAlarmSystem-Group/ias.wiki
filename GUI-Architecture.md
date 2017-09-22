@@ -23,7 +23,7 @@ The design of this solution is presented considering 3 logical layers:
 
 This design is summarized in the following diagram:
 
-![Basic Diagram](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/GUI-Architecture/img/basic_component-diagram.png)
+![Basic Diagram](img/basic_component_diagram.png)
 
 ### IASWebServer (Backend)
 
@@ -39,7 +39,7 @@ The ***IASWebServer*** will be implemented using the Java Spring framework with 
 #### Architecture:
 The following diagram shows a more detailed (conceptual) view of the architecture of the ***IASWebServer***. Some parts of the ***IASCore*** are also detailed for easier understanding of the architecture. Please note that the name of most interfaces (at this moment) is just for explanation purposes, and thus, it is not definitive.
 
-![IASWebServer Components Diagram](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/GUI-Architecture/img/IASWebserver_component-diagram.png)
+![IASWebServer Components Diagram](img/IASWebserver_component_diagram.png)
 
 
 
