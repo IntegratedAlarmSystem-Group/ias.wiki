@@ -39,7 +39,9 @@ The ***IASWebServer*** will be implemented using the Java Spring framework with 
 #### Architecture:
 The following diagram shows a more detailed (conceptual) view of the architecture of the ***IASWebServer***. Some parts of the ***IASCore*** are also detailed for easier understanding of the architecture. Please note that the name of most interfaces (at this moment) is just for explanation purposes, and thus, it is not definitive.
 
-![IASWebServer Components Diagram](https://lh6.googleusercontent.com/BGtcxuCYXwLGCbsIPmM7rGyuV4Gk8aJEDVkpG5jvJbPQmd4moTtvD9RgJ6huwDSuhrluZhDQ5zIfBH8=w1366-h653-rw)
+![IASWebServer Components Diagram](https://drive.google.com/file/d/0Bx4VmHTx71pKLVZvUmFTT0dUY1E/preview)
+
+
 
 This architecture is based on the Model-View-Controller (MVC) design pattern. The model is handled by the ***IASManager***, while actions are triggered by 3 different controllers: ***GUIObserverController***, ***APIController*** and ***AlarmReceiver***. The views correspond to the ***IASGUI***.
 
