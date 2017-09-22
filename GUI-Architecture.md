@@ -37,30 +37,43 @@ The ***IASWebServer*** is the backend of the ***IASGUIs***. As discussed in the 
 The ***IASWebServer*** will be implemented using the Java Spring framework with a Tomcat Server. The Observers pattern is considered for the design, in order to parallelize sending alarms to the ***IASGUI*** and storing them in the local database
 
 #### Architecture:
-The following diagram shows a more detailed (conceptual) view of the architecture of the ***IASWebServer***. Some parts of the ***IASCore*** are also detailed for easier understanding of the architecture.
+The following diagram shows a more detailed (conceptual) view of the architecture of the ***IASWebServer***. Some parts of the ***IASCore*** are also detailed for easier understanding of the architecture. Please note that the name of most interfaces (at this moment) is just for explanation purposes, and thus, it is not definitive.
 
 ![IASWebServer Components Diagram](https://lh6.googleusercontent.com/BGtcxuCYXwLGCbsIPmM7rGyuV4Gk8aJEDVkpG5jvJbPQmd4moTtvD9RgJ6huwDSuhrluZhDQ5zIfBH8=w1366-h653-rw)
 
+This architecture is based on the Model-View-Controller (MVC) design pattern. The model if handled by the ***IASManager***, while actions are triggered by 3 different controllers: ***GUIObserverController***, ***APIController*** and ***AlarmReceiver***.
+
+The purpose of each of these subcomponent is detailed below:
+* **AlarmReceiver:** receives alarms sent from the ***IASCore*** through its ***AlarmSender*** (this is just a preliminary name to identify this component, it will be properly renamed later). ***AlarmReceiver*** is a "dumb" component that receives the alarms and send them to the ***IASManager***.
+
+* **IASManager:** is the central component of the Web Server. It contains all the model logic and interacts with the other systems through specific controllers. When it receives an alarm from the ***AlarmReceiver*** it notifies ***GUIObserverController*** and ***DatabaseObserver***, who act in parallel.
+
+* **GUIObserverController:** receives alarms from ***IASManager*** and redirects them to the ***IASGUI***.
+
+* **DatabaseObserver:** receives alarms from ***IASManager*** and writes them to a local database.
+
+* **APIController:** when a user applies an action in the ***IASGUI***, for instance it acknowledges an alarm, the action is sent to the ***APIController*** which in turn notifies the ***IASManager*** accordingly.
+
+* **ConfigRetriever:** when the state of an alarm must change due to a users action (e.g. acknowledgement) there may be some other alarms that need to be updated as well. This depends on the alarm dependencies stored in the Configuration Database (***CdB***). The ***ConfigRetriever*** component is responsible of getting this information from the ***IASCore*** through its ***ConfigDBReader*** (which is only a conceptual name for reference and will be updated accordingly later)
+
+* **LogSender:** also when a user takes action on an alarm, some information regarding that action may need to be send to the ***IASCore***'s ***LongTermDatabase*** (***LTDB***). This is done by the ***IASManager*** through the ***LogSender*** component, which connects to the ***IASCore***'s ***LTDBWriter*** (again a name for reference purposes)
+
+It is worth to note, that the Observers design pattern is being considered here. Being ***IASManager*** the Observable which notifies new alarms to its 2 Observers: ***GUIObserverController*** and ***DatabaseObserver***, who act in parallel and independently.
 
 ### IASGUI (Frontend)
+The ***IASGUI*** will be implemented using the Angular 4 framework. It will be a web application available through web browsers. The internal architecture of this component is not defined yet. However, in principle, each GUI will be designed as a separate component accessible through a URL as well as in composed views. This modular approach allows us to define different GUIs easily and also allow users to access many of them simultaneously according to their needs.
 
-## Example use cases:
+### Communication Technologies:
+For the communication between the ***IASWebServer*** and the ***IASGUI*** two type of communications are being considered:
 
-### Alarm Triggering Flow
+* **Sending of Alarms:** the ***IASGUI*** must subscribe to the ***IASWebServer*** and react upon receiving alarms and messages. In order to implement this we consider Server Sent Events, as they provide specific functionality for this purpose. This way, the ***GUIObserverController*** will send events to the ***IASGUI***
 
-### Alarm Aknowledging Flow
+* **Actions by users:** the ***IASGUI*** must send actions to the ***IASWebServer*** in order to update the state of alarms accordingly. In order to implement this we consider an API Rest, provided by ***APIController*** of the ***IASWebServer***.
 
-## Class Diagram
-
-[Class Diagram](https://drive.google.com/open?id=0Bz0Fg8BmY24mYXNkNG9nX2xaVDA)
-
-## Components Diagram
-
-[Component Diagram](https://drive.google.com/open?id=0B7KJMlIvS-KBejNmUGxnbUdqVm8)
-
-
+## Resources
 ### Diagrams (Links to edit)
-
-[Class Diagram](https://drive.google.com/open?id=0B7KJMlIvS-KBT3ZRaG1pamNEMmM)
+[Basic Diagram](https://drive.google.com/open?id=0Bx4VmHTx71pKcUlnZ1lrR0QzOVk)
 
 [Component Diagram](https://drive.google.com/open?id=0Bx4VmHTx71pKMUVhM0RDV2RvWUE)
+
+[Class Diagram](https://drive.google.com/open?id=0B7KJMlIvS-KBT3ZRaG1pamNEMmM)
