@@ -23,7 +23,7 @@ The design of this solution is presented considering 3 logical layers:
 
 This design is summarized in the following diagram:
 
-![Basic Diagram](https://lh4.googleusercontent.com/-8pPNh2aQFMKGo2vYMfA627_mDhwqqeuDbC1gLfoMvnKGvp5PdGcFTyTnlA-Fk53SyBxN7odZWjy3bU=w1366-h653)
+![Basic Diagram](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/GUI-Architecture/img/basic_component-diagram.png)
 
 ### IASWebServer (Backend)
 
@@ -39,14 +39,14 @@ The ***IASWebServer*** will be implemented using the Java Spring framework with 
 #### Architecture:
 The following diagram shows a more detailed (conceptual) view of the architecture of the ***IASWebServer***. Some parts of the ***IASCore*** are also detailed for easier understanding of the architecture. Please note that the name of most interfaces (at this moment) is just for explanation purposes, and thus, it is not definitive.
 
-![IASWebServer Components Diagram](https://drive.google.com/file/d/0Bx4VmHTx71pKLVZvUmFTT0dUY1E)
+![IASWebServer Components Diagram](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/GUI-Architecture/img/IASWebserver_component-diagram.png)
 
 
 
 This architecture is based on the Model-View-Controller (MVC) design pattern. The model is handled by the ***IASManager***, while actions are triggered by 3 different controllers: ***GUIObserverController***, ***APIController*** and ***AlarmReceiver***. The views correspond to the ***IASGUI***.
 
 The purpose of each of these subcomponent is detailed below:
-* **AlarmReceiver:** receives alarms sent from the ***IASCore*** through its ***AlarmSender*** (this is just a preliminary name to identify this component, it will be properly renamed later). ***AlarmReceiver*** is a "dumb" component that receives the alarms and send them to the ***IASManager***.
+* **AlarmReceiver:** receives alarms sent from the ***IASCore*** through its ***AlarmSender*** (this is just a preliminary name to identify this component, it will be properly renamed later). ***AlarmReceiver*** is a thin controller that receives the alarms and send them to the ***IASManager***.
 
 * **IASManager:** is the central component of the Web Server. It contains all the model logic and interacts with the other systems through specific controllers. When it receives an alarm from the ***AlarmReceiver*** it notifies ***GUIObserverController*** and ***DatabaseObserver***, who act in parallel.
 
@@ -60,7 +60,7 @@ The purpose of each of these subcomponent is detailed below:
 
 * **LogSender:** also when a user takes action on an alarm, some information regarding that action may need to be sent to the ***IASCore***'s ***LongTermDatabase*** (***LTDB***). This is done by the ***IASManager*** through the ***LogSender*** component, which connects to the ***IASCore***'s ***LTDBWriter*** (again a name for reference purposes)
 
-It is worth to note, that the Observers design pattern is being considered here. Being ***IASManager*** the Observable which notifies new alarms to its 2 Observers: ***GUIObserverController*** and ***DatabaseObserver***, who act in parallel and independently.
+It is worth to note, that the Observers design pattern is being considered here. Being ***IASManager*** the Observable which notifies new alarms to its 2 Observers: ***GUIObserverController*** and ***DatabaseObserver***, who react upon notification. This approach allows us to decouple the writing in database and displaying in GUI of alarms. Furthermore, other actions can be added through the same pattern in the future if it is needed.
 
 ### IASGUI (Frontend)
 The ***IASGUI*** will be implemented using the Angular 4 framework. It will be a web application available through web browsers. The internal architecture of this component is not defined yet. However, in principle, each GUI will be designed as a separate component accessible through a URL as well as in composed views. This modular approach allows us to define different GUIs easily and also allow users to access many of them simultaneously according to their needs.
@@ -73,7 +73,7 @@ For the communication between the ***IASWebServer*** and the ***IASGUI*** two ty
 * **Actions by users:** the ***IASGUI*** must send actions to the ***IASWebServer*** in order to update the state of alarms accordingly. In order to implement this we consider an API Rest, provided by ***APIController*** of the ***IASWebServer***.
 
 ## Resources
-### Diagrams (Links to edit)
+### Diagrams (Links to edit, for users with permissions only)
 [Basic Diagram](https://drive.google.com/open?id=0Bx4VmHTx71pKcUlnZ1lrR0QzOVk)
 
 [Component Diagram](https://drive.google.com/open?id=0Bx4VmHTx71pKMUVhM0RDV2RvWUE)
