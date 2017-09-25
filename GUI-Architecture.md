@@ -30,7 +30,7 @@ This design is summarized in the following diagram:
 #### Actions:
 The ***IASWebServer*** is the backend of the ***IASGUIs***. As discussed in the introduction, this component needs to:
 - Receive alarms from the core, send them to the ***IASGUI*** and store them in a local Database
-- Receive acknowledgement and other actions from the ***IASGUI***, update the state of the alarms in the local database and send changes or log info to the ***IASCore***
+- Receive acknowledgement and other actions from the ***IASGUI***, update the state of the alarms in the local database and send changes or log info to the to the ~~***IASCore***~~ **LTDB**
 - Retrieve configuration information from the ***IASCore***, in order to auto-acknowledge alarms according to their dependencies and composition (which is stored in the Configuration Database of the ***IASCore***)
 
 #### Implementation:
