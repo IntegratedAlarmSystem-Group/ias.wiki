@@ -18,6 +18,7 @@ I have seen that Jazmine created 2 new repositories for the web server and the d
 * Modules must have the IAS module structure described in [Build with ant](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Build-with-ant): create modules with `iasCreateModule`
 
 For the full build we need to build code from the 3 repos
+
 1 ias
 1 web server
 1 display
