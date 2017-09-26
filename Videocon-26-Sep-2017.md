@@ -9,6 +9,8 @@
 
 # Topics to discuss
 
+* Any further issue with your VPN accounts? 
+
 I have seen that Jazmine created 2 new repositories for the web server and the display as we agreed last week.
 
 * We need to explicitly mention LGPL. IAS standard modules includes LGPL doc.
