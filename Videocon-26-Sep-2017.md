@@ -19,9 +19,9 @@ I have seen that Jazmine created 2 new repositories for the web server and the d
 
 For the full build we need to build code from the 3 repos
 
-1 ias
-1 web server
-1 display
+1. ias
+1. web server
+1. display
 
 Does it make sense to write a script that does all the magic? I ma not totally sure because of deployment.
 
