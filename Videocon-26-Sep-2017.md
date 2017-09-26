@@ -9,7 +9,8 @@
 
 # Topics to discuss
 
-* Any further issue with your VPN accounts? 
+* Any further issue with your VPN accounts?
+* I would like to put one/two pictures of the mockup interfaces prepared by INRIA diuring the IAS workshop. Is that ok? I will credit INRIA Chile for that of course (I mean for the workshop and the pictures).
 
 I have seen that Jazmine created 2 new repositories for the web server and the display as we agreed last week.
 
