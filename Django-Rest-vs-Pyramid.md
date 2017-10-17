@@ -1,7 +1,9 @@
-# Comparison between Django Rest Framework and Pyramid (Work in progress)
+# Comparison between Django and Pyramid (Work in progress)
 
 ## Introduction
-This wiki presents a brief comparison between Django Rest Framework (DRF) and Pyramid for the development of the IAS Web Server. According to our research, both are mature and well developed frameworks intended for big applications, but take different approaches towards flexibility and extensibility. In order to make a comprehensive comparison we identified certain comparison criteria, regarding the requirements for this specific project.
+This wiki presents a brief comparison between Django and Pyramid for the development of the IAS Web Server. According to our research, both are mature and well developed frameworks intended for big applications, but take different approaches towards flexibility and extensibility. In order to make a comprehensive comparison we identified certain comparison criteria, regarding the requirements for this specific project.
+
+There is also an extension of Django called Django Rest Framework (DRF), which is intended to use Django to build Rest APIs. In this analysis, we consider tools from both Django and DRF.
 
 ## Preliminary requirements:
 We need to be able to:
@@ -25,20 +27,20 @@ We need to be able to:
 * **Testing tools:** the chosen framework must provide testing tools that allows us to be sure the software is working properly, independently of the IAS Core and the Web GUIs.
 
 ## Comparison:
-|Criteria|DRF|Pyramid|Conclusion|
+|Criteria|Django|Pyramid|Conclusion|
 |--------|---|-------|----------|
-|Main Characteristics|Django's philosophy is to include all the "batteries" a web application will need, allowing developers to choose what to include or ignore. For example it includes its own ORM| Pyramid focuses on flexibility and leaves the developer the choice and configuration of the right tools for its project. For example, the developer must decide and configure the ORM to use (if they want to)| For fast development use DRF, for custom settings and flexibility use Pyramid |
+|Main Characteristics|Django's philosophy is to include all the "batteries" a web application will need, allowing developers to choose what to include or ignore. For example it includes its own ORM| Pyramid focuses on flexibility and leaves the developer the choice and configuration of the right tools for its project. For example, the developer must decide and configure the ORM to use (if they want to)| For fast development use Django, for custom settings and flexibility use Pyramid |
 |Server Sent Events|Django does not include support for SSE out of the box, but there is a library for that: Django EventStream| | |
-|Rest API|DRF is a variation of "pure" Django intended to build Rest APIs instead of direct web pages. It provides many tools for this purpose|Pyramid is not intended for Rest APIs, it is more like the "pure" Django. However, there are libraries intended for API creation, such as Cornice. |DRF is a whole framework intended for this purpose. |
-|User Management| Django provides good and secure authentication support straight out of the box, but there are also additional libraries for specific purposes, such as Token authentication, easy permissions management, etc. However the big plus here is the Django Admin, a web interface intended for admin users that enable creation and management of users accounts, as well as interaction with all the models of the database.|Pyramid does not include something like the Django Admin out of the box, but there may be an external library to provide similar functionality. |DRF has authentication out of the box, and the Django Admin is a big plus that also comes with the framework directly.|
+|Rest API|Django Rest Framework is an extension from Django intended to build Rest APIs instead of direct web pages. It provides many tools for this purpose|Pyramid is not intended for Rest APIs, it is more like the "pure" Django. However, there are libraries intended for API creation, such as Cornice. |Django is a whole framework intended for this purpose. |
+|User Management| Django provides good and secure authentication support straight out of the box, but there are also additional libraries for specific purposes, such as Token authentication, easy permissions management, etc. However the big plus here is the Django Admin, a web interface intended for admin users that enable creation and management of users accounts, as well as interaction with all the models of the database.|Pyramid does not include something like the Django Admin out of the box, but there may be an external library to provide similar functionality. |Django has authentication out of the box, and the Django Admin is a big plus that also comes with the framework directly.|
 |Modularity|Django provides a command to create a project and another one to create "apps" inside that project. Each app has its own models, controllers, serializers, url configuration, tests, etc. | Pyramid provides a command to create a well defined project skeleton. |Both allow a modular approach |
 |Documentation and Community Size|Over 150.000 StackOverflow Questions, and many blogs from developers and users.|Around 2.000 StackOverflow Questions. However the mailing list community is active |Django community is much bigger|
-|Testing Tools|Django provides its own testing libraries and environment. Which include "Clients" used to mock HTTP requests to the API, allowing developers to assert the correct responses from the API and actions taken by the Web Server |Pyramid also provides testing libraries wich are meant to be used with standard Python testing environment for unit tests. | Both frameworks provide testing tools |
+|Testing Tools|Django provides its own testing libraries and environment. Which include "Clients" used to mock HTTP requests to the API, allowing developers to assert the correct responses from the API and actions taken by the Web Server |Pyramid also provides testing libraries which are meant to be used with standard Python testing environment for unit tests. | Both frameworks provide testing tools |
 
-## Resources:
+## References:
 ### Django:
 * The Django Book: https://djangobook.com/
-* Django ("pure" Django): https://www.djangoproject.com/
+* Django Project: https://www.djangoproject.com/
 * Django Rest Framework: http://www.django-rest-framework.org/
 * Django EventStream (SSE for Django): http://blog.fanout.io/2017/08/03/reliable-server-sent-events-for-django/,
  https://github.com/fanout/django-eventstream
@@ -48,4 +50,5 @@ We need to be able to:
 * Cornice (Rest API for Pyramid): https://cornice.readthedocs.io/en/latest/index.html
 
 ### Comparisons:
-* https://www.airpair.com/python/posts/django-flask-pyramid * https://www.reddit.com/r/Python/comments/2r4tky/pyramid_vs_django_drf/
+* https://www.airpair.com/python/posts/django-flask-pyramid
+* https://www.reddit.com/r/Python/comments/2r4tky/pyramid_vs_django_drf/
