@@ -31,6 +31,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 * [[Videocon 12 Sep 2017]]
 * [[Videocon 07 Sep 2017]]
 * [[Videocon 16 Oct 2017]]
+* [[Videocon 17 Oct 2017]]
 
 ------
 
