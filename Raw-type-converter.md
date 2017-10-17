@@ -16,26 +16,19 @@ The object to get raw data from plugins and send the converted values to the cor
 The DI configuration is provided by the `ConverterConfig` java class.
 For testing purposes you have to provide your own config and initialize the mock objects as done in `Converter#main(String[])`.
 
-## Getting data from plugins
+## Processing data from plugins
 
-Objects implementing `RawDataReader`interface provides `MonitorPointData`objects published by plugins to the converter.
+`MonitorPointData`objects published by plugins are received as JSON strings, transformed into IASIO values by applying a transformation function and finally sent to the core.
 
-## Translation
+Such processing is done by a `ConverterStream`: it starts getting events from plugins and for each received event applies the transformation function and sent the result to the core of the &brvbar;AS.
 
-The translation of `MonitorPointData` objects received by plugins into IAS data type is performed by objects implementing the `ConverterEngine` interface.
-The conversion requires to 
-* convert the stringified value of the monitor point or alarm in the proper object type for the core of the IAS
-* build the `fullRunningID` of the monitor point or alarm
+## Transformation function
 
-## Publishing to the core of the &brvbar;AS
-
-The final step of the converter is publishing values to the core of the &brvbar;AS.
-The `CoreFeeder` interface defines a `push(..)` method for sending data to the core. 
-The purpose of the interface is to be able to select the best publishing mechanism without changing the core.
-
-There are several implementation of the interface that provides different publishing mechanisms:
-* `ListenerPublisher`: sends values to a listener, useful for testing;
-* `KafkaPublisher `: sends the monitor point values and alarms to a kafka queue
+The transformation function gets as parameter a string that is the JSON representation of a `MonitorPointData` object and performs the followings:
+- build a `MonitorPointData` from the JSON string
+- get the configuration of the monitor point value from the CDB
+- build the `IASValue` that is the core representation of such a monitor point
+- serialize and return the IASValue in a JSON string
 
 ---------
 
