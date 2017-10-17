@@ -35,7 +35,7 @@ The transformation function gets as parameter a string that is the JSON represen
 # Using [kafka streams](https://kafka.apache.org/0110/documentation/streams/tutorial)
 
 The converter basically transforms the input JSON string (representing a MonitorPointData) in another JSON string (representing a IASValue) i.e. something like
-``iasValuJsonString = transform(monitorPointDataJsonString)``
+``iasValueJsonString = transform(monitorPointDataJsonString)``
 
 The actual version of the converter does not cope with the concept of stream but is structured in a more traditional way:
 * poll for the next json string
