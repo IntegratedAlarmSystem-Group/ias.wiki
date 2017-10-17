@@ -37,6 +37,10 @@ We need to be able to:
 |Documentation and Community Size|Over 150.000 StackOverflow Questions, and many blogs from developers and users.|Around 2.000 StackOverflow Questions. However the mailing list community is active |Django community is much bigger|
 |Testing Tools|Django provides its own testing libraries and environment. Which include "Clients" used to mock HTTP requests to the API, allowing developers to assert the correct responses from the API and actions taken by the Web Server |Pyramid also provides testing libraries which are meant to be used with standard Python testing environment for unit tests. | Both frameworks provide testing tools|
 
+## Conclusions
+
+According to the comparison, it will be used Django for the development of the webserver, considering the advantages provided by the available libraries. Notice that there are available Python packages to consume Kafka messages and several options to establish a database connection, if necessary.
+
 ## References
 ### Django
 * The Django Book: https://djangobook.com/
