@@ -14,6 +14,8 @@ There will be 2 areas in the server:
 
 Running the tests against a database instead of text files ensures that test follows the same pattern of the production system i.e. even reading/writing data in the configuration database. 
 
+Internally, the CDB implementation uses hibernate whose properties are defined in `hibernate.cfg.xml`.
+
 # Tables 
 ## IAS 
 
