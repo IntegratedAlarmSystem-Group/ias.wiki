@@ -53,5 +53,5 @@ The kafka stream converter accepts the following properties
 | -------- | ------------- | ---- | ------- |
 | org.eso.ias.converter.identifier | | String | The unique identifier of the converter |
 | org.eso.ias.converter.kafka.servers | | String | Kafka servers and ports |
-| org.eso.ias.converter.kafka.inputstream | PluginsKTopic | String | The topic wher plugins pushes monitor points and alarms |
+| org.eso.ias.converter.kafka.inputstream | PluginsKTopic | String | The topic where plugins push monitor points and alarms |
 | org.eso.ias.converter.kafka.outputstream | IasCoreKTopic | String | The topic to send values to the core of IAS |
