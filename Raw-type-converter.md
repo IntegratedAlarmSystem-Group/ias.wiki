@@ -12,8 +12,8 @@ In the actual implementation, the converter reads from the CDB and keeps in memo
 However, for each IASIO it saves in the cache only the fields it needs for the conversion.
 This implementation could not be optimal depending on the number of IASIOs in the CDB, in that case we will need to implement some strategy to save memory.
 
-The object to get raw data from plugins, the one to read the CDB and the one to feed the IASIO to the core of the alarm system are injecetd at startup: dependency injection (DI) is handled by [spring](https://spring.io/) with annotations.
-The DI configuration is provided by `ConverterConfig`.
+The object to get raw data from plugins and send the converted values to the core and the object to read the CDB are injected at startup: dependency injection (DI) is handled by [spring](https://spring.io/) with annotations.
+The DI configuration is provided by the `ConverterConfig` java class.
 For testing purposes you have to provide your own config and initialize the mock objects as done in `Converter#main(String[])`.
 
 ## Getting data from plugins
