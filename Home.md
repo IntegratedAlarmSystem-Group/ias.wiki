@@ -17,6 +17,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Configuration database|ConfigurationDatabase]]
     * [[Injecting monitor point values and alarms from the monitored systems|Monitored-system-plugins]]
     * [[Covert raw monitor point and values in &brvbar;AS data type|Raw-type-converter]]
+    * [[Distributed Alarm System Unit|Distributed-Alarm-System-Unit]]
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
 
