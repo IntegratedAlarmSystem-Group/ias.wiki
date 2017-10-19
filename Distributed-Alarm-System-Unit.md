@@ -9,6 +9,7 @@ The task of the Distributed Alarm System Unit is:
     * generate the topology of the connection between ASCEs to know how to propagate IAS values
 * instantiate the ASCEs (as the configuration has been already read by the DASU, it seems good to pass it to the ASCEs instead of accessing the CDB twice with the same query)
 * start the loop to get values from the BSDB
-    * discard messages not needed by the ASCEs hosted ion the DASU
+    * discard messages not needed by the ASCEs hosted in the DASU
+    * enrich messages (update the validity at least; or is it a task of the ASCE?)
     * route messages to the ASCEs
     * send produced values to the BSDB
