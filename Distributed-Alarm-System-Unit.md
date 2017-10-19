@@ -13,3 +13,5 @@ The task of the Distributed Alarm System Unit is:
     * enrich messages (update the validity at least; or is it a task of the ASCE?)
     * route messages to the ASCEs
     * send produced values to the BSDB
+
+The implementation is in progress in the `dasu-implementation` feature branch.
