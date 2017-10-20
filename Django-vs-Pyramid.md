@@ -16,7 +16,7 @@ We need to be able to:
 ## Extra Comparison Criteria
 * **Real Time Connection:** in order to notify the GUIs of new alarms, the web server must allow the GUIs to subscribe to it and send them messages in real time. We are considering two options for this: Server Sent Events or Websockets, and thus, the chosen framework must provide tools to implement either of this easily.
 
-* **Rest API:** the Web Server must provide a Rest API to allow the GUIs to send actions, such as acknowledgement, shelving, etc.
+* **Rest API:** the Web Server may provide a Rest API to allow the communication with other systems, therefore it is desirable the framework has this capability. 
 
 * **User Management:** we need to be able to create users and assign them different permissions.
 
