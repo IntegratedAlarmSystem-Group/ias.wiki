@@ -10,3 +10,10 @@
 - Create AlarmFactory to mock Alarms
 - Create consumers for Alarms
 - Communicate changes to listening clients (Web Server Side)
+
+# Week Outcome:
+- Project created in Django Channels
+- Alarm model created
+- Alarm Factory created
+- Alarm Consumers in progress
+- Communication of changes to listening clients in progress
