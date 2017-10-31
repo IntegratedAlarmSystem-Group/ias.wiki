@@ -4,15 +4,15 @@
 - Jazmine Maldonado (Inria Chile)
 - Sebastián Fehlandt (Inria Chile)
 
-# Planned Week Tasks:
+# Planned Week Tasks
 - Finish Alarm Consumers
 - Finish Communication of changes to listening clients in progress
 - Create basic client in Angular 2
 
-# Others:
+# Others
 - Move pages related to the Web Server from this wiki to the wiki of the Web Server Repository
 
-# Topics to discuss:
+# Topics to discuss
 - Which License should we use, GLP3 or LGPL3?
 - Should we change the license files according to previous question?
 - Review of the Web Server Database models
