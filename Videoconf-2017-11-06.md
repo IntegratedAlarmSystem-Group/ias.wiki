@@ -10,4 +10,9 @@
 - Create basic client in Angular 2
 
 # Others:
-- Move pages related to Web Server to the Web Server repository
+- Move pages related to the Web Server from this wiki to the wiki of the Web Server Repository
+
+# Topics to discuss:
+- Which License should we use, GLP3 or LGPL3?
+- Should we change the license files according to previous question?
+- Review of the Web Server Database models
