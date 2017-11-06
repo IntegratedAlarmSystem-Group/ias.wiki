@@ -22,4 +22,8 @@ The implementation is in progress in the `dasu-implementation` feature branch.
 A Topology object tracks the ASCEs that run into the DASU.
 A Topology is built early when the DASU reads the configuration from the configuration database and before instantiating the ASCEs.
 The purpose of such an object is to link monitor point and values read from the queues (i.e. generated outside the DASU itself by a monitored software system by means of a plugin, or produced by other DASU in the IAS) to the ASCEs running into the DASU.
-It provides flow information to move values icomeing from the outside to the ASCEs and finally to send the value produced by the DASU to IASIO queues of the IAS.
+It provides flow information to move values coming from the outside to the ASCEs and finally to send the value produced by the DASU to IASIO queues of the IAS.
+
+The DASU uses the topology when it receives IASIOs and must produce the output.
+From one side IASIOs must be sent to ASCEs at the proper time from the other side the output of ASCEs is the input of other ASCEs in the DASU with or without other IASIOs coming form the queues. 
+There is a dependency between IASIOs and ASCEs that constitute a flow graph: the topology builds such a graph making a lot of integrity checks to ensure that the configuration is correct; in particular it ensures that the graph is a-cyclic avoiding infinite loops of the data flowing into the DASU.
