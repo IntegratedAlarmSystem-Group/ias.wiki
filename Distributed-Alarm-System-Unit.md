@@ -16,3 +16,10 @@ The task of the Distributed Alarm System Unit is:
     * send produced values to the BSDB
 
 The implementation is in progress in the `dasu-implementation` feature branch.
+
+## The topology
+
+A Topology object tracks the ASCEs that run into the DASU.
+A Topology is built early when the DASU reads the configuration from the configuration database and before instantiating the ASCEs.
+The purpose of such an object is to link monitor point and values read from the queues (i.e. generated outside the DASU itself by a monitored software system by means of a plugin, or produced by other DASU in the IAS) to the ASCEs running into the DASU.
+It provides flow information to move values icomeing from the outside to the ASCEs and finally to send the value produced by the DASU to IASIO queues of the IAS.
