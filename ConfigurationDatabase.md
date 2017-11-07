@@ -39,6 +39,7 @@ The following fields needs to be stored for each DASU
 * ID: (PK, String) unique identifier 
 * SUPERVISOR-ID: (FK, String) the ID of the IASSUPERVISOR to deploy the DASU 
 * LOGLVL (FK, String): the log level
+* OUTPUT-ID: (FK, String) the ID of the IASIO produced buy the DASU (note that it matches with the output produced by one ASCE running in the DASU)
 
 ## ASCE 
 
@@ -46,7 +47,7 @@ The following fields need to be stored for each ASCE
 * ID: (PK, String) unique identifier 
 * DASU-ID: (FK, String) the ID of the DASU to deploy this ASCE
 * IN-IASIO-IDS: (list of FKs, Strings) list of IDS of the IASIOS in input
-* OUT-IASIO-ID: (FK, String) the ID of the IASIO produced buy this ASCE
+* OUTPUT-ID: (FK, String) the ID of the IASIO produced buy this ASCE
 * TF-Class: (String) Name of the class implementing the TF
 * PROPS: list of user defined properties in the form &lt;name, value>  
  
