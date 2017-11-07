@@ -25,13 +25,13 @@
 - Advances on the feature to receive message from webserver on the display application
 - Demonstration about current advances. Messages on display after creation, update or delete operations on mock alarms.
 - Definition of WebServer as buffer of Alarms from the Core. The Web Server must only send updates to Display GUIs when a new alarm is triggered or a previous alarm state is changed.
+- Web Server database is for temporary purposes only (for now at least)
 - Agreements:
   * Rely on Core validity for now, later on we can check validity regarding when the GUI receives an alarm.
   * Focus on reception of alarms for now.
   * Acknowledgement and other operations will be implemented later
   * Brief discussion about login strategy.
   * Add documentation to corresponding wiki pages
-- Web Server database is for temporary purposes only (for now at least)
 - Next steps:
   * Basic modifications on the wiki
   * Add Operational Mode and colors for SET and CLEARED to the basic Display component (based on issue about color coding in the Core repository)
