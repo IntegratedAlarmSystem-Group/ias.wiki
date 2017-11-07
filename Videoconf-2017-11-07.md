@@ -1,7 +1,6 @@
 # Participants
-
+- Alessandro Caproni (ESO)
 - Maximiliano Olivares (Inria Chile)
-- Jazmine Maldonado (Inria Chile)
 - Sebastián Fehlandt (Inria Chile)
 
 # Planned Week Tasks
@@ -21,3 +20,12 @@
 - Which License should we use, GLP3 or LGPL3?
 - Should we change the license files according to previous question?
 - Next Steps
+
+# Summary of discussed topics
+- Advances on the feature to receive message from webserver on the display application
+- Demonstration about current advances. Messages on display after creation, update or delete operations on mock alarms.
+- Next steps:
+* Basic modifications on the wiki
+
+# After the meeting:
+- Confirmation about the use of LGPL3 license.
