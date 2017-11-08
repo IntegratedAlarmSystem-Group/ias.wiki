@@ -20,3 +20,16 @@ The ASCE is a state machine with the following possible states
 | TFSlow | The TF is too slow: if a transient problem then ok otherwise it is marked as broken and inhibited |
 | ShuttingDown | The ASCE is shutting down |
 | Closed | The ASCE is closed |
+
+After initialization, when the DASU submits a new set of inputs, the ASCE runs the TF but only if its state is either Healthy or Slow.
+If the execution of the TF takes long time (@see TransferFunctionLanguage.MaxTolerableTFTime) the the state changes to `TFSlow` but the ASCE continues to invoke the TF.
+In reality can happen that a TF is pretty fast but sometimes slow down due for example to a peak.
+if the slowness is transient then the state returns to `Healthy` after awhile.
+But if the the TF remains in the `TFSlow` state for long time then the ASCE switch to the `TFBroken`state and will never run the TF again.
+This policy is implemented to avoid that a misbehaving TF affects the entire system.
+
+# ASCE java properties
+
+| Property | Default Value | Type | Meaning |
+| -------- | --------------| ---- | ------- |
+| org.eso.ias.asce.transfer.maxexectime | 1000 | Integer (msec) | the max execution time to mark the TF as slow |
