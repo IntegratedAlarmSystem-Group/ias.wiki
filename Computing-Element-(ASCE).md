@@ -7,3 +7,16 @@ The ASCE generates a new output when the DASU sends a new set of inputs (IASIOs)
 
 The ASCE does not read IASIOs from the BSDB queues neither publishes the generated output. 
 It is the DASU that interfaces with the BSDB (later the Supervisor will interface with the BSDB).
+
+# The state of the ASCE
+
+The ASCE is a state machine with the following possible states
+
+| State | Meaning |
+| ----- | ------- |
+| Initializing | The initial state of the ASCE |
+| Healthy | the ASCE has been initialized nad is correctly running the TF |
+| TFBroken | The TF throws an exception: it will never be executed again |
+| TFSlow | The TF is too slow: if a transient problem then ok otherwise it is marked as broken and inhibited |
+| ShuttingDown | The ASCE is shutting down |
+| Closed | The ASCE is closed |
