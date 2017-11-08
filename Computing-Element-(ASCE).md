@@ -26,7 +26,7 @@ If the execution of the TF takes long time (@see TransferFunctionLanguage.MaxTol
 In reality can happen that a TF is pretty fast but sometimes slow down due for example to a peak.
 if the slowness is transient then the state returns to `Healthy` after awhile.
 But if the the TF remains in the `TFSlow` state for long time then the ASCE switch to the `TFBroken`state and will never run the TF again.
-This policy must be implemented (@see #28) to avoid that a misbehaving TF affects the entire system.
+This policy must be implemented (@see [#28](https://github.com/IntegratedAlarmSystem-Group/ias/issues/28) to avoid that a misbehaving TF affects the entire system.
 
 # ASCE java properties
 
