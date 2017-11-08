@@ -32,4 +32,4 @@ This policy is implemented to avoid that a misbehaving TF affects the entire sys
 
 | Property | Default Value | Type | Meaning |
 | -------- | --------------| ---- | ------- |
-| org.eso.ias.asce.transfer.maxexectime | 1000 | Integer (msec) | the max execution time to mark the TF as slow |
+| `org.eso.ias.asce.transfer.maxexectime` | 1000 | Integer (msec) | the max execution time to mark the TF as slow |
