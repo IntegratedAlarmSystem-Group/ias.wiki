@@ -41,6 +41,10 @@ The following fields needs to be stored for each DASU
 * LOGLVL (FK, String): the log level
 * OUTPUT-ID: (FK, String) the ID of the IASIO produced buy the DASU (note that it matches with the output produced by one ASCE running in the DASU)
 
+## TRANSFER_FUNC
+* className_id (PK, String): the name of the class
+* implLang: the implementation language of the class to run (can be either scala or java)
+
 ## ASCE 
 
 The following fields need to be stored for each ASCE 
@@ -48,7 +52,7 @@ The following fields need to be stored for each ASCE
 * DASU-ID: (FK, String) the ID of the DASU to deploy this ASCE
 * IN-IASIO-IDS: (list of FKs, Strings) list of IDS of the IASIOS in input
 * OUTPUT-ID: (FK, String) the ID of the IASIO produced buy this ASCE
-* TF-Class: (String) Name of the class implementing the TF
+* transf_fun_id: (FK, String) the transfer function
 * PROPS: list of user defined properties in the form &lt;name, value>  
  
 ## ASCEPROPS 
