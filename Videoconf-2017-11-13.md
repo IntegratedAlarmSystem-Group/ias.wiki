@@ -16,7 +16,26 @@
 - Validate possibility of internships (at Inria) for development of Plugins
 
 # Summary of discussed topics
-...
+- Presentation of the team members. Presentation of Filippo (CTA).
+- Demo with current state of development
+    - Creation, update and deletion actions on alarm messages
+- To consider that the alarms received are IAS Values
+    - Current focus on the alarms
+- About the focus on the plugins
+    - To be considered after the work on the alarms reception from the core
+- Possible work with students (Inria Chile internships)
+    - It can be considered the work on plugins
+    - Some options on tasks could be considered from the core
+- Future steps about UX activities
+    - No problems to take appointments for UX research
+    - To write an email with a generic description about the topics to discuss to schedule a new meeting
+    - Observations to evaluate the color coding
+- Current state about the DASU implementation (Alessandro)
+
+# Next steps:
+- Send screenshots after the meeting about the current states
+- Add a wiki about the logic of alarms states to solve questions
+
 
 # Next meeting:
-Monday 20 of November at 16:00 Germany - 12:00 Chile (?)
+Monday 20 of November at 16:00 Germany - 12:00 Chile
