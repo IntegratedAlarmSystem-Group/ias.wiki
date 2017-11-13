@@ -32,9 +32,9 @@
     - Observations to evaluate the color coding
 - Current state about the DASU implementation (Alessandro)
 
-# Next steps:
-- Send screenshots after the meeting about the current states
-- Add a wiki about the logic of alarms states to solve questions
+# Other:
+- Inria team will send screenshots of the current displays
+- Alessandro will add a wiki about the logic of alarms states to solve questions
 
 
 # Next meeting:
