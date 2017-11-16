@@ -23,12 +23,17 @@ At the present, the IAS supports basic java types plus a [alarm type](https://gi
 
 # Operational mode
 
+Each monitor point or alarm red from a monitored system has a operational mode that depends on the operational mode of the monitored system or the device.
+Knowing the operational mode allows to asses the reliability of the value. For example if the value is retrieved when the operating system is starting up or the device is initializing must be treated differently then after a successful initialization.
 
+The operational mode is mainly useful inside the transfer function for example to avoid triggering false alarms during initialization or shutdown.
+
+It could make sense to show the operational mode to operators or engineers with a dedicated color coding or combine the validity with the operational mode for visualization purposes.
 
 # Validity
 
 A monitor point has a Validity that tells ow reliable is the associated value.
-At the present there are only 2 possible type of Validities: `Reliable` and `Unreliable` that will be extended by more types to distinguish different cases.
+At the present there are only 2 possible type of validity: `Reliable` and `Unreliable` that will be extended by more types to distinguish different cases.
 For example a value has been red from the monitored system and immediately sent by the plugin. 
 At this stage the  validity is reliable. 
 Let´s suppose that a network problem delay the reception of the value in the core of 2 minutes. 
