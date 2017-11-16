@@ -9,3 +9,9 @@ The format of the JSON strings sent by plugins and those circulating into the BS
 
 The monitored software system collects samples of the monitor point values and alarms and submits such values to the plugin. 
 The collected samples are codified to [MonitorPointData](https://github.com/IntegratedAlarmSystem-Group/ias/blob/master/plugin/src/java/org/eso/ias/plugin/publisher/MonitorPointData.java) for sending to the core.
+The `MonitorPointData` contains a set of timestamps to follow the production of the value and the identifiers of the value, the plugin and the monitored system to be able to understand from where the values comes.
+The value of the monitor point or alarm is serialized to a String and will be translated in the proper type (for example a double) by the core.
+
+# Data inside the core
+
+Data circulating inside the core of the IAS are formatted as the generic java [IASVAlue&lt;T&gt; type](https://github.com/IntegratedAlarmSystem-Group/ias/blob/master/BasicTypes/src/java/org/eso/ias/prototype/input/java/IASValue.java).
