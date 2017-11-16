@@ -20,3 +20,18 @@ For example for the type long, i.e. a `IASValue&lt;Long&gt;`, there is a [IasLon
 
 `IASValue&lt;Long&gt;` has a property of type [IASTypes](https://github.com/IntegratedAlarmSystem-Group/ias/blob/master/BasicTypes/src/java/org/eso/ias/prototype/input/java/IASTypes.java) that allows to translate the string in the proper java/scala type at runtime.
 At the present, the IAS supports basic java types plus a [alarm type](https://github.com/IntegratedAlarmSystem-Group/ias/blob/master/plugin/src/java/org/eso/ias/plugin/AlarmSample.java) for sending alarms.
+
+# Operational mode
+
+
+
+# Validity
+
+A monitor point has a Validity that tells ow reliable is the associated value.
+At the present there are only 2 possible type of Validities: `Reliable` and `Unreliable` that will be extended by more types to distinguish different cases.
+For example a value has been red from the monitored system and immediately sent by the plugin. 
+At this stage the  validity is reliable. 
+Let´s suppose that a network problem delay the reception of the value in the core of 2 minutes. 
+At this stage the value that has been received may or may not reflect the actual state of the monitor point in the monitored system so it is invalid.
+
+The operators and engineers must be aware that a value or alarm is invalid so they will be represented by a dedicated color coding that must be combined with the color coding for the operational mode to allow understanding both kind of information at a glance.
