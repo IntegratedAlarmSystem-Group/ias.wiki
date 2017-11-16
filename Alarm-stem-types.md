@@ -14,4 +14,6 @@ The value of the monitor point or alarm is serialized to a String and will be tr
 
 # Data inside the core
 
-Data circulating inside the core of the IAS are formatted as the generic java [IASVAlue&lt;T&gt; type](https://github.com/IntegratedAlarmSystem-Group/ias/blob/master/BasicTypes/src/java/org/eso/ias/prototype/input/java/IASValue.java).
+Data circulating inside the core of the IAS are formatted as the generic java [IASVAlue&lt;T&gt;](https://github.com/IntegratedAlarmSystem-Group/ias/blob/master/BasicTypes/src/java/org/eso/ias/prototype/input/java/IASValue.java).
+For each of the supported type there is also a dedicated java type the extends the `IASValue`.
+For example for the type long, i.e. a `IASValue&lt;Long&gt;`, there is a [IasLong](https://github.com/IntegratedAlarmSystem-Group/ias/blob/master/BasicTypes/src/java/org/eso/ias/prototype/input/java/IasLong.java) type that is not generic.
