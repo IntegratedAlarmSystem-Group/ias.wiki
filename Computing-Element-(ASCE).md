@@ -38,6 +38,9 @@ For the same reason, the parent ID of the IASIO in the constructor is unknown ti
 In that moment the parent of the IASIO is fixed and the running ID is meaningful.
 This is perfectly legal because the computation of the TF is entirely based on the ID and the parent ID (and the related runningID) is only used for logging and debugging.
 
+The DASU triggers the update of the output by sending a set of inputs because the DASU knows the desired refresh rate of the last ASCE (i.e. the one who also produces the output of the DASU).
+For that reason, the ASCE does not make any use of the refresh rates of the IASIOs (either the ones in input and the output).
+
 # ASCE java properties
 
 | Property | Default Value | Type | Meaning |
