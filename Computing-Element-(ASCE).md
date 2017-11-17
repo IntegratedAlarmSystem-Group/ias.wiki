@@ -28,6 +28,16 @@ if the slowness is transient then the state returns to `Healthy` after awhile.
 But if the the TF remains in the `TFSlow` state for long time then the ASCE switch to the `TFBroken`state and will never run the TF again.
 This policy must be implemented (@see [#28](https://github.com/IntegratedAlarmSystem-Group/ias/issues/28) to avoid that a misbehaving TF affects the entire system.
 
+# IASIOs in input
+
+The ASCE get the list of possible inputs in the constructor: these are the all and only inputs that the ASCE recognizes.
+If the DASU sends a inputs whose ID is unrecognized this is a run-time error.
+
+The IASIOs in the constructor have no value because this will arrive later from the BSDB or from another ASCE running in the same DASU.
+For the same reason, the parent ID of the IASIO in the constructor is unknown till the it arrives from the BSDB or another ASCE running in the same DASU.
+In that moment the parent of the IASIO is fixed and the running ID is meaningful.
+This is perfectly legal because the computation of the TF is entirely based on the ID and the parent ID (and the related runningID) is only used for logging and debugging.
+
 # ASCE java properties
 
 | Property | Default Value | Type | Meaning |
