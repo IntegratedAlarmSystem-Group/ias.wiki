@@ -17,13 +17,13 @@
 
 - Demonstration about the state of the alarms. Comments about the use of a similar logic for ack in the future.
 - Comments about the documentation and build options.
-- Proposal to read the alarms for the core: 
+- Proposal to read the alarms from the core: 
     1. Http request post (discarded for performance issues)
     2. Read the kafka (or other system) queue from python
     3. Use of a java object from python.
 - Observations about the proposal:
-    - In favor to replicate the implementation of the java class in python according to the option 2 (python consumer) of the last point. This second option could be useful for other tasks.
-    - To add a wiki comparison with the evaluation of these options after having more information. The first option will not be evaluated but is good to write that was not selected.
+    - In favor to replicate the implementation of the java class in python according to the option 2 (python consumer) of the last point. This second option could be useful for other tasks. We can decouple this in 2 modules, the module that reads from the Core could be written in the Core repo, and the module that writes to the Web Server could be written in the Web Server repo.
+    - Inria team will add a wiki comparison with the evaluation of these options after having more information. The first option will not be evaluated but is good to write whay it was discarded.
     - To consider the SimpleStringConsumer in the core as a reference.
 - About the core distribution: in the first version will be only one queue.
 - About the work with Filippo and first injection of simulated data.
