@@ -47,3 +47,9 @@ From the bottom:
 ## Update of the outputs
 
 When a set of inputs arrive, the DASU updates its output.
+
+To avoid running the TFs too many times, the subscriber keeps collecting the inputs in a map till a time interval elapses then triggers the refreshing of the output.
+
+Normally the inputs are updated often enough to trigger the refresh of the output in time but if it is not the case then the DASU refreshes and sends the ouput. As no new inputs have been received, this means only to recalculate the validity of the ouptut. For example, it could happen that the DASU must provide the output once a second but some of its inputs refresh every minute. This could be the case of a DASU connected to a weather station: changes in wind speed are monitored very often to react immediately but the temperature changes very slowly and can be sampled for example once a minute.
+
+There is a relationship between the refresh rates of the inputs and the refresh rate of the output of the DASU: the refresh rate of the ouput must be equal to shortest refresh rate of the its inputs to detect promptly if ithey are valid or invalid.
