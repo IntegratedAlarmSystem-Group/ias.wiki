@@ -27,3 +27,9 @@ It provides flow information to move values coming from the outside to the ASCEs
 The DASU uses the topology when it receives IASIOs and must produce the output.
 From one side IASIOs must be sent to ASCEs at the proper time from the other side the output of ASCEs is the input of other ASCEs in the DASU with or without other IASIOs coming form the queues. 
 There is a dependency between IASIOs and ASCEs that constitute a flow graph: the topology builds such a graph making a lot of integrity checks to ensure that the configuration is correct; in particular it ensures that the graph is a-cyclic avoiding infinite loops of the data flowing into the DASU.
+
+## Architecture and data flow
+
+The DASU is a 5 layers achitecture:
+1. the subscriber at the bottom receives the IASIOs from the BSDB or other sources: if IASIOs come from the BSDB they are red from a kafka subscriber but they can be red from JSON files (useful for testing) or from a database (the Cassandra LTDB for example for after the facts investigation)
+1. the subscriber passes the IASIOs to the filter level that accepts only the IASIOs needed by the ASCEs running in the DASU and discards all the others (Kafka does not provide filtering): the filtering is done on the unique ID of the IASIOs
