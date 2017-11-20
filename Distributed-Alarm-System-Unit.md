@@ -37,7 +37,7 @@ The DASU is a 4 layered tool.
 </P>
 
 From the bottom:
-1. the subscriber at the bottom receives the IASIOs from the BSDB or other sources: if IASIOs come from the BSDB they are red from a kafka subscriber but they can be red from JSON files (useful for testing) or from a database (the Cassandra LTDB for example for after the facts investigation)
+1. the subscriber at the bottom receives the IASIOs from the BSDB or other sources: if IASIOs come from the BSDB they are read from a kafka subscriber but they can be red from JSON files (useful for testing) or from a database (the Cassandra LTDB for example for after the facts investigation)
 1. the subscriber passes the IASIOs to the filter level that accepts only the IASIOs needed by the ASCEs running in the DASU and discards all the others (Kafka does not provide filtering): the filtering is done on the unique ID of the IASIOs
 1. the next phase is composed of 2 steps that jointly produce the output of the DASU:
     * accepted IASIOs are propagated though the ASCEs, from the bottom to the ASCE that produces the output of the   DASU itself: the data flow is based on the layers of the ASCEs provided by the topology
