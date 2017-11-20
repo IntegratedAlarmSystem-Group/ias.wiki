@@ -44,7 +44,7 @@ From the bottom:
     * each ASCE, as soon as receives the inputs, runs the transfer function and provides its output to the other ASCEs and the DASU
 1. the last layer is the sending of the computation of the DASUs to the BSDB to be available to other entities of the IAS; aside of the kafka publisher, there could be more implementation for example saving in a file or sending to a listener useful for testing.
 
-## Update of the outputs
+## Update of the output
 
 When a set of inputs arrive, the DASU updates its output.
 
@@ -52,4 +52,4 @@ To avoid running the TFs too many times, the subscriber keeps collecting the inp
 
 Normally the inputs are updated often enough to trigger the refresh of the output in time but if it is not the case then the DASU refreshes and sends the ouput. As no new inputs have been received, this means only to recalculate the validity of the ouptut. For example, it could happen that the DASU must provide the output once a second but some of its inputs refresh every minute. This could be the case of a DASU connected to a weather station: changes in wind speed are monitored very often to react immediately but the temperature changes very slowly and can be sampled for example once a minute.
 
-There is a relationship between the refresh rates of the inputs and the refresh rate of the output of the DASU: the refresh rate of the ouput must be equal to shortest refresh rate of the its inputs to detect promptly if ithey are valid or invalid.
+There is a relationship between the refresh rates of the inputs and the refresh rate of the output of the DASU: the refresh rate of the output must be less or equal to shortest refresh rate of the its inputs to detect promptly if they are valid or invalid.
