@@ -37,3 +37,5 @@ The DASU is a 4 layered tool:
     * accepted IASIOs are propagated though the ASCEs, from the bottom to the ASCE that produces the output of the   DASU itself: the data flow is based on the layers of the ASCEs provided by the topology
     * each ASCE, as soon as receives the inputs, runs the transfer function and provides its output to the other ASCEs and the DASU
 1. the last layer is the sending of the computation of the DASUs to the BSDB to be available to other entities of the IAS; aside of the kafka publisher, there could be more implementation for example saving in a file or sending to a listener useful for testing.
+
+[[img/DASU-4layers.png|Dasu 4 layers image]]
