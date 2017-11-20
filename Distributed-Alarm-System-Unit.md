@@ -39,3 +39,5 @@ The DASU is a 4 layered tool:
 1. the last layer is the sending of the computation of the DASUs to the BSDB to be available to other entities of the IAS; aside of the kafka publisher, there could be more implementation for example saving in a file or sending to a listener useful for testing.
 
 [[img/DASU-4layers.png|Dasu 4 layers image]]
+
+<img src=" https://github.com/IntegratedAlarmSystem-Group/ias.wiki.git/img/DASU-4layers.png">
