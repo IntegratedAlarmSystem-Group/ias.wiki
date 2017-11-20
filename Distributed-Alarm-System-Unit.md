@@ -32,7 +32,9 @@ There is a dependency between IASIOs and ASCEs that constitute a flow graph: the
 
 The DASU is a 4 layered tool.
 
-<img src="https://github.com/IntegratedAlarmSystem-Group/ias/wiki/img/DASU-4layers.png" width="50%" height="50%">
+<P align="center">
+  <img src="https://github.com/IntegratedAlarmSystem-Group/ias/wiki/img/DASU-4layers.png" width="50%" height="50%">
+</P>
 
 From the bottom:
 1. the subscriber at the bottom receives the IASIOs from the BSDB or other sources: if IASIOs come from the BSDB they are red from a kafka subscriber but they can be red from JSON files (useful for testing) or from a database (the Cassandra LTDB for example for after the facts investigation)
