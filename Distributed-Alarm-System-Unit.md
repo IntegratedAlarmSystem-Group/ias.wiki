@@ -30,7 +30,11 @@ There is a dependency between IASIOs and ASCEs that constitute a flow graph: the
 
 ## Architecture and data flow
 
-The DASU is a 4 layered tool:
+The DASU is a 4 layered tool.
+
+<img src="https://github.com/IntegratedAlarmSystem-Group/ias/wiki/img/DASU-4layers.png" width="50%" height="50%">
+
+From the bottom:
 1. the subscriber at the bottom receives the IASIOs from the BSDB or other sources: if IASIOs come from the BSDB they are red from a kafka subscriber but they can be red from JSON files (useful for testing) or from a database (the Cassandra LTDB for example for after the facts investigation)
 1. the subscriber passes the IASIOs to the filter level that accepts only the IASIOs needed by the ASCEs running in the DASU and discards all the others (Kafka does not provide filtering): the filtering is done on the unique ID of the IASIOs
 1. the next phase is composed of 2 steps that jointly produce the output of the DASU:
@@ -40,4 +44,4 @@ The DASU is a 4 layered tool:
 
 [[img/DASU-4layers.png|Dasu 4 layers image]]
 
-<div style="text-align:center"><img src="https://github.com/IntegratedAlarmSystem-Group/ias/wiki/img/DASU-4layers.png" width="50%" height="50%"></div>
+
