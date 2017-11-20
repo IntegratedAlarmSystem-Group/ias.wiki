@@ -33,7 +33,7 @@ There is a dependency between IASIOs and ASCEs that constitute a flow graph: the
 The DASU is a 4 layered tool.
 
 <P align="center">
-  <img src="https://github.com/IntegratedAlarmSystem-Group/ias/wiki/img/DASU-4layers.png" width="60%" height="60%">
+  <img src="https://github.com/IntegratedAlarmSystem-Group/ias/wiki/img/DASU-4layers.png" width="75%" height="75%">
 </P>
 
 From the bottom:
