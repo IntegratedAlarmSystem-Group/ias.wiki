@@ -26,7 +26,7 @@
     - Inria team will add a wiki comparison with the evaluation of these options after having more information. The first option will not be evaluated but is good to write whay it was discarded.
     - To consider the SimpleStringConsumer in the core as a reference.
 - About the core distribution: in the first version will be only one queue.
-- About the work with Filippo and first injection of simulated data.
+- About the work with Filippo: there is a first plugin that injects data from the CTA weather station (simulated weather station in the meantime).
 - DASU development advances.
 
 # Next meeting
