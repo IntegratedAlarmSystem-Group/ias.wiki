@@ -40,4 +40,4 @@ The DASU is a 4 layered tool:
 
 [[img/DASU-4layers.png|Dasu 4 layers image]]
 
-<img src=" https://github.com/IntegratedAlarmSystem-Group/ias.wiki/img/DASU-4layers.png">
+<img src="https://github.com/IntegratedAlarmSystem-Group/ias/wiki/img/DASU-4layers.png">
