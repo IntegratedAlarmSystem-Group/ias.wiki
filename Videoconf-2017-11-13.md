@@ -36,6 +36,10 @@
 - Inria team will send screenshots of the current displays
 - Alessandro will add a wiki about the logic of alarms states to solve questions
 
+# Outcome of the week
+- Implementation of functionality to get all the current alarms from the Webserver (used upon connection in the meantime)
+- Inclusion of documentation from comments in the code using Sphinx for the Webserver (Python) and Compodoc for the Display (Angular 4)
+- Pending proposal to read alarms from the Core
 
 # Next meeting:
 Monday 20 of November at 16:00 Germany - 12:00 Chile
