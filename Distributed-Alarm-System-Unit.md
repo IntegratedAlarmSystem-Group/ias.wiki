@@ -54,6 +54,8 @@ Normally the inputs are updated often enough to trigger the refresh of the outpu
 
 There is a relationship between the refresh rates of the inputs and the refresh rate of the output of the DASU: the refresh rate of the output must be less or equal to shortest refresh rate of the its inputs to detect promptly if they are valid or invalid.
 
+The automatic refresh of the output when there are no new inputs is done by timer thread and must be activated by invoking a dedicated method. At the same way, it is possible to inhibit the refresh and reactivate later.
+
 ## DASU java properties
 
 | Property | Default Value | Type | Meaning |
