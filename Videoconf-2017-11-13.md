@@ -1,5 +1,6 @@
 # Participants
 - Alessandro Caproni (ESO)
+- Filippo Fagioli (CTA)
 - Maximiliano Olivares (Inria Chile)
 - Jazmine Maldonado (Inria Chile)
 - Sebastián Fehlandt (Inria Chile)
@@ -16,7 +17,7 @@
 - Validate possibility of internships (at Inria) for development of Plugins
 
 # Summary of discussed topics
-- Presentation of the team members. Presentation of Filippo (CTA).
+- Presentation of the team members. Presentation of Filippo Fagioli (CTA).
 - Demo with current state of development
     - Creation, update and deletion actions on alarm messages
 - To consider that the alarms received are IAS Values
