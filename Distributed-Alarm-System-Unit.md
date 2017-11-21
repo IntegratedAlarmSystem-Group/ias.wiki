@@ -53,3 +53,9 @@ To avoid running the TFs too many times, the subscriber keeps collecting the inp
 Normally the inputs are updated often enough to trigger the refresh of the output in time but if it is not the case then the DASU refreshes and sends the ouput. As no new inputs have been received, this means only to recalculate the validity of the ouptut. For example, it could happen that the DASU must provide the output once a second but some of its inputs refresh every minute. This could be the case of a DASU connected to a weather station: changes in wind speed are monitored very often to react immediately but the temperature changes very slowly and can be sampled for example once a minute.
 
 There is a relationship between the refresh rates of the inputs and the refresh rate of the output of the DASU: the refresh rate of the output must be less or equal to shortest refresh rate of the its inputs to detect promptly if they are valid or invalid.
+
+## DASU java properties
+
+| Property | Default Value | Type | Meaning |
+| -------- | --------------| ---- | ------- |
+| `ias.dasu.threadpoolcoresize` | (Number of available cores)/2| Integer | The size of the pool of the executor service of the DASU |
