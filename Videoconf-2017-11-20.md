@@ -29,5 +29,9 @@
 - About the work with Filippo: there is a first plugin that injects data from the CTA weather station (simulated weather station in the meantime).
 - DASU development advances.
 
+# Planned week tasks:
+- Mention options to get alarms from the Core in the corresponding wiki page : [[Options to get Alarms from IAS Core]]
+- Experiments to compare options 2 and 3 to get Alarms form the Core. Aiming towards the final implementation
+ 
 # Next meeting
 Monday 27 of November at 16:00 Germany - 12:00 Chile
