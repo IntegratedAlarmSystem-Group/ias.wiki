@@ -61,4 +61,4 @@ The automatic refresh of the output when there are no new inputs is done by time
 | Property | Default Value | Type | Meaning |
 | -------- | --------------| ---- | ------- |
 | `ias.dasu.threadpoolcoresize` | (Number of available cores)/2| Integer | The size of the pool of the executor service of the DASU |
-| `ias.dasu.min.allowed.output.refreshrate` | 200msec | Integer | The min allowed refresh rate of the output |
+| `ias.dasu.min.allowed.output.refreshrate` | 100msec | Integer | The min allowed refresh rate of the output |
