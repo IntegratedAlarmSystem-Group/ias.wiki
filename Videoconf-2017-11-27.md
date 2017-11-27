@@ -2,6 +2,7 @@
 - Maximiliano Olivares (Inria Chile)
 - Jazmine Maldonado (Inria Chile)
 - Sebastián Fehlandt (Inria Chile)
+- Filippo Fagioli (ASTRI/CTA)
 
 # Topics to discuss
 - Tasks of the past week
