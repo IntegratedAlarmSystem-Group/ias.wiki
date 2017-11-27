@@ -1,7 +1,6 @@
 # Participants
 - Maximiliano Olivares (Inria Chile)
 - Jazmine Maldonado (Inria Chile)
-- Sebastián Fehlandt (Inria Chile)
 - Filippo Fagioli (ASTRI/CTA)
 
 # Topics to discuss
@@ -24,9 +23,13 @@
 * There will probably be a design review around march or so (but we want to keep it as light and easy as possible)
 * Ale´s flight to SCO booked 31/12/2017: I will be there the first week of january
 
+# Inria Chile´s worklog
+* New option to receive message of the core using websockets. Currently evaluating an implementation using jetty.
+* This option would replace the alternative about using a wrapper on a java class.
+
 # Planned week tasks:
 - Ale to continue with the DASU
-- Experiments to compare options 2 and 3 to get Alarms form the Core. Aiming towards the final implementation and write the conclusion in the wiki page : [[Options to get Alarms from IAS Core]]
+- Experiments to compare options 2 and the new option (send messages from a Java class to the webserver using websockets) to get Alarms form the Core. Aiming towards the final implementation and write the conclusion in the wiki page : [[Options to get Alarms from IAS Core]]
  
 # Next meeting
 Monday 4th of December at 16:00 Germany - 12:00 Chile
