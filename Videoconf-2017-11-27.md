@@ -10,6 +10,7 @@
   * Ale: see below
   * Filippo: any further work from your side? Anything about CTA/ESO collaboration that could be useful to know?
   * Gracia asked to talk with Emilio. Any progress? I was expecting an email from her with the topic he wish to discuss with him (no hurry)
+  * Planned holidays jan/feb?
 - Next steps
 
 # Ale´s worklog
@@ -21,7 +22,7 @@
   * tested against producers and listeners developed ad-hoc i.e. not yet listening and sending data to the BSDB
   * found (and fixed) a bug getting the transfer functions from the JSON CDB
 * There will probably be a design review around march or so (but we want to keep it as light and easy as possible)
-* Ale´s flight to SCObooked  31/12/2017 so I will be there the first week of january
+* Ale´s flight to SCO booked 31/12/2017: I will be there the first week of january
 
 # Planned week tasks:
 - Ale to continue with the DASU
