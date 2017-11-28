@@ -8,8 +8,10 @@
   * progress of the investigation about getting alarms from the core
   * Ale: see below
   * Filippo: any further work from your side? Anything about CTA/ESO collaboration that could be useful to know?
-  * Gracia asked to talk with Emilio. Any progress? I was expecting an email from her with the topic he wish to discuss with him (no hurry)
+  * Grazia asked to talk with Emilio. Any progress? I was expecting an email from her with the topic he wish to discuss with him (no hurry)
+    * For personal reasons, Grazia was not able to coordinate this before, but she will send an email soon.
   * Planned holidays jan/feb?
+    * To be defined this week to be commented on the next meeting.
 - Next steps
 
 # Ale´s worklog
