@@ -30,7 +30,7 @@
 - DASU development advances.
 
 # Planned week tasks:
-- Mention options to get alarms from the Core in the corresponding wiki page : [[Options to get Alarms from IAS Core]]
+- Mention options to get alarms from the Core in the corresponding wiki page : [Options to get Alarms from IAS Core](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/wiki/Options-to-get-Alarms-from-IAS-Core)
 - Experiments to compare options 2 and 3 to get Alarms form the Core. Aiming towards the final implementation
  
 # Next meeting
