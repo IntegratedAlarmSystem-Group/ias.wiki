@@ -7,7 +7,6 @@
 
 # Topics to discuss
 
-
 # Ale´s worklog
 - DASU implementation finished and merged in the develop branch: tests pass with the exception of one ASCE test that fails updating the validity (@see Issue #19)
 
@@ -29,6 +28,30 @@
 - Why is the SimpleStringConsumer not being used in other parts of the IAS Core?
 - Can we see Filippo's mock plugin? Can we use it for our tests?
 - For the plugins, should we start with the Weather Station? Where can we find references for this? 
- 
+
+# Summary of discussed topics
+
+- Alessandro's DASU implementation advances
+
+- Presentation of the Java application to send messages to the webserver using websockets. 
+    - After a brief review in the meeting, the focus will be in favor on the use of Java with the IAS Core classes more than alternative options with Python for the kafka consumer.
+
+- Comments about the next internship. 
+    - The student would arrive on December, 18th. 
+    - To be considered the work on the plugin for the weather station.
+    - Alessandro will send an email with references about this.
+
+- Brief discussion about the use of the IAS Core. At least, should be running applications for converters, plugins and DASUs. The focus on the use of the core will be considered on January.
+
+- Activities to be considered on December:
+
+  - Work on plugins
+  - Performance tests with the SimpleStringConsumer and the connection with the webserver.
+  - Preparation for the next meeting with Emilio, coordinated by Grazia.
+
+- Considerations about the deploy will be evaluated on January.
+
+- Filippo will contact Sebastian to send information about the current implementation of his plugin, as a reference for the future work.
+
 # Next meeting
 Monday 11th of December at 16:00 Germany - 12:00 Chile
