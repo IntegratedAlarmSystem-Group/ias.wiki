@@ -11,7 +11,7 @@
 # Ale´s worklog
 - DASU implementation finished and merged in the develop branch: tests pass with the exception of one ASCE test that fails updating the validity (@see Issue #19)
 
-# (Ale's ?) Planned week tasks:
+# Ale's Planned week tasks:
 - will become more and more busy with the preparation for the temporary transfer, he will get some holidays but has no dates yet
 - before leaving he will fix some minor bugs and upgrade the tools used by the IAS (a task left behind for a while to finish the implementation of the DASU)
 
