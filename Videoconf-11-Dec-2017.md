@@ -13,7 +13,7 @@
 * Started to fix issue #19 i.e. adding the [[Validity]] to the ```IASValue```
 
 # Ale's Planned week tasks:
-* Preparation for TT in CHile
+* Preparation for TT in Chile
 
 # Inria Chile´s worklog
 
