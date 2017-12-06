@@ -10,7 +10,7 @@
 # Ale´s worklog
 * Prepared (pre)release [0.3.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v0.3.0)
 * API docs re-generated
-* Started to wok on issue #19 i.e. adding the [[Validity]] to the ```IASValue```
+* Started to fix issue #19 i.e. adding the [[Validity]] to the ```IASValue```
 
 # Ale's Planned week tasks:
 * Preparation for TT in CHile
