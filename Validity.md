@@ -23,7 +23,7 @@ The DASU gets ```IASValue```s from the IO queues and produce a new ```IASValue``
 The validity of the ```IASValue``` produced by the DASU depends by the validity of its inputs: if all the inputs are valid then th e alarm (or synthetic parameter) produced by the DASU is valid otherwise it is marked as invalid before being pushed in the IO queue.
 
 # Validity update heuristic
-* the plugin sets the validity of each value before pushing to the T queue: unreliable if the monitored system did not provide the value in time; unreliable otherwise; the plugin 
+* the plugin sets the validity of each value before pushing to the T queue: unreliable if the monitored system did not provide the value in time; reliable otherwise; the plugin 
   * set the time when the value has been provided by the monitored system
   * set the time when the values is pushed to the T queue
 * The converter does not change the validity but it
