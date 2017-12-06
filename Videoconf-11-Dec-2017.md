@@ -8,6 +8,8 @@
 # Topics to discuss
 
 # Ale´s worklog
+* Prepared (pre)release [0.3.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v0.3.0)
+* API docs re-generated
 
 
 # Ale's Planned week tasks:
