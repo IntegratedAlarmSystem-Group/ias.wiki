@@ -35,3 +35,12 @@ The validity of the ```IASValue``` produced by the DASU depends by the validity 
   * if it is reliable then the times are used to determine if it is still valid and if it is not he case, it is marked as unreliable
 
 Note that the DASU produces the output even if its input are invalid: in that case the output itself is marked as invalid and the operator will be informed by a proper color coding
+
+# Visualization of the validity
+
+A reliable value (alarm or synthetic parameter) is represented by its assigned colors. 
+For example green if in nominal state and red if in alarm state.
+
+The color or visualization of the values must be changed if not reliable so that operators immediately get such information.
+
+Note that on top of the alarm being set or clear and the validity, the color is also determined by the operational mode.
