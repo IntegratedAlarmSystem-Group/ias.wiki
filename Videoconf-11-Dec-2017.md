@@ -8,6 +8,7 @@
 # Topics to discuss
 
 # Ale´s worklog
+* Ugraded kafka to v1.0 and zookeeper to v3.4.11
 * Prepared (pre)release [0.3.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v0.3.0)
 * API docs re-generated
 * Started to fix issue #19 i.e. adding the [[Validity]] to the ```IASValue```
