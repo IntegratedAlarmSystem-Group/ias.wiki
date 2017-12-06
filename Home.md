@@ -28,6 +28,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 [[IAS git branching]] wiki page describes the actual git branching schema and the purpose of each branch.
 
 ### Minutes of meetings
+* [[Videoconf 11 Dec 2017]]
 * [[Videoconf 04 Dec 2017]]
 * [Videoconf 27 Nov 2017](Videoconf-2017-11-27)
 * [Videoconf 20 Nov 2017](Videoconf-2017-11-20)
