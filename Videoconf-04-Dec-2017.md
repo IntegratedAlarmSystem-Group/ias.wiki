@@ -20,8 +20,10 @@
 - Considerations for comparison of the alternatives
 
 # Inria Chile´s Planned week tasks:
-- Finish implementation of the Kafka consumer in Python (see worklog)
-- Implementation of some tests for comparison
+- Make Web Server's CoreConsumer create, update or filter alarms according to messages from the Core
+- Encapsulate Core's Java Sender to Web Server
+- Create mock Alarms producer in the Core
+- Coordinate next UX Activities
 
 # Inria Chile's questions:
 - What do we need to do to run the whole IAS Core using mock plugins, in order to evaluate "real" load conditions?
