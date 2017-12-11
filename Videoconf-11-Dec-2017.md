@@ -30,6 +30,8 @@
 
 # Questions
 * How is the testing of web server and web applications?
+  * In the IAS Web Server we use the Django testing suite. Everything has been developed with Test Driven Development
+  * In the IAS Display we use Jasmine for unit test of components and services. The AlarmService is tested, the component has only the basic tests since it is a very basic component with data binding and no logic.
 
 # Summary of discussed topics
 
