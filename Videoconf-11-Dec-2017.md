@@ -17,9 +17,16 @@
 * Preparation for TT in Chile
 
 # Inria Chile´s worklog
-
+- Made Web Server's CoreConsumer create, update or filter alarms according to messages from the Core
+- Created mock Alarms producer in the Core
+- Prepared next UX Activities
+- Pending encapsulation of Core's Java Sender to Web Server
 
 # Inria Chile´s Planned week tasks:
+- Finish encapsulation of Core's Java Sender to Web Server
+- Review documentation of weather station subsystems
+- Review plugins code and documentation
+- First steps in plugins development
 
 # Questions
 * How is the testing of web server and web applications?
