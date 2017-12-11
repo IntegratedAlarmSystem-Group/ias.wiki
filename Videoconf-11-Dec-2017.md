@@ -18,7 +18,7 @@
 
 # Inria Chile´s worklog
 - Made Web Server's CoreConsumer create, update or filter alarms according to messages from the Core
-- Created mock Alarms producer in the Core
+- Created Kafka producer of mock Alarms (strings) in the Core (CoreKafkaProducer)
 - Prepared next UX Activities
 - Pending encapsulation of Core's Java Sender to Web Server
 
