@@ -36,4 +36,4 @@
 # Summary of discussed topics
 
 # Next meeting
-Monday 18th of December at 16:00 Germany - 12:00 Chile
+Wednesday 20 of December at 16:00 Germany - 12:00 Chile
