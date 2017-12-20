@@ -31,4 +31,22 @@
 
 # Summary of discussed topics
 
+- Presentation of Cristobal Muñoz. Work on plugins - Inria Chile Internship.
+- About the plugins, it will be considered another repository for the plugins. The weather stations seems to be and independent component.
+- Utils functions should be part of the core in the plugin module.
+- Comments about the current review of the required data from the CDB.
+  - Questions about the state of a node, with childs with alarms.
+    - To consider a priority on the outputs of the DASUs more than other values.
+    - Alarms should be configurated to see child alarms from parents.
+- Presentation of current demo of generated messages sent to kafka, consumed by the webserver and displayed on the basic GUI.
+    - Observations about the states of alarms after stop receiving related messages.
+    - Validity aspects should be considered in the future.
+- VPN problems on mac. Installer for this kind of OS seems to be corrupted.
+    - Should be possible to download another installer from Cisco.
+- ALMA Common Software plugins could be an option after the development of the Weather Station Plugin.
+- Weather Station data could be considered for a next demo.
+- To consider if during the development of the Weather Station plugins could be collected information about the issue #32 in the ias repository.
+
+
 # Next meeting
+Beginning of January, 2018
