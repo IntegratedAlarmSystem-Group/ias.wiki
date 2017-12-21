@@ -4,7 +4,6 @@
 - Maximiliano Olivares (Inria Chile)
 - Jazmine Maldonado (Inria Chile)
 - Cristóbal Muñoz (Inria Chile)
-- Filippo Fagioli (ASTRI/CTA)
 
 # Topics to discuss
 
