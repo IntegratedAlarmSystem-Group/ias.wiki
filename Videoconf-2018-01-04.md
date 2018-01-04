@@ -14,9 +14,9 @@
 # Inria Chile´s worklog (current and last 2 weeks)
 * WebServerSender test (IAS Core)
 * Implementation of validity in IAS WebServer
-* Implementation of validity in IAS Display
+* Implementation of validity in IAS Display (first approach)
 * Implementation and testing of Weather Plugin
-* Indentify cases of disconnection and validity loss
+* Identify cases of disconnection and validity loss
 
 # Questions
 * How should the plugin publish data to the Kafka Queue?
@@ -24,4 +24,9 @@
 
 # Summary of discussed topics
 
+- Review of the tasks developed in the last weeks
+- Cristobal work in the weather station plugin
+- Current work of Alessandro on the item #35
+
 # Next meeting
+Tuesday 9, 15h00. ESO. 
