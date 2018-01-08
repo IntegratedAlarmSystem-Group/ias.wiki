@@ -20,9 +20,10 @@
   * Tzu confirmed that we can use ALMA Cassandra server to save IAS data (this is whatever goes in the BSDB, essentially `IASValue`)
 * Created a wiki page for deviation on the requirements
 
-# Inria worklog
+# Inria worklog (current and last week)
 * Incorporation of CDB to Webserver
 * Finish WebServerSender test
+* Add validity to Webserver and Display
 * Revision of DASU and Converters configuration
 
 # Filippo´s worklog
