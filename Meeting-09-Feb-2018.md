@@ -12,7 +12,7 @@
   * a tester to collaborate with us (delayed to when a version of the IAS is running at the OSF)
   * IAS deplyment and release cycle: Tzu would like to join it to the ALMA online life cycle at least for testing; the IAS is independent of ALMA so we would like to have IAS releases independent as well during the development
   * Tzu confirmed that we can use ALMA Cassandra server to save IAS data (this is whatever goes in the BSDB, essentially `IASValue`)
-
+* Created a wiki page for deviation on the requirements 
 # Inria worklog
 
 # Filippo´s worklog
