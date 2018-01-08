@@ -2,6 +2,8 @@
 
 # Topics to discuss
 * *IAS demo is scheduled for 05/Feb*
+* Priorities from [Issue #4](https://github.com/IntegratedAlarmSystem-Group/ias/issues/4): I propose 4 priorities, apart of the active/inactive state of the alarm. Is that ok?
+* web application should access the IAS CDB to get alarm configurations. Is there any plan/idea about that?
 
 # Ale´s worklog
 * Asked Emilio about next plugin as I would like to implement in the IAS one of the scripts implemented by operators. A reply expected early this week. Is there something else that Cristobal would like to do in the mean time?
