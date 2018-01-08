@@ -19,6 +19,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Covert raw monitor point and values in &brvbar;AS data type|Raw-type-converter]]
     * [[Computing-Element-(ASCE)]]
     * [[Distributed Alarm System Unit|Distributed-Alarm-System-Unit]]
+    * [[Supervisor]]
     * [[Validity]]
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
