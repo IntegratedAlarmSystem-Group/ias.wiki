@@ -1,0 +1,1 @@
+The Supervisor is the container of of the DASU: it allows to run more DASUs in the same JVM.
