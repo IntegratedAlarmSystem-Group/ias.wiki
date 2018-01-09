@@ -19,6 +19,7 @@
   * IAS deplyment and release cycle: Tzu would like to join it to the ALMA online life cycle at least for testing; the IAS is independent of ALMA so we would like to have IAS releases independent as well during the development
   * Tzu confirmed that we can use ALMA Cassandra server to save IAS data (this is whatever goes in the BSDB, essentially `IASValue`)
 * Created a wiki page for deviation on the requirements
+* ESO/CTA collaboration news will be out soon as they final final text has been produced
 
 # Inria worklog (current and last week)
 * Incorporation of CDB to Webserver
