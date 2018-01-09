@@ -20,6 +20,7 @@
   * Tzu confirmed that we can use ALMA Cassandra server to save IAS data (this is whatever goes in the BSDB, essentially `IASValue`)
 * Created a wiki page for deviation on the requirements
 * ESO/CTA collaboration news will be out soon as they final final text has been produced
+* Emilio gave us the python source codes of the operator alarm panels. Could the next plugin be one of them?
 
 # Inria worklog (current and last week)
 * Incorporation of CDB to Webserver
