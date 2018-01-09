@@ -31,7 +31,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 
 ### Minutes of meetings
 #### 2018
-* [Meeting 09 Jan 2018](Meeting-09-Feb-2018)
+* [[Meeting-09-January-2018]]
 * [Videoconf 04 Jan 2018](Videoconf-2018-01-04)
 #### 2017
 * [Videoconf 20 Dic 2017](Videoconf-2017-12-20)
