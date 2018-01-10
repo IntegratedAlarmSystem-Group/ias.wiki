@@ -13,3 +13,7 @@ Wiki page for organizing the demo scheduled for Feb the 5th, 2018 at ALMA/ESo in
 
 # Notes
 - We will use the JSON CDB for the demo
+
+# Setup
+- `IAS_ROOT=/home/ias/IasRoot` is the folder with the binaries of the core
+  - the IAS_ROOT can be re-used by ias-eso and ias-inria without the need to rebuild the core
