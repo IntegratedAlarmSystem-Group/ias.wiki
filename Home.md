@@ -51,5 +51,5 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 ------
 
 ## Other telecons and events
-
+* [[ALMA-demo-05-Feb-2018]]
 * [[Telecon with ASTRI CTA]]
