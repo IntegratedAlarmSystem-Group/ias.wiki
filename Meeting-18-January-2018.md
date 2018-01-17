@@ -21,5 +21,6 @@
 * Implementation of script to build CDB JSONs for the demo
 * Make weather plugin not update values if they are too old
 * Basic configuration of Plugins, DASUs and Converters for the demo
+* Update WebServer according to changes in the IAS Core: make CoreConsumer get ID from the fullRunningID
 
 # Filippo´s worklog
