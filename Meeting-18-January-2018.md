@@ -1,4 +1,9 @@
 # Participants
+* Alessandro Caproni (ESO)
+* Sebastián Fehlandt (Inria Chile)
+* Jazmine Maldonado (Inria Chile)
+* Maximiliano Olivares (Inria Chile)
+* Cristóbal Muñoz (Universidad de Chile, Inria Chile)
 
 # Topics to discuss
 * Status of the Demo. I would make the release when the development of the Supervisor will be finished. Is that Ok?
