@@ -1,5 +1,6 @@
 # Participants
 * Alessandro Caproni (ESO)
+* Filippo Fagioli 
 * Sebastián Fehlandt (Inria Chile)
 * Jazmine Maldonado (Inria Chile)
 * Maximiliano Olivares (Inria Chile)
