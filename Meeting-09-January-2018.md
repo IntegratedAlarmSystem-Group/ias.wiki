@@ -1,4 +1,10 @@
 # Participants
+* Alessandro Caproni (ESO)
+* Filippo Fagioli (ASTRI/CTA)
+* Sebastián Fehlandt (Inria Chile)
+* Jazmine Maldonado (Inria Chile)
+* Maximiliano Olivares (Inria Chile)
+* Cristóbal Muñoz (Universidad de Chile, Inria Chile)
 
 # Topics to discuss
 * *IAS demo is scheduled for 05/Feb*
