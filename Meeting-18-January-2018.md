@@ -8,6 +8,11 @@
 * Priority: Emilio, Bernard and myself agreed to have 4 priorities in the core to be mapped in 2 levels the display. The mapping in the display must be customizable in case need more levels in the panels in future.
    * Is there a config file for the web-server/display?
 
-# Inria worklog (current and last week)
+# Inria Chile's worklog (current and last week)
+* Improve validity in Webserver, to identify when messages are not coming from a monitoring point and change its validity accordingly
+* Replaced SimpleStringConsumer by KafkaIasiosConsumer in the WebServerSender
+* Implementation of script to build CDB JSONs for the demo
+* Make weather plugin not update values if they are too old
+* Basic configuration of Plugins, DASUs and Converters for the demo
 
 # Filippo´s worklog
