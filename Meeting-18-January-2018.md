@@ -24,5 +24,5 @@
 * Update WebServer according to changes in the IAS Core: make CoreConsumer get ID from the fullRunningID
 
 # Filippo´s worklog
-* Add the DASU element, now the DASU can read from the converter kafka topic and write alarm if there are.
+* Test the DASU element, now the DASU can read from the converter kafka topic and write alarm if there are.
 
