@@ -12,7 +12,7 @@ The following tools must be installed on the linux box:
 * ant
 * ant-contrib
 * java jdk (at the present we adopt [OpenJDk](http://openjdk.java.net/))
-* [scala](http://www.scala-lang.org/) v.2.14
+* [scala](http://www.scala-lang.org/) v.2.12.4
 * python 2.7 is usually installed together with the operating system
 * [zookeeper](https://zookeeper.apache.org/) 
 * [kafka](https://kafka.apache.org/)
