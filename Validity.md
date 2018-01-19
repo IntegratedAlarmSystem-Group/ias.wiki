@@ -16,11 +16,11 @@ Even if the monitored system produced the fresh value in time, its validity must
 
 Adding timestamps for each steps allows to identify the bottleneck.
 
-# Validity of a ```IASValue``` produced by DASUs
+# Validity of a `IASValue` produced by DASUs
 
-The DASU gets ```IASValue```s from the IO queues and produce a new ```IASValue``` delegating by a set of ASCEs.
+A DASU gets a set of `IASValue` from the IO queues and produces a new `IASValue` by delegating to a set of ASCEs.
 
-The validity of the ```IASValue``` produced by the DASU depends by the validity of its inputs: if all the inputs are valid then th e alarm (or synthetic parameter) produced by the DASU is valid otherwise it is marked as invalid before being pushed in the IO queue.
+The validity of the output of the DASU depends on the validity of its inputs: if all the inputs are valid then the alarm (or synthetic parameter) produced by the DASU is valid otherwise it is marked as invalid before being pushed in the IO queue.
 
 # Validity update heuristic
 * the plugin sets the validity of each value before pushing to the T queue: unreliable if the monitored system did not provide the value in time; reliable otherwise; the plugin 
