@@ -63,4 +63,4 @@ The automatic refresh of the output when there are no new inputs is done by time
 | `ias.dasu.threadpoolcoresize` | (Number of available cores)/2| Integer | The size of the pool of the executor service of the DASU |
 | `ias.dasu.min.allowed.output.refreshrate` | 250 | Integer (msec) | The min allowed refresh rate of the output |
 | `ias.dasu.stats.timeinterval` | 10 | Integer>=0 (min) | The time interval to log statistics ; 0 disable the logging of statistics |
-| `ias.dasu.min.output.generation.margin`| 100 | Integer>=0 | Number of msec. to anticipate the generation of the output to reduce the risk to run out of time |
+| `ias.dasu.min.output.generation.margin`| 100 | Integer>=0 (msec) | Number of msec. to anticipate the generation of the output to reduce the risk to run out of time |
