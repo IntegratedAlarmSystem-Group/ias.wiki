@@ -18,4 +18,4 @@ There is essentially nothing omplicate in the implementation of the Supervisor a
 
 | Property | Default Value | Type | Meaning |
 | -------- | --------------| ---- | ------- |
-| `ias.superv.autosend.time` | 5 | Integer>=0 | The time interval (secs) to automatic send the last calculated output; a value of 0 disables the out sending |
+| `ias.supervisor.autosend.time` | 5 | Integer>=0 | The time interval (secs) to automatic send the last calculated output; a value of 0 disables the out sending |
