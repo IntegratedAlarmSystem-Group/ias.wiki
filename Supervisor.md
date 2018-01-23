@@ -15,3 +15,6 @@ The Supervisor itself implements the `OutputPublisher`and `InputSubscriber` inte
 The Supervisor gets the data from its consumer i.e. from the Kafka BSDB, and forward them to the listeners of the DASUs. The only computation consists in partitioning the received IASIOs to send them only to the DASUs that expect such inputs.
 
 There is essentially nothing omplicate in the implementation of the Supervisor apart of this trick is clear.
+| Property | Default Value | Type | Meaning |
+| -------- | --------------| ---- | ------- |
+| `ias.superv.autosend.time` | 5 | Integer | The time interval (secs) to automatic send the last calculated output |
