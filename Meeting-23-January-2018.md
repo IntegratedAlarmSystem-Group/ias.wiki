@@ -15,4 +15,5 @@
 # Inria Chile's worklog (current and last week)
 
 # Filippo´s worklog
-
+* Test the supervisor and DASU;
+* Cassandra overview for storage IASValue.
