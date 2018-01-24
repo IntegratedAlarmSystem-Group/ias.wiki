@@ -24,8 +24,8 @@
 
 # Summary:
 * Required for the demo: Kill the plugin and restart the plugin or the webserver
-* Webserversender should be able to reconnect, to it in both Java and bash. Add and Issue for this.
-* Color patterns should be able to show clear/set, valid/invalid and operational state. Add issue and/or wiki page with the color pattern to be used.
+* Webserversender should be able to reconnect, to it in both Java and bash. (Created issue [#56](https://github.com/IntegratedAlarmSystem-Group/ias/issues/56))
+* Color patterns should be able to show clear/set, valid/invalid and operational state. (Updated issue [#5](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/5))
 * It is required to see a set alarm, even if it is invalid
 * General comments about the cdb:
   - Consider to add the cdb for the demo in the integration space
