@@ -28,6 +28,6 @@
 * Color patterns should be able to show clear/set, valid/invalid and operational state. It is required to see a set alarm, even if it is invalid (Updated IAS Display's issue [#5](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/5))
 * General comments about the cdb:
   - Consider to add the cdb for the demo in the integration space
-  - Consider a cdb path for the demo
   - Integration space and cdb for the demo could be useful for integration tests
+  - Consider to allow a CDB path as argument (Created issue [#57](https://github.com/IntegratedAlarmSystem-Group/ias/issues/57))
 * Pending update for the issue about timestamp. Validation could be avoid in the meantime if the issue can not be solved by the time of the demo.
