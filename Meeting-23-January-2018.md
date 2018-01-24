@@ -7,13 +7,28 @@
 * Cristóbal Muñoz (Universidad de Chile, Inria Chile)
 
 # Topics to discuss
-* Status of the Demo. 
+* Status of the Demo.
 
 # Ale´s worklog
 * Issue #52.
 
 # Inria Chile's worklog (current and last week)
+* Installation of repos in Server for demo
+* Update weather plugin
+* Update the demo to use the Supervisor
+* Improvement of table view of the IAS Display 
 
 # Filippo´s worklog
 * Test the supervisor and DASU;
 * Cassandra overview for storage IASValue.
+
+# Summary:
+* Required for the demo: Kill the plugin and restart the plugin or the webserver
+* Webserversender should be able to reconnect, to it in both Java and bash. Add and Issue for this.
+* Color patterns should be able to show clear/set, valid/invalid and operational state. Add issue and/or wiki page with the color pattern to be used.
+* It is required to see a set alarm, even if it is invalid
+* General comments about the cdb:
+  - Consider to add the cdb for the demo in the integration space
+  - Consider a cdb path for the demo
+  - Integration space and cdb for the demo could be useful for integration tests
+* Pending update for the issue about timestamp. Validation could be avoid in the meantime if the issue can not be solved by the time of the demo.
