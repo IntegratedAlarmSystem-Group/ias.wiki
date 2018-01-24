@@ -29,6 +29,6 @@
 * General comments about the cdb:
   - Consider to add the cdb for the demo in the integration space
   - Integration space and cdb for the demo could be useful for integration tests
-  - Consider to allow a CDB path as argument (Created issue [#57](https://github.com/IntegratedAlarmSystem-Group/ias/issues/57))
+  - Consider to allow a CDB path as argument (Created issue [#55](https://github.com/IntegratedAlarmSystem-Group/ias/issues/55))
 * Apparently there is an issue with plugins validity, once they are set as invalid they do not recover even if the messages are received in time again. To be further reviewed, issue will be created accordingly.
 * Pending update for the issue about timestamp. Validation could be avoid in the meantime if the issue can not be solved by the time of the demo.
