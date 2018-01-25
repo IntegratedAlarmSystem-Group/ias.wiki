@@ -8,7 +8,7 @@ At the present a value can only be either ```Reliable``` or ```Unreliable```. Th
 # Validity of a `IASValue` produced by plugins 
 
 The validity must be set as unreliable by a plugin if a fresh value is not provided in time by the monitored system.
-The value provided buy a monitored system travels through the network to be stored in a temporary kafka queue (T): it is processed by the Converter and stored as * `IASValue` in the IO queue to be processed by the DASUs.
+The value provided by a monitored system travels through the network to be stored in a temporary kafka queue (T): it is processed by the Converter and stored as * `IASValue` in the IO queue to be processed by the DASUs.
 
 Even if the monitored system produced the fresh value in time, its validity must be re-evaluated when processing because of
 * network problem sending the value to the T queue
