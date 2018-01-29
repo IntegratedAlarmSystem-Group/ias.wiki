@@ -16,7 +16,7 @@
       * Supervisor (with DASU and ASCEs for weather)
       * Supervisor (with DASU and ASCEs for simulated plugin)
    * What do we need for the web applications?
- 
+   * The only change I propose to the CDB in ias-inria is to use only 2 supervisors: one for the weather stations and another one for the simulated plugin 
 
 # Ale´s worklog
 * Issue #52: still something to be fixed
