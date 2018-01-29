@@ -8,7 +8,14 @@
 
 # Topics to discuss
 * CTA-ESO collaboration published in the CTA news page
-* Status of the Demo.
+* Status of the Demo. I have seen no updates in the [demo wiki](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/ALMA-demo-05-Feb-2018). Are we duplicating the effort? We decided to have the demo running in the ias home with the JSON CDB. 
+   * I propose to run all the tools within a shell so that we can kill them, show what happens, restart and show again what happens. We need the following shells
+      * the weather station plugin
+      * simulated plugin (to open later)
+      * converter
+      * Supervisor (with DASU and ASCEs for weather)
+      * Supervisor (with DASU and ASCEs for simulated plugin)
+ 
 
 # Ale´s worklog
 * Issue #52: still something to be fixed
