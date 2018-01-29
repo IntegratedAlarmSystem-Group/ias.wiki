@@ -15,15 +15,22 @@
       * converter
       * Supervisor (with DASU and ASCEs for weather)
       * Supervisor (with DASU and ASCEs for simulated plugin)
+   -  R: We already have scripts to run everything remotely using Screen, which allows us to reattach to those processes by name and stop them, making handling easier.
    * What do we need for the web applications?
+     R: WebServer: Python3, Python pip, Virtualenv, Redis; Display: NodeJS, Angular CLI, npm. But this installation is already done.
    * The only change I propose to the CDB in ias-inria is to use only 2 supervisors: one for the weather stations and another one for the simulated plugin 
 
 # Ale´s worklog
 * Issue #52: still something to be fixed
 * Issue #55: implemented and merged in the develop branch
 
-
 # Inria Chile's worklog (current and last week)
+* Improve IAS Display's tabular view
+* Update demo to use Supervisor
+* Update demo in order to use Screen to run the different components
+* Add automatic reconnection to WebServerSender
+* Preliminary definition of Alarm's colors and symbols
+* First installation of the demo on the final Server
 
 # Filippo´s worklog
 
