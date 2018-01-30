@@ -37,7 +37,7 @@
 
 # Tasks for this week
 * IAS Core:
-  - There is a typo on the definition of "INITIALIZATION" operational mode. Issue [#59](https://github.com/IntegratedAlarmSystem-Group/ias/issues/59))
+  - There is a typo on the definition of "INITIALIZATION" operational mode (issue [#59](https://github.com/IntegratedAlarmSystem-Group/ias/issues/59))
 * Plugins (issue [#1](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/1)):
   - Move Dummy Plugin from integration-tools to plugin repo, with a README
   - Add the rest of the operational modes to the Dummy Plugin
