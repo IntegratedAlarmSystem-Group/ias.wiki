@@ -46,7 +46,7 @@
   - [ ] Change default "Overview" view (issue [#8](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/8))
   - [ ] Check reconnection issues (issue [#9](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/9))
 * IAS WebServer:
-  - Remove old Alarms CDB and refactor of code (issue [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues))
+  - [ ] Remove old Alarms CDB and refactor of code (issue [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues))
 * Demo:
   - [ ] Update CDB to use 2 Supervisors: one for the weather plugin and another one for the dummy plugin
   - [ ] Create CDB in a new dedicated folder outside of the integration tools
