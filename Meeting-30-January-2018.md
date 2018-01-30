@@ -33,5 +33,6 @@
 * First installation of the demo on the final Server
 
 # Filippo´s worklog
+* Install and test confluent.
 
 # Summary:
