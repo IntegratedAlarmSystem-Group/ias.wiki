@@ -18,7 +18,7 @@
    -  R: We already have scripts to run everything remotely using Screen, which allows us to reattach to those processes by name and stop them, making handling easier.
    * What do we need for the web applications?
      R: WebServer: Python3, Python pip, Virtualenv, Redis; Display: NodeJS, Angular CLI, npm. But this installation is already done.
-   * The only change I propose to the CDB in ias-inria is to use only 2 supervisors: one for the weather stations and another one for the simulated plugin 
+   * The only change I propose to the CDB in ias-inria is to use only 2 supervisors: one for the weather stations and another one for the simulated plugin:
 
 # Ale´s worklog
 * Issue #52: still something to be fixed
@@ -35,4 +35,19 @@
 # Filippo´s worklog
 * Install and test confluent.
 
-# Summary:
+# Tasks for this week
+* IAS Core:
+  - There is a typo on the definition of "INITIALIZATION" operational mode. Issue [#59](https://github.com/IntegratedAlarmSystem-Group/ias/issues/59)
+* Plugins:
+  - Move Dummy Plugin from integration-tools to plugin repo, with a README
+  - Add the rest of the operational modes to the Dummy Plugin
+* IAS Display:
+  - Check reconnection issues
+  - Replace Alma logo by IAS logo
+  - Change default "Overview" view
+* IAS WebServer:
+  - Remove old Alarms CDB and refactor of code. Issue [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues)
+* Demo:
+  - Update CDB to use 2 Supervisors: one for the weather plugin and another one for the dummy plugin
+  - Create CDB in a new dedicated folder outside of the integration tools
+  - Change Converter and Supervisor in order to use iasRun passing the CDB path as argument
