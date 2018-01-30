@@ -38,7 +38,7 @@
 # Tasks for this week
 * IAS Core:
   - There is a typo on the definition of "INITIALIZATION" operational mode. Issue [#59](https://github.com/IntegratedAlarmSystem-Group/ias/issues/59))
-* Plugins (issue [#1](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/1):
+* Plugins (issue [#1](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/1)):
   - Move Dummy Plugin from integration-tools to plugin repo, with a README
   - Add the rest of the operational modes to the Dummy Plugin
 * IAS Display:
@@ -46,7 +46,7 @@
   - Change default "Overview" view (issue [#8](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/8))
   - Check reconnection issues (issue [#9](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/9))
 * IAS WebServer:
-  - Remove old Alarms CDB and refactor of code. Issue [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues)
+  - Remove old Alarms CDB and refactor of code (issue [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues))
 * Demo:
   - Update CDB to use 2 Supervisors: one for the weather plugin and another one for the dummy plugin
   - Create CDB in a new dedicated folder outside of the integration tools
