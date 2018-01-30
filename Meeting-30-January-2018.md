@@ -50,4 +50,4 @@
 * Demo:
   - Update CDB to use 2 Supervisors: one for the weather plugin and another one for the dummy plugin
   - Create CDB in a new dedicated folder outside of the integration tools
-  - Change Converter and Supervisor in order to use iasRun passing the CDB path as argument
+  :white_check_mark: Change Converter and Supervisor in order to use iasRun passing the CDB path as argument
