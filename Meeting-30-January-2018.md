@@ -39,8 +39,8 @@
 * IAS Core:
   - [ ] There is a typo on the definition of "INITIALIZATION" operational mode (issue [#59](https://github.com/IntegratedAlarmSystem-Group/ias/issues/59))
 * Plugins (issue [#1](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/1)):
-  - [ ] Move Dummy Plugin from integration-tools to plugin repo, with a README
-  - [ ] Add the rest of the operational modes to the Dummy Plugin
+  - [x] Move Dummy Plugin from integration-tools to plugin repo, with a README
+  - [x] Add the rest of the operational modes to the Dummy Plugin
 * IAS Display:
   - [ ] Replace Alma logo by IAS logo (issue [#7](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/7))
   - [ ] Change default "Overview" view (issue [#8](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/8))
