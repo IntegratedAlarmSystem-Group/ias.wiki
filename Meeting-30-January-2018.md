@@ -42,12 +42,12 @@
   - [x] Move Dummy Plugin from integration-tools to plugin repo, with a README
   - [x] Add the rest of the operational modes to the Dummy Plugin
 * IAS Display:
-  - [ ] Replace Alma logo by IAS logo (issue [#7](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/7))
-  - [ ] Change default "Overview" view (issue [#8](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/8))
+  - [x] Replace Alma logo by IAS logo (issue [#7](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/7))
+  - [x] Change default "Overview" view (issue [#8](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/8))
   - [ ] Check reconnection issues (issue [#9](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/9))
 * IAS WebServer:
   - [ ] Remove old Alarms CDB and refactor of code (issue [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues))
 * Demo:
-  - [ ] Update CDB to use 2 Supervisors: one for the weather plugin and another one for the dummy plugin
-  - [ ] Create CDB in a new dedicated folder outside of the integration tools
+  - [x] Update CDB to use 2 Supervisors: one for the weather plugin and another one for the dummy plugin
+  - [x] Create CDB in a new dedicated folder outside of the integration tools
   - [x] Change Converter and Supervisor in order to use iasRun passing the CDB path as argument
