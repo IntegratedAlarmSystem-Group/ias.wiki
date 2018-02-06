@@ -8,7 +8,7 @@ At the present a value can only be either ```Reliable``` or ```Unreliable```. Th
 # Validity of a `IASValue` produced by plugins 
 
 The validity must be set as unreliable by a plugin if a fresh value is not provided in time by the monitored system.
-The value provided by a monitored system travels through the network to be stored in a temporary kafka queue (T): it is processed by the Converter and stored as * `IASValue` in the IO queue to be processed by the DASUs.
+The value provided by a monitored system travels through the network to be stored in a temporary kafka queue (T): it is processed by the Converter and stored as `IASValue` in the IO queue to be processed by ASCEs.
 
 Even if the monitored system produced the fresh value in time, its validity must be re-evaluated when processing because of
 * network problem sending the value to the T queue
@@ -16,11 +16,11 @@ Even if the monitored system produced the fresh value in time, its validity must
 
 Adding timestamps for each steps allows to identify the bottleneck.
 
-# Validity of a `IASValue` produced by DASUs
+# Validity of a `IASValue` produced by ASCEs
 
-A DASU gets a set of `IASValue` from the IO queues and produces a new `IASValue` by delegating to a set of ASCEs.
+A ASCE gets a set of `IASValue` in input from the IO queues or other ASCEs and produces a new `IASValue` by running the TF.
 
-The validity of the output of the DASU depends on the validity of its inputs: if all the inputs are valid then the alarm (or synthetic parameter) produced by the DASU is valid otherwise it is marked as invalid before being pushed in the IO queue.
+The validity of the output of the ASCE depends on the validity of its inputs: if all the inputs are valid then the alarm (or synthetic parameter) produced by the ASCE is valid otherwise it is marked as invalid before being pushed in the IO queue. The validity of the inputs depends on the point in time when it is requested because it depends on the last update time of the input and its refresh rate
 
 # Validity update heuristic
 * the plugin sets the validity of each value before pushing to the T queue: unreliable if the monitored system did not provide the value in time; reliable otherwise; the plugin 
@@ -30,17 +30,6 @@ The validity of the output of the DASU depends on the validity of its inputs: if
   * set the time when the value has been pulled from the queue
   * set the time when the value has been converted in a ```IASValue```
   * set the value when the ```IASValue``` is pushed into the IO queue
-* The DASU updates the validity of each ```IASValue``` it receives _before_ sending the values to the ASCEs to produce the alarm or the sythetic parameter
-  * If the validity is not reliable, it is not changed
-  * if it is reliable then the times are used to determine if it is still valid and if it is not he case, it is marked as unreliable
+* When calculating the validity of the output, the ASCE validates the validity of each ```IASValue``` it receives (input) against its refresh rate and the actual timestamp
 
-Note that the DASU produces the output even if its input are invalid: in that case the output itself is marked as invalid and the operator will be informed by a proper color coding
-
-# Visualization of the validity
-
-A reliable value (alarm or synthetic parameter) is represented by its assigned colors. 
-For example green if in nominal state and red if in alarm state.
-
-The color or visualization of the values must be changed if not reliable so that operators immediately get such information.
-
-Note that on top of the alarm being set or clear and the validity, the color is also determined by the operational mode.
+Note that the ASCEs produce the output even if its inputs are invalid: in that case the output itself is marked as invalid and the operator will be informed by a proper color coding
