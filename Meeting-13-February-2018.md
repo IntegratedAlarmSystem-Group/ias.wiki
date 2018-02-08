@@ -17,7 +17,8 @@
   * ...
 
 # Ale´s worklog
-* Issue #52: hopefully fixed
+* Issue #52: finally fixed
+* prepared release 1.0.0 of the core, including API docs
 
 # Inria Chile's worklog (current and last week)
 
