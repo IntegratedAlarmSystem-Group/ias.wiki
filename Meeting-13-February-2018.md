@@ -6,6 +6,7 @@
 * Maximiliano Olivares (Inria Chile)
 
 # Topics to discuss
+
 * Identifier of _SINK_ core nodes like the WebServerSender or the Cassandra client
   * IMO they should have a unique Identifier like other core clients but with no parent like the Supervisor
   * should send the heartbeat like other tools will do
@@ -21,6 +22,9 @@
 * Preset table of alarms would also be useful (the identifiers to show in the table given in a text file)
 * Is it time to start thinking of how to show new alarms and allow the user to ACK? A light version without recursion would be fine at the beginning
   * Shelving?
+
+We will create tickets out of the points to discuss and I would like to fix the milestones for the next release, considering that the core, sever and displays (could) have a different life cycle. Still, we can make the next release all together: what about the end of February?
+* As a minimum, issue [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63) and [#58](https://github.com/IntegratedAlarmSystem-Group/ias/issues/58) would be my next task but they can be more time consuming than expected
 
 # Ale´s worklog
 * Issue #52: finally fixed
