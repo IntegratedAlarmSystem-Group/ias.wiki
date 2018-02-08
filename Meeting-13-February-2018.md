@@ -10,11 +10,17 @@
   * IMO they should have a unique Identifier like other core clients but with no parent like the Supervisor
   * should send the heartbeat like other tools will do
 * Once we have the heartbeat in place we should probably have a tool that checks the healthiness of the alarm system and provide alarms by means of ASCE/DASU as usual. If something is wrong an alarm should appear in the user panel
-* Is it time to start thinking of the final GUI for the user? We should have a kind of checkbox for main subsystems where the user presses to have details
+* Is it time to start thinking of the production? We should have a kind of checkbox for main subsystems where the user presses to have details
   * one box can be the weather station
   * one box can be the status of the alarm system
   * ACS
   * ...
+* Is it possible to have a tabular view of alarms automatically generated with filter capabilities?
+  * no filters shows everything
+  * filter (regular expression?) shows only the alarms whose identifiers matches with the given regular expression
+* Preset table of alarms would also be useful (the identifiers to show in the table given in a text file)
+* Is it time to start thinking of how to show new alarms and allow the user to ACK? A light version without recursion would be fine at the beginning
+  * Shelving?
 
 # Ale´s worklog
 * Issue #52: finally fixed
