@@ -29,6 +29,7 @@ We will create tickets out of the points to discuss and I would like to fix the 
 # Ale´s worklog
 * Issue #52: finally fixed
 * prepared release 1.0.0 of the core, including API docs
+* Asked Jonathan for a laptop/pc to show IAS panels in the OSF control room
 
 # Inria Chile's worklog (current and last week)
 
