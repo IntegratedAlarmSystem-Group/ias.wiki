@@ -31,7 +31,7 @@ We will create tickets out of the points to discuss and I would like to fix the 
 * prepared release 1.0.0 of the core, including API docs
 * Asked Jonathan for a laptop/pc to show IAS panels in the OSF control room
 * Core updated to python 3
-* IAS provides user friendly scripts to start supervisors and converters (Issue #62)
+* IAS provides user friendly scripts to start supervisors and converters (Issue [#62](https://github.com/IntegratedAlarmSystem-Group/ias/issues/62))
 
 # Inria Chile's worklog (current and last week)
 
