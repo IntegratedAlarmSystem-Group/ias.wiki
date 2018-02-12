@@ -34,6 +34,14 @@ We will create tickets out of the points to discuss and I would like to fix the 
 * IAS provides user friendly scripts to start supervisors and converters (Issue [#62](https://github.com/IntegratedAlarmSystem-Group/ias/issues/62))
 
 # Inria Chile's worklog (current and last week)
+* Refactor of IAS Webserver in order to remove the unnecessary Alarms database and replace it by an in-memory data structure
+* Upgrade of Webserver's Django Channels to versions 2.x
+* Prevent AlarmWeatherStationPlugin from crashing when data cannot be retrieved from the Weather Station
+* Releases:
+  - IAS Webserver
+  - IAS Display
+  - IAS Plugins
+  - Integration Tools
 
 # Filippo´s worklog
 
