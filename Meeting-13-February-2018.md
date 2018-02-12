@@ -27,7 +27,7 @@ We will create tickets out of the points to discuss and I would like to fix the 
 * As a minimum, issue [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63) and [#58](https://github.com/IntegratedAlarmSystem-Group/ias/issues/58) would be my next task but they can be more time consuming than expected
 
 # Ale´s worklog
-* Issue #52: finally fixed
+* Issue [#52](https://github.com/IntegratedAlarmSystem-Group/ias/issues/52): finally fixed
 * prepared release 1.0.0 of the core, including API docs
 * Asked Jonathan for a laptop/pc to show IAS panels in the OSF control room
 * Core updated to python 3
