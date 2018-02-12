@@ -22,6 +22,8 @@
 * Preset table of alarms would also be useful (the identifiers to show in the table given in a text file)
 * Is it time to start thinking of how to show new alarms and allow the user to ACK? A light version without recursion would be fine at the beginning
   * Shelving?
+* How can we parse the Weather Station timestamps?
+* Should we lower the logging level in production? DEBUG seems to be too much
 
 We will create tickets out of the points to discuss and I would like to fix the milestones for the next release, considering that the core, sever and displays (could) have a different life cycle. Still, we can make the next release all together: what about the end of February?
 * As a minimum, issue [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63) and [#58](https://github.com/IntegratedAlarmSystem-Group/ias/issues/58) would be my next task but they can be more time consuming than expected
