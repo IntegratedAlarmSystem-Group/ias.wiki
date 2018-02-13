@@ -18,11 +18,14 @@
 * Is it possible to have a tabular view of alarms automatically generated with filter capabilities?
   * no filters shows everything
   * filter (regular expression?) shows only the alarms whose identifiers matches with the given regular expression
+  * Inria: We can add filters to current table as a first step. Then we can add preset filters for each different system. Then we can create the main overview where each subsystems is linked to a set of filters in the table view. (Create tickets for this)
 * Preset table of alarms would also be useful (the identifiers to show in the table given in a text file)
 * Is it time to start thinking of how to show new alarms and allow the user to ACK? A light version without recursion would be fine at the beginning
   * Shelving?
 * How can we parse the Weather Station timestamps?
+  * Inria will send examples of the timestamps to request info.
 * Should we lower the logging level in production? DEBUG seems to be too much
+  * Yes, this can be done in the CDB
 
 We will create tickets out of the points to discuss and I would like to fix the milestones for the next release, considering that the core, sever and displays (could) have a different life cycle. Still, we can make the next release all together: what about the end of February?
 * As a minimum, issue [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63) and [#58](https://github.com/IntegratedAlarmSystem-Group/ias/issues/58) would be my next task but they can be more time consuming than expected
@@ -35,10 +38,11 @@ We will create tickets out of the points to discuss and I would like to fix the 
 * IAS provides user friendly scripts to start supervisors and converters (Issue [#62](https://github.com/IntegratedAlarmSystem-Group/ias/issues/62))
 * Renamed packages to avoid references to prototype (Issue [#45](https://github.com/IntegratedAlarmSystem-Group/ias/issues/45)). Should you better refresh your installations with the trunk of the develop branch?
 * Asked a ALMA VPN account for Sebastian [IT-26911](https://jira.alma.cl/browse/IT-26911). ALMA policy is to have only personal accounts. Shall I ask accounts for the others as well?
+  * Yes, please, one for Maximiliano and one for Jazmine as well.
 
 # Inria Chile's worklog (current and last week)
 * Refactor of IAS Webserver in order to remove the unnecessary Alarms database and replace it by an in-memory data structure
-* Upgrade of Webserver's Django Channels to versions 2.x
+* Upgrade of Webserver's Django Channels to versions 2.x. Create issue for this.
 * Prevent AlarmWeatherStationPlugin from crashing when data cannot be retrieved from the Weather Station
 * Releases:
   - IAS Webserver
@@ -52,3 +56,28 @@ We will create tickets out of the points to discuss and I would like to fix the 
 * Start working on issue #48.
 
 # Tasks for this week
+* Inria Chile:
+  * Finish refactoring Ias Webserver
+  * Preliminary model of ack and shelving for Webserver
+  * Start thinking about Display architecture with overview/chessboard.
+  * Send timestamps from Alma Weather System to Alessandro,
+  * Rename ias-plugins repo to ias-contrib, with subfolders (coordinate with Filippo):
+    - Plugins
+    - Transfer functions
+    - Plugins filters  
+
+
+# Next Steps:
+* Inria Chile:
+  * Improve current table in Display with filters, and then presets of filters
+  * Display architecture with overview/chessboard
+  * Implement ack and shelving in WebServer (and then display)
+  * Provide login and authentication/permissions (Display and Webserver)
+* Alessandro:
+  * Add list of fullRunningIDs from every input of a Dasu's output. In order to give dependencies to Webserver (create issue)
+  * Heartbeat and command
+  * Issue [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63)
+  * Issue [#58](https://github.com/IntegratedAlarmSystem-Group/ias/issues/58)
+* Filippo:
+  * Issue [#48](https://github.com/IntegratedAlarmSystem-Group/ias/issues/48)
+  * Start looking into Maven repository
