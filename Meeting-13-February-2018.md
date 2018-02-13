@@ -42,7 +42,7 @@ We will create tickets out of the points to discuss and I would like to fix the 
 
 # Inria Chile's worklog (current and last week)
 * Refactor of IAS Webserver in order to remove the unnecessary Alarms database and replace it by an in-memory data structure
-* Upgrade of Webserver's Django Channels to versions 2.x. Create issue for this.
+* Upgrade of Webserver's Django Channels to versions 2.x.
 * Prevent AlarmWeatherStationPlugin from crashing when data cannot be retrieved from the Weather Station
 * Releases:
   - IAS Webserver
@@ -57,8 +57,8 @@ We will create tickets out of the points to discuss and I would like to fix the 
 
 # Next Steps:
 * Inria Chile:
-  * Finish refactoring Ias Webserver, issue [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/14)
-  * Preliminary model of ack and shelving for Webserver, issue [#16](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/16)
+  * Finish refactoring Ias Webserver, issues [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/14) and [#16](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/16)
+  * Preliminary model of ack and shelving for Webserver
   * Start thinking about Display architecture with overview/chessboard.
   * Send timestamps from Alma Weather System to Alessandro,
   * Rename ias-plugins repo to ias-contrib, with subfolders (coordinate with Filippo):
