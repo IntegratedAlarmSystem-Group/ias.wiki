@@ -66,7 +66,7 @@ We will create tickets out of the points to discuss and I would like to fix the 
     - Transfer functions
     - Plugins filters  
   * Improve current table in Display with filters, and then presets of filters, issues [#10](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/10) and [#11](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/11)
-  * Update Validity calculation in Webserver and Display:
+  * Update Validity calculation in Webserver and Display, issue [#17](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/17)
     - Consider global refresh rate + tolerance form CDB (does not depend on IASIOs anymore)
     - For Display we can still recalcuate on each "list" request from Display
   * Display with overview/chessboard: [#12](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/12)
