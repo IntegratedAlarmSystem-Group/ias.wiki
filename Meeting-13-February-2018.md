@@ -55,25 +55,21 @@ We will create tickets out of the points to discuss and I would like to fix the 
 * Improve the plugin class, now still in local but soon i'll upload it;
 * Start working on issue #48.
 
-# Tasks for this week
+# Next Steps:
 * Inria Chile:
-  * Finish refactoring Ias Webserver
-  * Preliminary model of ack and shelving for Webserver
+  * Finish refactoring Ias Webserver, issue [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/14)
+  * Preliminary model of ack and shelving for Webserver, issue [#16](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/16)
   * Start thinking about Display architecture with overview/chessboard.
   * Send timestamps from Alma Weather System to Alessandro,
   * Rename ias-plugins repo to ias-contrib, with subfolders (coordinate with Filippo):
     - Plugins
     - Transfer functions
     - Plugins filters  
-
-
-# Next Steps:
-* Inria Chile:
-  * Improve current table in Display with filters, and then presets of filters
+  * Improve current table in Display with filters, and then presets of filters, issues [#10](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/10) and [#11](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/11)
   * Update Validity calculation in Webserver and Display:
     - Consider global refresh rate + tolerance form CDB (does not depend on IASIOs anymore)
     - For Display we can still recalcuate on each "list" request from Display
-  * Display architecture with overview/chessboard
+  * Display with overview/chessboard: [#12](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/12)
   * Implement ack and shelving in WebServer (and then display)
   * Provide login and authentication/permissions (Display and Webserver)
 * Alessandro:
