@@ -46,5 +46,8 @@ We will create tickets out of the points to discuss and I would like to fix the 
   - Integration Tools
 
 # Filippo´s worklog
+* Talk about the meeting of this friday in Bologna;
+* Improve the plugin class, now still in local but soon i'll upload it;
+* Start working on issue #48.
 
 # Tasks for this week
