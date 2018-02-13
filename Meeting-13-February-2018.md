@@ -34,8 +34,8 @@ We will create tickets out of the points to discuss and I would like to fix the 
 * Asked Jonathan for a laptop/pc to show IAS panels in the OSF control room
 * Core updated to python 3
 * IAS provides user friendly scripts to start supervisors and converters (Issue [#62](https://github.com/IntegratedAlarmSystem-Group/ias/issues/62))
-* Renamed packages to avoid references to protoype (Issue [#62](https://github.com/IntegratedAlarmSystem-Group/ias/issues/62)). Should you better refresh your installations with the trunk of the develop branch?
-* Asked a ALMA VPN account for Sebastian [IT-26911](https://jira.alma.cl/browse/IT-26911). ALMA policy is to have only personal acconuts. Shall I ask accounts for the others as well?
+* Renamed packages to avoid references to prototype (Issue [#45](https://github.com/IntegratedAlarmSystem-Group/ias/issues/45)). Should you better refresh your installations with the trunk of the develop branch?
+* Asked a ALMA VPN account for Sebastian [IT-26911](https://jira.alma.cl/browse/IT-26911). ALMA policy is to have only personal accounts. Shall I ask accounts for the others as well?
 
 # Inria Chile's worklog (current and last week)
 * Refactor of IAS Webserver in order to remove the unnecessary Alarms database and replace it by an in-memory data structure
