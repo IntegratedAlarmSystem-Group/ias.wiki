@@ -70,6 +70,9 @@ We will create tickets out of the points to discuss and I would like to fix the 
 # Next Steps:
 * Inria Chile:
   * Improve current table in Display with filters, and then presets of filters
+  * Update Validity calculation in Webserver and Display:
+    - Consider global refresh rate + tolerance form CDB (does not depend on IASIOs anymore)
+    - For Display we can still recalcuate on each "list" request from Display
   * Display architecture with overview/chessboard
   * Implement ack and shelving in WebServer (and then display)
   * Provide login and authentication/permissions (Display and Webserver)
