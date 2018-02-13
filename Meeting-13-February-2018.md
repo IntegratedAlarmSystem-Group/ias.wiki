@@ -3,7 +3,6 @@
 * Filippo Fagioli (ASTRI/CTA)
 * Sebastián Fehlandt (Inria Chile)
 * Jazmine Maldonado (Inria Chile)
-* Maximiliano Olivares (Inria Chile)
 
 # Topics to discuss
 
