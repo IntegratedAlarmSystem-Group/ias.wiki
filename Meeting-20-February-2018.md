@@ -20,9 +20,7 @@
 * Finished refactor of Ias Webserver, closed issues [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/14) and [#16](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/16)
 * Refactor of IAS Display 
 * Improve current table in Display with filters, issue [#10](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/10)
-* Update Validity calculation in Webserver and Display, issue [#17](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/17)
-  - Consider global refresh rate + tolerance form CDB (does not depend on IASIOs anymore)
-  - For Display we can still recalcuate on each "list" request from Display
+* Updated Validity calculation in Webserver and Display, closed issue [#17](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/17)
 
 # Filippo´s worklog
 
