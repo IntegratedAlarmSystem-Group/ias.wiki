@@ -10,7 +10,7 @@
 * Did you get and try ALMA VPN?
   - We received the emails, but we have not tried it yet
 * Status of issue [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63)
-* How should Webserver implement validity calculation according to changes introduced by issue #63?
+* How should Webserver implement validity calculation according to changes introduced by issue [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63)?
 
 # Ale´s worklog
 * Requested and got a desktop to show the IAS in the OSF control room.
