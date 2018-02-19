@@ -17,10 +17,11 @@
 * Working on Issue [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63) and [#31](https://github.com/IntegratedAlarmSystem-Group/ias/issues/31)
 
 # Inria Chile's worklog (current and last week)
-* Finished refactor of Ias Webserver, closed issues [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/14) and [#16](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/16)
-* Refactor of IAS Display 
-* Improve current table in Display with filters, issue [#10](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/10)
-* Updated Validity calculation in Webserver and Display, closed issue [#17](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/17)
+* [x] Finished refactor of Ias Webserver, closed issues [#14](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/14) and [#16](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/16)
+* [] Refactor of IAS Display 
+* [] Improve current table in Display with filters, issue [#10](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/10)
+* [x] Updated Validity calculation in Webserver and Display, closed issue [#17](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/17)
+* [] Update documentation of Webserver and Display
 
 # Filippo´s worklog
 
