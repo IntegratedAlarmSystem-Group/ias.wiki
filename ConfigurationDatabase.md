@@ -21,7 +21,9 @@ Internally, the CDB implementation uses hibernate whose properties are defined i
 
 This table contains global IAS properties
 * LOGLVL (FK, String): the log level
-* PROPS: list of user defined properties in the form &lt;name, value&gt;  
+* PROPS: list of user defined properties in the form &lt;name, value&gt; 
+* REFRESHRATE (integer): time interval in seconds to resend a value even if its value/mode/validity did not change
+* TOLERANCE (integer): delta time the clients expect after the refresh rate to invalidate a monitor point
 
 The log level will be used by all other components unless overridden locally i.e. a DASU logs at the minimum log level between the log level defined in the IAS and those defined in the DASU.
 The log level defaults to WARN (reasonable in operations) 
@@ -66,9 +68,8 @@ _Constraint_: there can't be two entries for the same ACSEID that have the same 
 
 ## IASIO
 * ID: (PK, String) the unique ID of the IASIO
-* Tag: (String) human readable description of th emonitor point
+* Tag: (String) human readable description of the monitor point
 * Type: (FK) one of the types recognized by the IAS core
-* RefreshRate: (Integer, msec) the expected refresh rate of the IASIO 
 
 ## IASTYPES 
 * Type (PK, String): one entry for each recognized IAS type 
