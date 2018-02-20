@@ -3,6 +3,7 @@
 * Filippo Fagioli (ASTRI/CTA)
 * Sebastián Fehlandt (Inria Chile)
 * Jazmine Maldonado (Inria Chile)
+* Maximiliano Olivares (Inria Chile)
 
 # Topics to discuss
 * What is the status of [Test the JSON format of the messages sent by the WebServerSender](https://github.com/IntegratedAlarmSystem-Group/ias/issues/51)?
