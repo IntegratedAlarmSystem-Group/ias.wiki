@@ -15,6 +15,9 @@
 
 
 # Filippo´s worklog
+* Working on [#48](https://github.com/IntegratedAlarmSystem-Group/ias/issues/48)
+
+
 
 # Next Meeting:
 
