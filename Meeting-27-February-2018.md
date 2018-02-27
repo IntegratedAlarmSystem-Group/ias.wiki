@@ -11,7 +11,10 @@
 # Ale´s worklog
 * Still working on [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63)
 
-# Inria Chile's worklog (current and last week)
+# Inria Chile's worklog
+- [ ] Fix small bug in IAS Display
+- [ ] Refactor of IAS Display
+- [ ] Update documentation of Webserver and Display
 
 
 # Filippo´s worklog
