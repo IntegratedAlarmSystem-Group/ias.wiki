@@ -31,6 +31,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 
 ### Minutes of meetings
 #### 2018
+* [Meeting 27 Feb 2018](Meeting-27-February-2018)
 * [Meeting 20 Feb 2018](Meeting-20-February-2018)
 * [Meeting 13 Feb 2018](Meeting-13-February-2018)
 * ~~Meeting 05 Feb 2018~~: not held to show the demo
