@@ -13,7 +13,7 @@
 
 # Inria Chile's worklog
 - [ ] Fix small bug in IAS Display
-- [ ] Refactor of IAS Display
+- [ ] Still refactoring IAS Display
 - [ ] Update documentation of Webserver and Display
 
 
