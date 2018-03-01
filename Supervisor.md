@@ -19,3 +19,5 @@ There is essentially nothing omplicate in the implementation of the Supervisor a
 | Property | Default Value | Type | Meaning |
 | -------- | --------------| ---- | ------- |
 | `ias.supervisor.autosend.time` | 5 | Integer>0 | The time interval (secs) to automatic send the last calculated output |
+| `ias.supervisor.autosend.tolerance` | 1 | Integer>=0 | The tolerance (secs) added to the to automatic send time interval before declaring an input invalid |
+
