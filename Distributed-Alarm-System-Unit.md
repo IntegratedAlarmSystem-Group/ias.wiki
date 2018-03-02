@@ -46,15 +46,12 @@ From the bottom:
 
 ## Update of the output
 
-When a set of inputs arrive, the DASU updates its output.
+When a set of inputs arrive, the DASU updates its output and sends it to the BSDB if its value changed.
 
-To avoid running the TFs too many times, the subscriber keeps collecting the inputs in a map till a time interval elapses then triggers the refreshing of the output.
+To avoid running the TFs too many times, the subscriber keeps collecting the inputs in a map till a time interval elapses then triggers the refreshing of the output (throttling).
 
-Normally the inputs are updated often enough to trigger the refresh of the output in time but if it is not the case then the DASU refreshes and sends the ouput. As no new inputs have been received, this means only to recalculate the validity of the ouptut. For example, it could happen that the DASU must provide the output once a second but some of its inputs refresh every minute. This could be the case of a DASU connected to a weather station: changes in wind speed are monitored very often to react immediately but the temperature changes very slowly and can be sampled for example once a minute.
-
-There is a relationship between the refresh rates of the inputs and the refresh rate of the output of the DASU: the refresh rate of the output must be less or equal to shortest refresh rate of the its inputs to detect promptly if they are valid or invalid.
-
-The automatic refresh of the output when there are no new inputs is done by timer thread and must be activated by invoking a dedicated method. At the same way, it is possible to inhibit the refresh and reactivate later.
+If no new inputs arrive, the DASU keeps sending the same output at definite time interval (refresh rate). Before sending the output, the DASU recalculate its validity.
+Such ahe automatic refresh of the output when there are no new inputs is done by a timer thread and must be activated by invoking a dedicated method. At the same way, it is possible to inhibit the refresh and reactivate later.
 
 ## DASU java properties
 
@@ -63,4 +60,3 @@ The automatic refresh of the output when there are no new inputs is done by time
 | `ias.dasu.threadpoolcoresize` | (Number of available cores)/2| Integer | The size of the pool of the executor service of the DASU |
 | `ias.dasu.min.allowed.output.refreshrate` | 250 | Integer (msec) | The min allowed refresh rate of the output |
 | `ias.dasu.stats.timeinterval` | 10 | Integer>=0 (min) | The time interval to log statistics ; 0 disable the logging of statistics |
-| `ias.dasu.min.output.generation.margin`| 100 | Integer>=0 (msec) | Number of msec. to anticipate the generation of the output to reduce the risk to run out of time |
