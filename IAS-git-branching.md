@@ -23,3 +23,20 @@ The release numbering schema does not follow the classic [semantic versioning](h
 * use [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
 
 Both approaches have pros and cons as you can read in [Rotislav Vitek´s blog](https://blog.shopsys.com/how-to-maintain-multiple-git-repositories-with-ease-61a5e17152e0).
+
+The numbering of each of the repository of the &brvbar;AS is composed of 3 numbers: INTEGRATION, MAJOR, MINOR, like v1.23.5, with the following meaning
+* INTEGRATION: it is increased whenever a new multi-repository release is created
+* MAJOR: incremented when there are incompatible API changes
+* MINOR: when adding backwards-compatible functionalities and bug fixes
+
+The INTEGRATION is used to make a integrated release of the whole &brvbar;AS project. For example to run version `a` of the &brvbar;AS, you need to checkout and build `va.0.0` of all the repositories.
+
+MAJOR and MINOR changes independently for each repository depending on the functionalities and bug fixes implemented: it they are backwards-compatible only the MINOR number is incremented otherwise the MAJOR is incremented.
+
+Being the MINOR releases backwards-compatible, it would be possible to successfully integrate repositories with release numbers like `va.0.b`. For example, we can integrate version `v5.0.0` of the web server with version `v5.0.15` of the core as they have the same INTEGRATION number and no backwards-incompatible changes. Note that backwards-compatibility imply changes in the API and in the interfaces between the subsystems.
+
+Mixing MAJOR releases could or could not work. If the changes are only in the API internal to a repository without affecting the interface would allow to mix otherwise not so it must judged case by case.
+
+As a general rule to build multiple repository releases ensure a) to use the same INTEGRATION number of each repository with MAJOR=0 and b) get the biggest MINOR number available for each repository. If needed a script to automatically checkout and build t&brvbar;AS compatible sources from all the repositories can be provided.
+
+There are of course many other possible solutions to this problem: we try to keep a useful schema naming convention Reducing the workload. As such, if needed we will change the naming schema if we will find a valid reason to do so in the future.
