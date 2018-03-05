@@ -15,3 +15,6 @@ In order to facilitate this, we use the [git flow](https://github.com/nvie/gitfl
 We create release following the git flow schema. The name of each release is prepended by a 'v' followed by three numbers, like v1.3.7.
 All releases started with a 0 are those not yet ready to go in production. For them we do not create a branch.
 Release v1.0.0 is intended to be usable in control room even if not complete. For such releases there will be a branch associated.
+
+### Release numbering
+
