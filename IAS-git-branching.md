@@ -18,4 +18,6 @@ Release v1.0.0 is intended to be usable in control room even if not complete. Fo
 
 ### Release numbering
 
-The release numbering schema does not follow the classic [semantic versioning](https://semver.org/) schema because the &brvbar;AS is composed of many repositories.
+The release numbering schema does not follow the classic [semantic versioning](https://semver.org/) schema because the &brvbar;AS is composed of many repositories. Managing releases across many repository is a known problem and there aremany articles in the web that mainly suggests to 
+* avoid  multiple repositories; eventually splitting into many read-only repositories with tools like [splitsh](https://github.com/splitsh/lite)
+* use [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
