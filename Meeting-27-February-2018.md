@@ -12,9 +12,9 @@
 * Still working on [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63)
 
 # Inria Chile's worklog
-- [ ] Fix small bug in IAS Display
+- [x] Fix small bug in IAS Display
 - [ ] Still refactoring IAS Display
-- [ ] Update documentation of Webserver and Display
+- [x] Update documentation of Webserver and Display
 
 
 # Filippo´s worklog
