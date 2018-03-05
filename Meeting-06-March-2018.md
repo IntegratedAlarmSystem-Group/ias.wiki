@@ -13,7 +13,13 @@
 
 
 # Inria Chile's worklog
+## Last week:
+- [x] Fix small bug in IAS Display
+- [x] Update documentation of Webserver and Display (new releases)
 
+## This week:
+- [ ] Still refactoring IAS Display
+- [ ] Improve configuration of AlmaWeatherPlugin and DummyPlugin
 
 # Filippo´s worklog
 
