@@ -19,7 +19,7 @@
 
 ## This week:
 - [ ] Still refactoring IAS Display
-- [ ] Improve configuration of AlmaWeatherPlugin and DummyPlugin [#2](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/2)
+- [ ] Improve configuration of AlmaWeatherPlugin and DummyPlugin. Issue [#2](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/2)
 
 # Filippo´s worklog
 
