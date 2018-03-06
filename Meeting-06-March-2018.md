@@ -12,6 +12,8 @@
 
 # Ale´s worklog
 * Log file names improved with the ID of the core tool [#72](https://github.com/IntegratedAlarmSystem-Group/ias/issues/72)
+* Added a property to define kafka servers list [#68](https://github.com/IntegratedAlarmSystem-Group/ias/issues/68)
+* Sending of IASValues at regular time interval implemented [#63](https://github.com/IntegratedAlarmSystem-Group/ias/issues/63)
 
 
 # Inria Chile's worklog
