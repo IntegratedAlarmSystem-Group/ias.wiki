@@ -22,7 +22,7 @@
 - [ ] Improve configuration of AlmaWeatherPlugin and DummyPlugin. Issue [#2](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/2)
 
 # Filippo´s worklog
-
+* Create a new Branch and upload the new Plugin;
 
 # Next Meeting:
 
