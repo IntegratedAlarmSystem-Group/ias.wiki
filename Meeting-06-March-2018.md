@@ -10,6 +10,7 @@
 * Consistent release numbering schema across multiple repositories. Please read my proposal in the [git branching wiki](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/IAS-git-branching). Sebastian and myself already discussed this topic at the latest face to face meeting at Inria so this should just be a formalization of an agreed approach
 
 # Ale´s worklog
+* Log file names improved with the ID of the core tool [#72](https://github.com/IntegratedAlarmSystem-Group/ias/issues/72)
 
 
 # Inria Chile's worklog
