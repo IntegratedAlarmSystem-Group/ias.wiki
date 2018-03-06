@@ -8,6 +8,7 @@
 # Topics to discuss
 * Criteria to choose the current state of the weather monitoring points based on examples of responses received from the SOAP request. Conversation about which cases will be evaluated through a Transfer Function (range of values), and which cases will be evaluated in the weather plugin implementation (shutted down or not responding). 
 * Consistent release numbering schema across multiple repositories. Please read my proposal in the [git branching wiki](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/IAS-git-branching). Sebastian and myself already discussed this topic at the latest face to face meeting at Inria so this should just be a formalization of an agreed approach
+* :exclamation: please avoid using `iasRun`to start Supervisors and Converters but use `iasSupervisor`and `iasConverter`.
 
 # Ale´s worklog
 * Log file names improved with the ID of the core tool [#72](https://github.com/IntegratedAlarmSystem-Group/ias/issues/72)
