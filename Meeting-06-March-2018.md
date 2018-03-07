@@ -21,9 +21,9 @@
 ## Last week:
 - [x] Fix small bug in IAS Display
 - [x] Update documentation of Webserver and Display (new releases)
-- [x] Refactor of the webserver according to the changes in the Ias Core (fields and format of the IasValue) 
 
 ## This week:
+- [x] Refactor of the webserver according to the changes in the Ias Core (fields and format of the IasValue) 
 - [ ] Still refactoring IAS Display
 - [ ] Improve configuration of AlmaWeatherPlugin and DummyPlugin. Issue [#2](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/2)
 
