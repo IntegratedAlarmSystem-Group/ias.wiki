@@ -10,6 +10,9 @@
 * Consistent release numbering schema across multiple repositories. Please read my proposal in the [git branching wiki](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/IAS-git-branching). Sebastian and myself already discussed this topic at the latest face to face meeting at Inria so this should just be a formalization of an agreed approach
 * :exclamation: please avoid using `iasRun`to start Supervisors and Converters but use `iasSupervisor`and `iasConverter`.
 * Discuss communication of changes in the a component which may impact others.
+  - Write a comment in the issue before closing if any of the changes associated to it imply a backwards incompatibility. 
+  - Add a JSON or CDB entry example in the comment.
+  - Tag the issue with label "compatibility-change".
 
 # Ale´s worklog
 * Log file names improved with the ID of the core tool [#72](https://github.com/IntegratedAlarmSystem-Group/ias/issues/72)
@@ -32,4 +35,4 @@
 * Create a new Branch (feature/GlobalFilter-issue#48) and upload IAS with improve plugin;
 
 # Next Meeting:
-
+March 15 10:00, Inria Chile office.
