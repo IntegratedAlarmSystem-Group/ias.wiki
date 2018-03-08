@@ -29,7 +29,7 @@
 ## This week:
 - [x] Refactor of the webserver according to the changes in the Ias Core (fields and format of the IasValue) 
 - [ ] Still refactoring IAS Display
-- [ ] Improve configuration of AlmaWeatherPlugin and DummyPlugin. Issue [#2](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/2)
+- [x] Improve configuration of AlmaWeatherPlugin and DummyPlugin. Issue [#2](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/2)
 - [ ] Discuss options for acknowledge implementation
 
 # Filippo´s worklog
