@@ -21,5 +21,7 @@
 ## This week:
 
 # Filippo´s worklog
+* Start working on issue [#64] (https://github.com/IntegratedAlarmSystem-Group/ias/issues/64);
+* Create a new Branch feature/addLoggingPython-issue#64.
 
 # Next Meeting:
