@@ -17,9 +17,10 @@
 * Now working on [#53](https://github.com/IntegratedAlarmSystem-Group/ias/issues/53): additional properties for `IASValue`
 
 # Inria Chile's worklog
-## Last week:
-
-## This week:
+* Plugins issue [#2](https://github.com/IntegratedAlarmSystem-Group/ias-plugins/issues/2)
+* Refactor of IAS Display
+* Test alarm table component of IAS Display
+* Acknowledgement preliminary proposal
 
 # Filippo´s worklog
 * Start working on issue [#64](https://github.com/IntegratedAlarmSystem-Group/ias/issues/64);
