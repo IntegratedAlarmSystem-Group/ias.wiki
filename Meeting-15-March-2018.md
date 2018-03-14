@@ -13,7 +13,7 @@
 # Ale´s worklog
 * UTC times [#74](https://github.com/IntegratedAlarmSystem-Group/ias/issues/74)
 * Installation of the server in the control room ready: `ias-server01.osf.alma.cl`. Asked 3 additional user accounts for Sebastain, Jazmine and Maximiliano
-
+* Now working on [#53](https://github.com/IntegratedAlarmSystem-Group/ias/issues/53): additional properties for `IASValue`
 
 # Inria Chile's worklog
 ## Last week:
@@ -21,7 +21,7 @@
 ## This week:
 
 # Filippo´s worklog
-* Start working on issue [#64] (https://github.com/IntegratedAlarmSystem-Group/ias/issues/64);
+* Start working on issue [#64](https://github.com/IntegratedAlarmSystem-Group/ias/issues/64);
 * Create a new Branch feature/addLoggingPython-issue#64.
 
 # Next Meeting:
