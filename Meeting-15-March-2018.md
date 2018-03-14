@@ -12,7 +12,7 @@
 
 # Ale´s worklog
 * UTC times [#74](https://github.com/IntegratedAlarmSystem-Group/ias/issues/74)
-* Installation of the server in the control room ready: `ias-server01.osf.alma.cl`
+* Installation of the server in the control room ready: `ias-server01.osf.alma.cl`. Asked 3 additional user accounts for Sebastain, Jazmine and Maximiliano
 
 
 # Inria Chile's worklog
