@@ -10,6 +10,7 @@
 * is it ok for you to install everything one server in the OSF control room or do you prefer to have a deicated virtual machine for the web server?
 * ❗️ zookeeper and kafka configuration files have been added to github, in `Tools/config`. We should all use the same configuration.
 * Please check if your account on `ias-server01.osf.alma.cl` are ok
+* Filippo, I can´t find your plugins in the repo...
 
 # Ale´s worklog
 * UTC times [#74](https://github.com/IntegratedAlarmSystem-Group/ias/issues/74)
