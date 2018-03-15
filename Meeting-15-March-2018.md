@@ -4,6 +4,7 @@
 * Sebastián Fehlandt (Inria Chile)
 * Jazmine Maldonado (Inria Chile)
 * Maximiliano Olivares (Inria Chile)
+* Nicolas Singh (Inria Chile)
 
 # Topics to discuss
 * From last meeting: Criteria to choose the current state of the weather monitoring points based on examples of responses received from the SOAP request. Conversation about which cases will be evaluated through a Transfer Function (range of values), and which cases will be evaluated in the weather plugin implementation (shutted down or not responding). 
