@@ -13,6 +13,7 @@
 * Please check if your account on `ias-server01.osf.alma.cl` are ok
 * Filippo, I can´t find your plugins in the repo...
 * when do we produce v2.0.0 and install it on the mountain? Which features to add? I would have the IAS running before the end of the month with only the weather station plugin.
+* Issue [#76](https://github.com/IntegratedAlarmSystem-Group/ias/issues/76)
 
 # Ale´s worklog
 * UTC times [#74](https://github.com/IntegratedAlarmSystem-Group/ias/issues/74)
