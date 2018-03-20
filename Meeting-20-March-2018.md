@@ -5,7 +5,7 @@
 
 # Topics to discuss
 * should we use apach avro in the project, [Issue #78](https://github.com/IntegratedAlarmSystem-Group/ias/issues/78)? Any benifit for you
-
+* Is it ok to create v2.0 and install at the AOS? We can go without docker containers if not yet ready
 
 # Ale´s worklog
 * Working on issue [#80]9https://github.com/IntegratedAlarmSystem-Group/ias/issues/80) about supporting identical devices (feedback very welcome on the wiki)
