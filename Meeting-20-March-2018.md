@@ -13,9 +13,8 @@
 
 # Inria Chile's worklog
 
-
 # Filippo´s worklog
-
+* No news: busy with other tasks
 
 # Next Steps:
 
