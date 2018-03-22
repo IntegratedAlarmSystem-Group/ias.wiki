@@ -5,8 +5,10 @@
 * Filippo Fagioli (ASTRI/CTA)
 
 # Topics to discuss
-* should we use apach avro in the project, [Issue #78](https://github.com/IntegratedAlarmSystem-Group/ias/issues/78)? Any benifit for you
-* Is it ok to create v2.0 and install at the AOS? We can go without docker containers if not yet ready. Lat week we agreed to make the release. So unless I hear anything against IO will create the crelease of the core this week
+* should we use apach avro in the project, [Issue #78](https://github.com/IntegratedAlarmSystem-Group/ias/issues/78)? Any benifit for you?
+  _After discussing the meeting it is clear the communication between the web server and the display would not benefit from avro because. It would be nice to have avro used in the core so we will keep the ticket open to be implemented at low rpiority_
+* Is it ok to create v2.0 and install at the AOS? We can go without docker containers if not yet ready. Lat week we agreed to make the release. So unless I hear anything against IO will create the release of the core this week
+  _Ok we will make the release with the actual content of the `develop` branch and install at the OSF by means of docker containers. We will provide the same TF we have now and improve later with the algorithm agreed with Emilio_
 
 # Ale´s worklog
 * Working on issue [#80](https://github.com/IntegratedAlarmSystem-Group/ias/issues/80) about supporting identical devices (feedback very welcome on the wiki)
