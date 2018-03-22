@@ -2,6 +2,7 @@
 * Alessandro Caproni (ESO)
 * Jazmine Maldonado (Inria Chile)
 * Maximiliano Olivares (Inria Chile)
+* Filippo Fagioli (ASTRI/CTA)
 
 # Topics to discuss
 * should we use apach avro in the project, [Issue #78](https://github.com/IntegratedAlarmSystem-Group/ias/issues/78)? Any benifit for you
