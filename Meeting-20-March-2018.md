@@ -26,5 +26,11 @@
 
 # Next Steps:
 
+## Inria Chile:
+* This week we will work on issues #20 and #19. 
+* Adjustment in the display for the first installation in the AOS, among other related tasks.
+* Once those issues are done, we can start developing the acknowledge feature.
+* We will review the issues in the ias-display repository.
+
 # Next Meeting:
   * Tuesday 27 at 12:00 Chilean time
