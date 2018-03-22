@@ -15,7 +15,7 @@
 # Inria Chile's worklog
 
 # Filippo´s worklog
-* Improve logConf.py and add it into logging folder (branch feature/addLoggingPython-issue#64)
+* Improve logConf.py and add it into logging folder (branch feature/addLoggingPython-issue#64), i have to do more test before close the ticket.
 
 
 # Next Steps:
