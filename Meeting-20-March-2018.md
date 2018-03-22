@@ -13,6 +13,10 @@
 * Reviewed requirements and created issues to keep track
 
 # Inria Chile's worklog
+* Review of the received KMZ file with information about Alma PADs
+* Add new alarm fields received from the core. Issue [#21](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/21). New fields did not affect the functionality of the webserver and now they are available for use.
+* Current work on the Issues [#20](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/20) and [#19](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/19).
+* Remove dependency on django models for alarm management.
 
 # Filippo´s worklog
 * Improve logConf.py and add it into logging folder (branch feature/addLoggingPython-issue#64), i have to do more test before close the ticket.
