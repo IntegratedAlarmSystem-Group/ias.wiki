@@ -2,6 +2,7 @@
 * Alessandro Caproni (ESO)
 * Jazmine Maldonado (Inria Chile)
 * Maximiliano Olivares (Inria Chile)
+* Filippo Fagioli (CTA/ASTRI)
 
 # Topics to discuss
 * should we use apach avro in the project, [Issue #78](https://github.com/IntegratedAlarmSystem-Group/ias/issues/78)? Any benifit for you
@@ -14,7 +15,8 @@
 # Inria Chile's worklog
 
 # Filippo´s worklog
-* No news: busy with other tasks
+* Improve logConf.py and add it into logging folder (branch feature/addLoggingPython-issue#64)
+
 
 # Next Steps:
 
