@@ -9,9 +9,10 @@ The &brvbar;AS source code is released under the [LGPL](https://www.gnu.org/lice
 To install and run the &brvbar;AS, read the [[installation howto|Build-and-run]].
 
 Developer and user help will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki):
-* [Java API](https://integratedalarmsystem-group.github.io/apidocs/java/index.html) documentation
-* [Scala API](https://integratedalarmsystem-group.github.io/apidocs/scala/index.html) documentation
-* [Python API](https://integratedalarmsystem-group.github.io/apidocs/python) documentation 
+* API of the latest release:
+  * [javadoc](https://integratedalarmsystem-group.github.io/apidocs/java/index.html) 
+  * [scaladoc](https://integratedalarmsystem-group.github.io/apidocs/scala/index.html) 
+  * [pydoc](https://integratedalarmsystem-group.github.io/apidocs/python) 
 * Developer wiki pages
     * [[Build system and module structure|Build-with-ant]]
     * [[Configuration database|ConfigurationDatabase]]
