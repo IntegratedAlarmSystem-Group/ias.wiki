@@ -3,7 +3,7 @@
 * Sebastian Fehlandt (Inria Chile)
 * Jazmine Maldonado (Inria Chile)
 * Maximiliano Olivares (Inria Chile)
-* Filippo Fagioli (ASTRI/CTA)
+* Filippo Fagioli ([ASTRI/CTA](http://www.brera.inaf.it/astri/))
 
 # Topics to discuss
 * Progress of the docker containers for install v2 at the OSF
