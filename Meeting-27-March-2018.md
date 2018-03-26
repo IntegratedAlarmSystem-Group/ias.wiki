@@ -8,6 +8,9 @@
 # Topics to discuss
 * Progress of the docker containers for install v2 at the OSF
 * Looked again at differences between postgres and MySQL and it seems that now MySQL is the fovorite. See for example [DB-Engines](https://db-engines.com/en/ranking). Any thought?
+* Implementation of rules for the Weather Plugin, what should be done by the TF and what should be done by the plugin? For example:
+  - Alma-time timestamps
+  - Null values
 
 # Ale´s worklog
 * [release 2.0.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v2.0.0) of the core out
@@ -15,6 +18,9 @@
 * start looking at priorities [#82](https://github.com/IntegratedAlarmSystem-Group/ias/issues/82)
 
 # Inria Chile's worklog
+* Current work on the Issues #20 and #19.
+* Remove dependency on django models for alarm management.
+* Releases of AlmaWeatherPlugin, DummyPlugin, WebServer and Display
 
 # Filippo´s worklog
 
