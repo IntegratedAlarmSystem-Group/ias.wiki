@@ -7,6 +7,7 @@
 
 # Topics to discuss
 * Progress of the docker containers for install v2 at the OSF
+* Looked again at differences between postgres and MySQL and it seems that now MySQL is the fovorite. See for example [DB-Engines](https://db-engines.com/en/ranking). Any thought?
 
 # Ale´s worklog
 * [release 2.0.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v2.0.0) of the core out
