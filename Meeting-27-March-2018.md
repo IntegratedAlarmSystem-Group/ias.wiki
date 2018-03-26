@@ -1,8 +1,8 @@
 # Participants
 * Alessandro Caproni ([ESO](http://www.eso.org/public/))
-* Sebastian Fehlandt (Inria Chile)
-* Jazmine Maldonado (Inria Chile)
-* Maximiliano Olivares (Inria Chile)
+* Sebastian Fehlandt ([Inria Chile](http://inria.cl/))
+* Jazmine Maldonado ([Inria Chile](http://inria.cl/))
+* Maximiliano Olivares ([Inria Chile](http://inria.cl/))
 * Filippo Fagioli ([ASTRI/CTA](http://www.brera.inaf.it/astri/))
 
 # Topics to discuss
