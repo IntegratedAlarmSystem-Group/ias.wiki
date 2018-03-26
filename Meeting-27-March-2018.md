@@ -1,9 +1,9 @@
 # Participants
 * Alessandro Caproni ([ESO](http://www.eso.org/public/))
-* Sebastian Fehlandt ([Inria Chile](http://inria.cl/))
+* Filippo Fagioli ([ASTRI/CTA](http://www.brera.inaf.it/astri/))
 * Jazmine Maldonado ([Inria Chile](http://inria.cl/))
 * Maximiliano Olivares ([Inria Chile](http://inria.cl/))
-* Filippo Fagioli ([ASTRI/CTA](http://www.brera.inaf.it/astri/))
+* Sebastian Fehlandt ([Inria Chile](http://inria.cl/))
 
 # Topics to discuss
 * Progress of the docker containers for install v2 at the OSF
