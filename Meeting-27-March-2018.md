@@ -11,6 +11,7 @@
 * Implementation of rules for the Weather Plugin, what should be done by the TF and what should be done by the plugin? For example:
   - Alma-time timestamps
   - Null values
+* If we deploy by docker containers what are the steps to update the configuration in the CDB? Usually we update the CDB and restart the involved Supervisors
 
 # Ale´s worklog
 * [release 2.0.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v2.0.0) of the core out
@@ -28,4 +29,4 @@
 
 ## Inria Chile:
 # Next Meeting:
-  * Tuesday 27 at 12:00 Chilean time
+  * 
