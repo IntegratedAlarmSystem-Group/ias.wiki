@@ -11,6 +11,7 @@
 * Implementation of rules for the Weather Plugin, what should be done by the TF and what should be done by the plugin? For example:
   - Alma-time timestamps _Ale: in the IAS we use only UTC/ISO-8601 formatted timestamps_
   - Null values
+
 _Ale: plugins only collect and send values to the IAS; plugins can apply filters for example to remove noise, produce averages and so no but nor rules; the rules are implemented by means of TFs_
 
 * If we deploy by docker containers what are the steps to update the configuration in the CDB? Usually we update the CDB and restart the involved Supervisors
