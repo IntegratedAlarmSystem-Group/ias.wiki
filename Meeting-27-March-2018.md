@@ -32,5 +32,12 @@ _Ale: plugins only collect and send values to the IAS; plugins can apply filters
 # Next Steps:
 
 ## Inria Chile:
+* Modify the CDB dockerfile to expose the files and allow us to modify the CDB.
+* Modify the docker-compose and CDB generation to remove the Dummy Plugin. 
+* Create the releases of the AlmaWeatherPlugin, WebServer and Display. 
+* Remove one of the tables in the IAS Diplay
+* Modify the Plugin to avoid send updates when the values are the default ones or they are null values.  
+
+
 # Next Meeting:
   * 
