@@ -23,9 +23,9 @@ _Ale: plugins only collect and send values to the IAS; plugins can apply filters
 * start looking at priorities [#82](https://github.com/IntegratedAlarmSystem-Group/ias/issues/82). Any preference from your side?
 
 # Inria Chile's worklog
-* Current work on the Issues #20 and #19.
+* Current work on the Issues #20 and #19 of the ias-webserver.
 * Remove dependency on django models for alarm management.
-* Releases of AlmaWeatherPlugin, DummyPlugin, WebServer and Display
+* Releases of AlmaWeatherPlugin, DummyPlugin, WebServer and Display.
 
 # Filippo´s worklog
 
