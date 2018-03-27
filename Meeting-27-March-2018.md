@@ -16,7 +16,7 @@
 # Ale´s worklog
 * [release 2.0.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v2.0.0) of the core out
 * Working on issue [#80](https://github.com/IntegratedAlarmSystem-Group/ias/issues/80) about supporting identical devices (feedback very welcome on the issue)
-* start looking at priorities [#82](https://github.com/IntegratedAlarmSystem-Group/ias/issues/82)
+* start looking at priorities [#82](https://github.com/IntegratedAlarmSystem-Group/ias/issues/82). Any preference from your side?
 
 # Inria Chile's worklog
 * Current work on the Issues #20 and #19.
