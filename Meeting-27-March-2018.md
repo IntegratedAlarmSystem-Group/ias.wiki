@@ -28,7 +28,7 @@ _Ale: plugins only collect and send values to the IAS; plugins can apply filters
 * Releases of AlmaWeatherPlugin, DummyPlugin, WebServer and Display.
 
 # Filippo´s worklog
-
+* Still working on issue #64
 # Next Steps:
 
 ## Inria Chile:
