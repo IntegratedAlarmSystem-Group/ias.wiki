@@ -32,7 +32,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 
 ### Minutes of meetings
 #### 2018
-* [Instalaltion of the first version of the IAS at the OSF](Meeting-2018-04-03-(install))
+* [Installation of the first version of the IAS at the OSF](Meeting-2018-04-03-(install))
 * [Meeting 27 Mar 2018](Meeting-27-March-2018)
 * [Meeting 20 Mar 2018](Meeting-20-March-2018)
 * [Meeting 15 Mar 2018](Meeting-15-March-2018)
