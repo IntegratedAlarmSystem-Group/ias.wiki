@@ -4,12 +4,13 @@
 * Sebastian Fehlandt ([Inria Chile](http://inria.cl/))
 
 # Tasks for the meeting:
-* Install at PC in Alessandro's office
-* Install at the OSF
+* Install v2 at PC in Alessandro's office
+* Install v2 at the OSF
 
 # Next Steps:
 * Alessandro:
-  * Idea to explore Django Admin for CDB iworkmplementation or modification. We still need to maintain Hibernate compatibility anyway. Alessandro will take a look a Django documentation in the meantime.
+  * Idea to explore Django Admin for CDB implementation or modification. We still need to maintain Hibernate compatibility anyway. Alessandro will take a look a Django documentation in the meantime.
+  * we need to change CDB to use different TFs and run more ASCEs at the OSF in order to cope with alarms from the weather stations as per the requirements that Emilio gave us
 * Inria Team:
   * We need a way to centralize logs. Inria will explore a mechanism to mount IntegratedAlarmSystemRoot/logs from an external folder (either on the local computer or in another docker container), this way all the Core services will write te logs in the same folder.
   * We need to change Kafka configuration in the Docker container
