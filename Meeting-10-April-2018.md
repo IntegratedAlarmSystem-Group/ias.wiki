@@ -12,7 +12,9 @@
 
 * Did you try the virtual machine with oracle? Is that ok or do you need something else?
   - Not yet, we have been working on fixing the logging issues and continue configuring Jenkins to finish the pipeline. When this is done we can replicate in Alma as discussed above
-* Do we really need the time column? It is not clear to me what the table shows because the time changes even if the alarm does not. I guess it is the last update time. IMO we should not display the time because if the vaue is actual is visible from the validity. On the other hand it is a important info for us (developers)> I think we already talk to have this table with 2 modalities: standard and administraor (i.e. developers)
+* Do we really need the time column? It is not clear to me what the table shows because the time changes even if the alarm does not. I guess it is the last update time. IMO we should not display the time because if the vaue is actual is visible from the validity. On the other hand it is a important info for us (developers)> I think we already talk to have this table with 2 modalities: standard and administrator (i.e. developers)
+  * Actually, can we have 2 very simple views of this table: one shows only the alarms with their names (i.e. the left-most column) and another one that shows all the columns; they would be the standard (operator) and detailed (engineer) view of the table of alarms
+* From Sebastian email: we should decide how to setup the logger for plugins
 
 # Ale´s worklog
 * Fixing in the logs
