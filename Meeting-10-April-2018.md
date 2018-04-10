@@ -24,7 +24,8 @@
 
 # Inria Chile's worklog
 * Fixing the logs
-* Configuration of Jenkins
+* Configuration of Jenkins to push plugins JARs to artifactory
+* Change Kafka configuration in docker-composes
 
 # Filippo´s worklog
 # Next Steps:
