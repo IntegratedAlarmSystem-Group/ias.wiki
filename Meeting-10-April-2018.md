@@ -42,3 +42,4 @@
 # Other topics
 
 # Next Meeting:
+* Tuesday April 17, 12:00 (Chile) 15:00 (UTC)
