@@ -33,10 +33,15 @@
 # Inria Chile's worklog
 * Fixing the logs
 * Configuration of Jenkins to push plugins JARs to artifactory
-* Change Kafka configuration in docker-composes (zoo keeper config is missing)
+* Change Kafka configuration in docker-composes (zookeeper config is missing)
 
 # Filippo´s worklog
+
 # Next Steps:
+* Inria Team:
+  - Change zookeeper config in docker
+  - Remove timestamp from display
+  - Test Alma VPN
 
 ## Inria Chile:
 # Other topics
