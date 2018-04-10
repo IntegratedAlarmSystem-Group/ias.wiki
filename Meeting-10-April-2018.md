@@ -17,10 +17,14 @@
 
 * Do we really need the time column? It is not clear to me what the table shows because the time changes even if the alarm does not. I guess it is the last update time. IMO we should not display the time because if the vaue is actual is visible from the validity. On the other hand it is a important info for us (developers)> I think we already talk to have this table with 2 modalities: standard and administrator (i.e. developers)
   - Actually, can we have 2 very simple views of this table: one shows only the alarms with their names (i.e. the left-most column) and another one that shows all the columns; they would be the standard (operator) and detailed (engineer) view of the table of alarms
-  - Sebastian: We should decide what is best for the end users with them. Until we have an instance for that, we can just keep this view as is and continue working on the rest. We can still register all these observations, but any final decision should be based on UX work. 
+  - Sebastian: We should decide what is best for the end users with them. Until we have an instance for that, we can just keep this view as is and continue working on the rest. We can still register all these observations, but any final decision should be based on UX work.
   - Ale: the table should show the short description of alarms
+  - We decided:
+    - To remove the timestamp as is misleading.
+    - Later on, think about 2 (or 3) different versions of this view, in terms of amount of data (columns) to show in order to satisfy different user needs.
 
-* From Sebastian email: we should decide how to setup the logger for plugins
+* From Sebastian email: we should decide how to setup the logger for plugins:
+  - In the time being we can remove the logs made by the Plugins and keep only the logs created by Docker (which are taken from standard output). We should add logrotate.
 
 # Ale´s worklog
 * Fixing in the logs
