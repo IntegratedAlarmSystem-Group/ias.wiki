@@ -10,7 +10,7 @@
 * Ale is preparing a duty trip to the OSF and take the chance to present the new version of the IAS to operators, engineers and developers as well as discuss the next monitored system to integrate. Actual dates are not yet defined at the time of writing.
 
 # Ale´s worklog
-* working on the replication of the DASUs: [#85](https://github.com/IntegratedAlarmSystem-Group/ias/issues/80)
+* working on the replication of the DASUs: [#80](https://github.com/IntegratedAlarmSystem-Group/ias/issues/80)
 * The desktop in my office (pc019872) has the HD corrupted: I am trying to fix before reinstalling
 
 # Inria Chile's worklog
