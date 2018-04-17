@@ -118,8 +118,26 @@ The output of ASCEs and DASUs is always templated otherwise it would not be poss
 It is the Supervisor that generates concrete instances of DASUs when a template and a number of instance is provided. The Supervisor basically transform each identifier into a another identifier that includes the number of the instance.
 At the time of writing the pattern is to transform the identifier `name` of a instance `n` of a template into `name[!#n!]`: by looking at an identifier it is immediately possible to recognize if it has been generated out of a template.
 
-:exclamation: source shall never directly use the pattern of the identifier as it could change from one version to another. There [`Identifier`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/BasicTypes/src/scala/org/eso/ias/types/Identifier.scala) offers methods to deal with templates
+:exclamation: _sources shall never directly use the pattern of the identifier_ as it could change from one version to another. The [`Identifier`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/BasicTypes/src/scala/org/eso/ias/types/Identifier.scala) offers methods to deal with templates
 
+More information about templates can be found in the [Issue #80](https://github.com/IntegratedAlarmSystem-Group/ias/issues/80).
+
+## Transfer function for templates
+
+The transfer function gets a map of inputs and outputs that depends on the number of instance i.e. known only at run-time.
+The typical usage to get a input is to access the map passing the identifier of the IASValue in input.
+
+As we already said, the instance `n` of an ASCE can get non templated inputs, or templated inputs of the same instance `n`. 
+The code of the TF does not need to know if a IASValue is templated or not because scala and java APIs provide a method just for that: `getValue(id: String)` that returns the IASValue in input being the ASCE or the input itself templated or not templated.
+
+We _strongly_ recommend to get the inputs by calling `getValue(id)` instead of accessing the map directly.
+
+However, there could be case where this is not needed like the MinMaxThreshold that expects to receive only one input and does not really care if it is generated out of a template or not.
+
+## Limitations
+* ASCEs running in a DASU, the inputs of the ASCEs and the outputs can all be non-templated or refer to the same template
+* the checking of the rule of the point above is done by the supervisor when instantiating the DASUs
+* the name of the template is not added to the pattern of the identifiers to keep the strings shorter and more readable
 
 # GUI 
 
