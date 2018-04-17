@@ -111,6 +111,13 @@ A device is represented by one or more DASUs, the ASCEs that run in each DASU, t
 The supervisor, knows the DASUs to instantiate and, if they are generated out of a template, it knows the identifier of the template and the instance.
 The definition of the template includes the range, [min,max] of the instances that can be generated out of the template: this is mostly to catch errors at deployment time.
 
+Replicated DASUs, ASCEs and IASIOs must all refer to the same template: one ASCE that runs in a DASU must all have the same template of the DASU; if the DASU is not-templated then the ASCEs must also be not-templated.
+The inputs are a little bit different because even e replicated ASCEs could need to receive a non replicated input: i.e. the inputs of an ASCE can be not-template or have the same template of the ASCE (and therefore the same template of the DASU).
+The output of ASCEs and DASUs is always templated otherwise it would not be possible to distinguish who produced what.
+
+It is the Supervisor that generates concrete instances of DASUs when a template and a number of instance is provided. The Supervisor basically transform each identifier into a another identifier that includes the number of the instance.
+At the time of writing the pattern is to transform the identifier `name` of a instance `n` of a template into `name[!#n!]`: by looking at an identifier it is immediately possible to recognize if it has been generated out of a template.
+
 
 # GUI 
 
