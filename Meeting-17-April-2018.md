@@ -14,6 +14,9 @@
 * The desktop in my office (pc019872) has the HD corrupted: I am trying to fix before reinstalling
 
 # Inria Chile's worklog
+* Removed timestamp from table in IAS Display
+* Change format of JSON messages between Webserver and Display for a cleaner one
+* Create Rest API on Webserver for acknowledgement
 
 # Filippo´s worklog
 # Next Steps:
