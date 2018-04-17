@@ -118,6 +118,8 @@ The output of ASCEs and DASUs is always templated otherwise it would not be poss
 It is the Supervisor that generates concrete instances of DASUs when a template and a number of instance is provided. The Supervisor basically transform each identifier into a another identifier that includes the number of the instance.
 At the time of writing the pattern is to transform the identifier `name` of a instance `n` of a template into `name[!#n!]`: by looking at an identifier it is immediately possible to recognize if it has been generated out of a template.
 
+:exclamation: source shall never directly use the pattern of the identifier as it could change from one version to another. There [`Identifier`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/BasicTypes/src/scala/org/eso/ias/types/Identifier.scala) offers methods to deal with templates
+
 
 # GUI 
 
