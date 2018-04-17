@@ -142,8 +142,10 @@ As already said, as there is no version control of the content of the RDB CDB, a
 Before running a test, the JSON files are flushed into the RDB: tests read configuration data from RDB the same way the tool does in operation. Consistency check with a fails-safe policy is done while injecting JSON data into the RDB. 
 
 JSON files resemble the structure of the table we described upon and subject to change if we modify the tables. At a first glance:
-* CDB/ias.json: array of properties for the ias in the form &lt;name,value>*
-* CDB/Supervisor/SupervisorID.json: an entry for the supervisor having as ID the name of the file (this implicitly avoid duplication as the files system does not allow 2 files with the same name in the folder). It contains at least the name of the host to deploy the supervisor
-* CDB/DASU/DasuId.json: Each entry contains at least the name of the supervisor that runs the DASU
-* CDB/ASCE/AsceId.json: one entry for each ASCE with the name of the files equal top the ID of the ASCE. It contains at least the ID of the DASU that runs the ASCE, the name of the TF class, the IDs of the IASIOs in input and the output. It might also contain a array of properties in the form &lt;name, value>*
-* CDB/IASIO/IASIO.json: a single file with all IASIOs: an array of &lt;ID, type, refreshRate>*
+* `CDB/ias.json`: array of properties for the ias in the form &lt;name,value>*
+* `CDB/Supervisor/SupervisorID.json`: an entry for the supervisor having as ID the name of the file (this implicitly avoid duplication as the files system does not allow 2 files with the same name in the folder). It contains at least the name of the host to deploy the supervisor
+* `CDB/DASU/DasuId.json`: Each entry contains at least the name of the supervisor that runs the DASU
+* `CDB/ASCE/AsceId.json`: one entry for each ASCE with the name of the files equal top the ID of the ASCE. It contains at least the ID of the DASU that runs the ASCE, the name of the TF class, the IDs of the IASIOs in input and the output. It might also contain a array of properties in the form &lt;name, value&gt;*
+* `CDB/TF/fts.json`: the definition of the transfer function
+* `CDB/IASIO/IASIO.json`: a single file with all IASIOs: an array of &lt;ID, type, refreshRate>*
+* CDB/TEMPLATE/templates.json: the definition of the templates for replication
