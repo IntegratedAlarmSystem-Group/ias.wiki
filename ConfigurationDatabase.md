@@ -40,20 +40,31 @@ The definition of a template that states the min and max number of the instances
 
 For a given template, the possible concrete instances belogn to [min, max]. See the replication chapter for further details.
 
-## IASSUPERVISOR 
+## SUPERVISOR 
 
 The supervisor is needed if we want to allow to run more than one DASU in a single JVM. In principle if we are happy with only one DASU running as a single process we could simplify the deployment. 
-* ID: (PK, String) unique identifier 
-* Host: the Host to run the JVM process
-* LOGLVL (FK, String): the log level
+* supervisor_id: (PK, String) unique identifier 
+* hostName: the Host to run the JVM process
+* logLevel (String): the log level
+
+## DASUS_TO_DEPLOY
+
+The DASUS to deploy in a supervisor
+* id (PK, integer): the identifier
+* supervisor_id (FK, String): the supervisor to deploy the DASU into
+* dasu_id (FK, string): the identifier of the DASU to deploy
+* template_id (FK, string, optional): the ID of the template, if any
+* instance (integer): the number of  the instance if the DASU is generated out of a template
+
+The instance must be not null when the template_id is not null. The instance must also belong to the [min,max] interval defined in the template.
 
 ## DASU 
 
 The following fields needs to be stored for each DASU 
-* ID: (PK, String) unique identifier 
-* SUPERVISOR-ID: (FK, String) the ID of the IASSUPERVISOR to deploy the DASU 
-* LOGLVL (FK, String): the log level
-* OUTPUT-ID: (FK, String) the ID of the IASIO produced buy the DASU (note that it matches with the output produced by one ASCE running in the DASU)
+* dasu_id: (PK, String) the unique identifier of the DASU
+* logLevel(String): the log level
+* output_id: (FK, String) the ID of the IASIO produced buy the DASU (note that it matches with the output produced by one ASCE running in the DASU)
+* template_id (FK, string, optional): the ID of the template, if any
 
 ## TRANSFER_FUNC
 * className_id (PK, String): the name of the class
@@ -62,13 +73,12 @@ The following fields needs to be stored for each DASU
 ## ASCE 
 
 The following fields need to be stored for each ASCE 
-* ID: (PK, String) unique identifier 
-* DASU-ID: (FK, String) the ID of the DASU to deploy this ASCE
-* IN-IASIO-IDS: (list of FKs, Strings) list of IDS of the IASIOS in input
-* OUTPUT-ID: (FK, String) the ID of the IASIO produced buy this ASCE
-* transf_fun_id: (FK, String) the transfer function
-* PROPS: list of user defined properties in the form &lt;name, value>  
- 
+* asce_id: (PK, String) the unique identifier of the ASCE
+* dasu_id: (FK, String) the ID of the DASU where the ASCE runs
+* outputt_id: (FK, String) the ID of the IASIO produced buy this ASCE
+* transf_fun_id: (FK, String) the identifier of the transfer function
+* template_id (FK, string, optional): the ID of the template, if any
+
 ## PROPERTY
 
 The user defined properties in the form name,value to pass java properties around different IAS tools.
@@ -77,15 +87,12 @@ The user defined properties in the form name,value to pass java properties aroun
 * Value: (string) the value of the property. The type of this values must be translated by the ASCE when it reads the property. 
 
 ## IASIO
-* ID: (PK, String) the unique ID of the IASIO
-* Tag: (String) human readable description of the monitor point
-* Type: (FK) one of the types recognized by the IAS core
-
-## IASTYPES 
-* Type (PK, String): one entry for each recognized IAS type 
-
-## LOGLEVELS
-* LEVEL (String): Possible log level
+* io_id: (PK, String) the unique ID of the IASIO
+* shortdesc: (String) human readable description of the monitor point
+* iasType: (FK) one of the types recognized by the IAS core
+* docUrl (string): the URL to browse the documentation of the alarm
+* canShelve (boolean, number(1)): `true` (default) if the alarm can be shelved
+* template_id (FK, optional): the ID of the template, if any
 
 # GUI 
 
