@@ -148,4 +148,4 @@ JSON files resemble the structure of the table we described upon and subject to 
 * `CDB/ASCE/AsceId.json`: one entry for each ASCE with the name of the files equal top the ID of the ASCE. It contains at least the ID of the DASU that runs the ASCE, the name of the TF class, the IDs of the IASIOs in input and the output. It might also contain a array of properties in the form &lt;name, value&gt;*
 * `CDB/TF/fts.json`: the definition of the transfer function
 * `CDB/IASIO/IASIO.json`: a single file with all IASIOs: an array of &lt;ID, type, refreshRate>*
-* CDB/TEMPLATE/templates.json: the definition of the templates for replication
+* `CDB/TEMPLATE/templates.json`: the definition of the templates for replication
