@@ -20,6 +20,8 @@ Internally, the CDB implementation uses hibernate whose properties are defined i
 
 The tables are created by the [CreateTables.sql](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/resources/org/eso/ias/rdb/sql/CreateTables.sql) script.
 
+[[https://github.com/IntegratedAlarmSystem-Group/ias/wiki/img/RCDB.png|alt=Schema of the RDB CDB]]
+
 ## IAS 
 
 This table contains global IAS properties
