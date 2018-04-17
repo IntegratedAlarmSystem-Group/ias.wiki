@@ -96,6 +96,22 @@ The user defined properties in the form name,value to pass java properties aroun
 * canShelve (boolean, number(1)): `true` (default) if the alarm can be shelved
 * template_id (FK, optional): the ID of the template, if any
 
+# Replication
+
+Very often there is the need to monitor different instances of the same equipment. For example in ALMA there are identical antennas or identical weather stations. 
+They are indistinguishable one another and must be monitored in the very same way to generate the very same set of alarms.
+
+The CDB supports the replication in order to simplify the editing of the CDB by means of template: the user needs to insert only the template. During the template, the Supervisor translates a template into a concrete item.
+
+In the scope of the IAS, the DASUs with its ASCEs, inputs and output can be templated. In the core it is not possible to distinguish if a DASU has been generated out of the template i.e. the DASUs and the ASCEs do not have any code to be run when they are generated out of a template.
+The only exception is the number of the instance that is needed in transfer function as we will explain later.
+
+A device is represented by one or more DASUs, the ASCEs that run in each DASU, the inpus and finally the output produced by the DASUs. If we need to replicate the monitoring of a device, we need to be able to replicate DASUs, ASCEs and IASIOs (both inputs and outputs). In that case we have to add a template to each of them in the CDB.
+
+The supervisor, knows the DASUs to instantiate and, if they are generated out of a template, it knows the identifier of the template and the instance.
+The definition of the template includes the range, [min,max] of the instances that can be generated out of the template: this is mostly to catch errors at deployment time.
+
+
 # GUI 
 
 A GUI helps editing the production database. The test database is always populated from the test files in the test folder of the module. 
