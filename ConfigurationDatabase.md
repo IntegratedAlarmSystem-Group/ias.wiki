@@ -17,16 +17,28 @@ Running the tests against a database instead of text files ensures that test fol
 Internally, the CDB implementation uses hibernate whose properties are defined in `hibernate.cfg.xml`.
 
 # Tables 
+
+The tables are created by the [CreateTables.sql](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/resources/org/eso/ias/rdb/sql/CreateTables.sql) script.
+
 ## IAS 
 
 This table contains global IAS properties
-* LOGLVL (FK, String): the log level
-* PROPS: list of user defined properties in the form &lt;name, value&gt; 
-* REFRESHRATE (integer): time interval in seconds to resend a value even if its value/mode/validity did not change
-* TOLERANCE (integer): delta time the clients expect after the refresh rate to invalidate a monitor point
+* id PK, string): the identifier of the IAS
+* logLevel (String): the log level
+* refreshRate (integer): time interval in seconds to resend a value even if its value/mode/validity did not change
+* tolerance (integer): delta time the clients expect after the refresh rate to invalidate a monitor point
 
 The log level will be used by all other components unless overridden locally i.e. a DASU logs at the minimum log level between the log level defined in the IAS and those defined in the DASU.
-The log level defaults to WARN (reasonable in operations) 
+The log level defaults is set in the logback config file.
+
+## TEMPLATE_DEF
+
+The definition of a template that states the min and max number of the instances:
+* template_id (PK, String): the identifier of the template
+* min (integer): the min number of a possible instance
+* man (integer): the max number of a possible instance
+
+For a given template, the possible concrete instances belogn to [min, max]. See the replication chapter for further details.
 
 ## IASSUPERVISOR 
 
@@ -57,14 +69,12 @@ The following fields need to be stored for each ASCE
 * transf_fun_id: (FK, String) the transfer function
 * PROPS: list of user defined properties in the form &lt;name, value>  
  
-## ASCEPROPS 
+## PROPERTY
 
-The user defined properties for an ASCE allows to run the same TF on different contexts. 
-* ID: (FK, String) the ID of  the owner of the  property (it can b a IAS, a ASCE, a DASU...)
+The user defined properties in the form name,value to pass java properties around different IAS tools.
+* id: (PK, String)
 * Name: (string) The name of the property
 * Value: (string) the value of the property. The type of this values must be translated by the ASCE when it reads the property. 
-
-_Constraint_: there can't be two entries for the same ACSEID that have the same Name 
 
 ## IASIO
 * ID: (PK, String) the unique ID of the IASIO
