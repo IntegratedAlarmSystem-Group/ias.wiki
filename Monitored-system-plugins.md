@@ -24,7 +24,7 @@ To ease the work of the developer, the API allows the developer to push the moni
 
 A monitor point value or alarm, after being filtered, must sent to &brvbar;AS core on change or, if its values does not change, at the latest when a specified time interval elapses. The latter ensures that the source is still alive and the value up-to-date.
 
-Sending monitor point values and alarms to the &brvbar;AS happens in two times: monitor point values and alarms are initially sent to the BackSage DataBase (BSDB) and later on converted into a common data type (the Integrated Alarm System Input/Output, or IASIO) understood by the &brvbar;AS core. 
+Sending monitor point values and alarms to the &brvbar;AS happens in two times: monitor point values and alarms are initially sent to the BackStage DataBase (BSDB) and later on converted into a common data type (the Integrated Alarm System Input/Output, or IASIO) understood by the &brvbar;AS core. 
 The plugin API takes care of sending monitor point values and alarms to the BSDB while the conversion of such values into IASIOs is performed by other software tools.
 
 The plugin API transparently sends filtered monitor point values and alarms to the BSDB: no knowledge of low level details is requested to the developer. An abstraction layer allows to transparently change the implementation of the sending. The only requested piece of information that the developer must provide is the host and port to send data to but the way they will be used is out of his/her control.
@@ -96,6 +96,7 @@ The table summarize the available java properties for the plugin (`org.eso.ias.p
 | `throttling` | 500 | 100<=int<=1000 | The throttling time (msec) to send monitor point values to the IAS |
 | `buffersize` | `131072` | int>0 | The max number of monitor point values to buffer in the throttling time interval |
 | `validity.delta` | 500 | long>0 | The delta time in msec to add to the refresh rate when deciding if a values is reliable or not |
+| timeinterval | 5 | Integer>0 | The time interval (seconds) to automatically re-send values | 
 
 ## Notes for developers
 
