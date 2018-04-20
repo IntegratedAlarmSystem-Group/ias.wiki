@@ -64,6 +64,10 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 * [[Videocon 12 Sep 2017]]
 * [[Videocon 07 Sep 2017]]
 
+## Duty trips
+
+* [[OSF April 2018]]
+
 ------
 
 ## Other telecons and events
