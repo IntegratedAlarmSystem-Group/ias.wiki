@@ -38,6 +38,7 @@
 * 13/02: Login + authentication - [#13](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/13)
 * 15/03: Review attribute on json message when there is no value. Webserver should be able to deal with missing keys.
 * 15/03: Add slides to the wikipage (deployment proposal)
+  - Done, added to the [IAS website](https://integratedalarmsystem-group.github.io/)
 * 27/03: Modify the CDB docker file to expose the files and allow us to modify the CDB
 * 10/04: change configuration of zookeeper
 
