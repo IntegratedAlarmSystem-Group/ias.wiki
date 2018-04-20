@@ -6,6 +6,9 @@
 * Maximiliano Olivares (Inria Chile)
 
 # Topics to discuss
+* Ale´s duty trip to the OSF most likely begin next thursday and lasts one week.
+* Ale and the other to go at the OSF around the end of May beginning of June. Would those dates fit wit INRIA schedule?
+* Discussion with ALMA management yesterday about the handover, possible extension of INRIA contract.
 * From now one: open issues instead (or aside) of actions in the wiki of the weekly meetings
 * Did any of you told me that the delayed alarm transfer function does not work?
 * Implementation of ACK/Shelve: can initially be done in a table without hierarchy? then improved later with dependencies? [#14](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/14) + [#15](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/15)
@@ -21,7 +24,7 @@
 * 13/02: Login + authentication - [#13](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/13)
 * 15/03: Review attribute on json message when there is no value. Webserver should be able to deal with missing keys.
 * 15/03: Add slides to the wikipage (deployment proposal)
-* 27/03: Modify the CDB dockerfile to expose the files and allow us to modify the CDB
+* 27/03: Modify the CDB docker file to expose the files and allow us to modify the CDB
 * 10/04: change configuration of zookeeper
 
 ## Review of tickets
