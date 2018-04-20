@@ -32,6 +32,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 
 ### Minutes of meetings
 #### 2018
+* [Meeting 20 Apr 2018](Meeting-20-April-2018): Presentation to Lidia
 * [Meeting 17 Apr 2018](Meeting-17-April-2018)
 * [Meeting 10 Apr 2018](Meeting-10-April-2018)
 * [Installation of the first version of the IAS at the OSF](Meeting-2018-04-03-(install))
