@@ -6,7 +6,7 @@
 * Maximiliano Olivares (Inria Chile)
 
 # Topics to discuss
-* Ale´s duty trip to the OSF most likely begin next thursday and lasts one week.
+* Ale´s duty trip to the [OSF](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/OSF-April-2018) most likely begin next thursday and lasts one week.
 * Grazia, Jasmine, Sebastian, Maximiliano and Ale, to go at the OSF around the end of May beginning of June. Would those dates fit with INRIA schedule?
 * Discussion with ALMA management yesterday about the handover, possible extension of INRIA contract.
 * From now one: open issues instead (or aside) of actions in the wiki of the weekly meetings
