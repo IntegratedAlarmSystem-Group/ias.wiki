@@ -46,6 +46,7 @@ The configuration of a plugin consists at least of
 * the unique identifier of the plugin
 * the identifier of the monitored system
 * the identifier, filter and sending time interval of each of the monitor point values and alarms it collects from the monitored system and send to the BSDB
+* the refresh rate (seconds, defaults to 5) to automatically send the last computed value of a monitor point or alarm
 * the host and port to send the values to the BSDB
 * a user defined set of properties in the form key,value
 
@@ -66,9 +67,9 @@ The configuration can be passed to the &brvbar;AS plugin API with a single JSON 
 * an array of user defined properties composed of key and value
 * the name of a global filter to apply of all the monitor points
   * global options to the filter: a string of comma-separated to pass as they to the global filter
+* time interval in sec: the values are sent to the &brvbar;AS on change or after this time interval elapses
 * an array of monitor point values and alarms read from the monitored system and forwarded to the &brvbar;AS; each values is composed of
   * unique ID of the value
-  * time interval in msec: the value is sent to the &brvbar;AS on change or after this time interval elapses
   * the name of the local filter to apply, if any; the API provides a set of predefined filters in the filters package
     * local options to the filter: a string of comma-separated options to pass as they are to the filter
 
