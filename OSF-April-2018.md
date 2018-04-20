@@ -1,9 +1,12 @@
 # Tasks
+* Show actual status of the IAS at the operators and collect feedback
+* Present the tool to developer?
+* Talk with Tzu about handover and testing of the IAS
 
+## Next alarms 
+* Emilio gave me the specifications for the next plugin: start getting data from the utility modules
+  * How to get data out of ACS 
+  * How to deal with relocation of antenna from one APE to another while connecting to the utility module?
 
-    Show actual status of the IAS at the operators and collect feedback
-    Emilio gave me the specifications for the next plugin: start getting data from the utility modules
-        How to get data out of ACS 
-    Present the tool to developer?
-    Talk with Tzu about handover and testing of the IAS
-    Change the configuration of the IAS for the weather station with the DelayedAlarmTF 
+## Weather station alarms
+* Change the configuration of the IAS for the weather station with the DelayedAlarmTF 
