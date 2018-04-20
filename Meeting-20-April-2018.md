@@ -7,7 +7,7 @@
 
 # Topics to discuss
 * Ale´s duty trip to the OSF most likely begin next thursday and lasts one week.
-* Ale and the other to go at the OSF around the end of May beginning of June. Would those dates fit wit INRIA schedule?
+* Grazia, Jasmin, Sebastian, Maximiliano and Ale, to go at the OSF around the end of May beginning of June. Would those dates fit with INRIA schedule?
 * Discussion with ALMA management yesterday about the handover, possible extension of INRIA contract.
 * From now one: open issues instead (or aside) of actions in the wiki of the weekly meetings
 * Did any of you told me that the delayed alarm transfer function does not work?
