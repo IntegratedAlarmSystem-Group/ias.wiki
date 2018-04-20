@@ -11,6 +11,7 @@
 * Discussion with ALMA management yesterday about the handover, possible extension of INRIA contract.
 * From now one: open issues instead (or aside) of actions in the wiki of the weekly meetings
 * Did any of you told me that the delayed alarm transfer function does not work?
+* Is anything missing or incomplete in the core that blocks the development of the web server and the panels?
 * Implementation of ACK/Shelve: can initially be done in a table without hierarchy? then improved later with dependencies? [#14](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/14) + [#15](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/15)
 * Status of documentation. Are web server and display up-to-date? Last update reported in the weekly meeting on 27/02. 
 * New version of kafka with docker? [#2](https://github.com/IntegratedAlarmSystem-Group/integration-tools/issues/2)
