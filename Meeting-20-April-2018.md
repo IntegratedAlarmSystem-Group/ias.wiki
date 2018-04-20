@@ -6,11 +6,11 @@
 * Maximiliano Olivares (Inria Chile)
 
 # Topics to discuss
-* From now one: open issues instead (or aside) of actions in the wiky of the weekly meetings
+* From now one: open issues instead (or aside) of actions in the wiki of the weekly meetings
 * Did any of you told me that the delayed alarm transfer function does not work?
 * Implementation of ACK/Shelve: can initially be done in a table without hierarchy? then improved later with dependencies? [#14](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/14) + [#15](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/15)
 * Status of documentation. Are web server and display up-to-date? Last update reported in the weekly meeting on 27/02. 
-* New version of kafka with docker?
+* New version of kafka with docker? [#2](https://github.com/IntegratedAlarmSystem-Group/integration-tools/issues/2)
 * Topological map of weather station
 * ALMA VPN
 
@@ -28,3 +28,5 @@
 ### ias-display
 * Can we close [Add preliminary color coding](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/5)?
 * About [Reconnection of Display to WebServer is not working properly on every browser](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/9): note that firefox is the official browser that we are supposed to support
+* [Top level view](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/16)
+* [Audibles](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/18)
