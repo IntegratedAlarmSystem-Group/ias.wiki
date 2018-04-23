@@ -82,8 +82,8 @@ It's possible set a global filter and a global filter option for all the monitor
 
 Examples of valid and not valid JSON configuration files can be read from `plugin/test/resources/org/eso/iasplugin/config/test/jsonfiles`.
 
-There time interval for the plugin is used to periodically send the value of a monitor point if its value did not change. Before sending, the validity is evaluated against the actual time stamp.
-Each monitor point has a refresh rate in the configuration that is the rate at which the monitored system or the devices produces a new sample. The implementation of the plugin, is supposed to offer a new value before the refresh rate elapses otherwise the monitor point will be marked as invalid when sent to the BSDB.
+The time interval for the plugin is used to periodically send the value of a monitor point if its value did not change. Before sending, the validity is evaluated against the actual time stamp.
+In addition, each monitor point has a refresh rate in the configuration that is the rate at which the monitored system or the device produces a new sample. The implementation of the plugin, is supposed to offer a new value before the refresh rate elapses otherwise the monitor point will be marked as invalid when sent to the BSDB.
 
 ### Runtime configuration
 
