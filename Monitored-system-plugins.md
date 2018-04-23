@@ -67,9 +67,10 @@ The configuration can be passed to the &brvbar;AS plugin API with a single JSON 
 * an array of user defined properties composed of key and value
 * the name of a global filter to apply of all the monitor points
   * global options to the filter: a string of comma-separated to pass as they to the global filter
-* time interval in sec: the values are sent to the &brvbar;AS on change or after this time interval elapses
+* time interval in secs: the values are sent to the &brvbar;AS on change or after this time interval elapses
 * an array of monitor point values and alarms read from the monitored system and forwarded to the &brvbar;AS; each values is composed of
   * unique ID of the value
+  * refresh rate (msecs): the refresh rate at which the monitored system or the devices produces values
   * the name of the local filter to apply, if any; the API provides a set of predefined filters in the filters package
     * local options to the filter: a string of comma-separated options to pass as they are to the filter
 
@@ -80,6 +81,9 @@ A type mismatch is detected by the plugin if the filter to apply is incompatible
 It's possible set a global filter and a global filter option for all the monitor points instead of set the local filter in every monitor points, the plugin configuration give the priority to the local filter first then check the global ones.
 
 Examples of valid and not valid JSON configuration files can be read from `plugin/test/resources/org/eso/iasplugin/config/test/jsonfiles`.
+
+There time interval for the plugin is used to periodically send the value of a monitor point if its value did not change. Before sending, the validity is evaluated against the actual time stamp.
+Each monitor point has a refresh rate in the configuration that is the rate at which the monitored system or the devices produces a new sample. The implementation of the plugin, is supposed to offer a new value before the refresh rate elapses otherwise the monitor point will be marked as invalid when sent to the BSDB.
 
 ### Runtime configuration
 
