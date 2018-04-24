@@ -21,6 +21,7 @@
 # Inria Chile's worklog
 
 # Filippo´s worklog
+* Logging from python scripts [#64](https://github.com/IntegratedAlarmSystem-Group/ias/issues/64) finished and merged in develop
 # Next Steps:
 
 ## Inria Chile:
