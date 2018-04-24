@@ -7,6 +7,9 @@
 
 # Topics to discuss
 
+* Milestong for [release 3](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-3.x)
+* Ale to the OSF: [mission page](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/OSF-April-2018)
+
 # Ale´s worklog
 * Working on support of replication in the plugins [#81](https://github.com/IntegratedAlarmSystem-Group/ias/issues/81)
 * Fixed missing instantiation of filter by the plugin [#92](https://github.com/IntegratedAlarmSystem-Group/ias/issues/92)
