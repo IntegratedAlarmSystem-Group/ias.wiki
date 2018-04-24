@@ -9,7 +9,7 @@
 
 # Ale´s worklog
 * Working on support of replication in the plugins [#81](https://github.com/IntegratedAlarmSystem-Group/ias/issues/81)
-* Fixed missing instantiation of filter by the plugin[#92](https://github.com/IntegratedAlarmSystem-Group/ias/issues/92)
+* Fixed missing instantiation of filter by the plugin [#92](https://github.com/IntegratedAlarmSystem-Group/ias/issues/92)
   * Two 2 filters: `AverageBySamples` and `AverageByTime`
 * Phone call with Joe about alarms from java BACI properties
 * Sent a out a proposal for the hand over of the IAS to Erich and Jorge
