@@ -127,6 +127,12 @@ We kindly suggest implementers of filters to look at the existing filters in the
 If the user does not provide a filter to apply, the `NoneFilter` is used by default.
 This filter simply returns the last sample provided by the monitored system.
 
+#### AverageBySamples
+`AverageBySamples` return the average of the last `n` received samples. The number of samples is a positive integer greater than 1, passed in the property of the filter.
+
+#### AverageByTime
+`AverageByTime` is very similar to `AverageBySamples` but returns the average of the samples received in the last time frame. The time frame is a positive long (milliseconds) greater than 0, passed in the property of the filter.
+
 ### Replication (@see [#81](https://github.com/IntegratedAlarmSystem-Group/ias/issues/81))
 In the real world it happens to have identical devices. The core supports the replication of identical plugin to get monitor point values and alarms from identical devices.
 The same configuration provided for standard plugins can be reused for replicated plugins: what makes the difference is the number of the instance passed in the constructor of the `Plugin`. In such a case the ID of the plugin and those of the monitor points sent to the BSDB are remapped to contain the number of the instance by delegating to the scala `Identifier`.
