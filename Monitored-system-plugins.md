@@ -127,6 +127,12 @@ We kindly suggest implementers of filters to look at the existing filters in the
 If the user does not provide a filter to apply, the `NoneFilter` is used by default.
 This filter simply returns the last sample provided by the monitored system.
 
+### Replication (@see [#81](https://github.com/IntegratedAlarmSystem-Group/ias/issues/81))
+In the real world it happens to have identical devices. The core supports the replication of identical plugin to get monitor point values and alarms from identical devices.
+The same configuration provided for standard plugins can be reused for replicated plugins: what makes the difference is the number of the instance passed in the constructor of the `Plugin`. In such a case the ID of the plugin and those of the monitor points sent to the BSDB are remapped to contain the number of the instance by delegating to the scala `Identifier`.
+The user defined part that gets values from the monitored device must be aware of which device to connect to for each instance. It can be a command line parameter for example. But this is the only difference for example the IDs of the collected monitor points to send to the BSDB does not change because the magic is done by the `Plugin`.
+The advantage of the replication is that only one configuration must be written for all the replicated instances reducing the effort in configuring and reducing the risk of errors.
+
 ### Publishing monitor point values
 
 The plugin provides a buffered and unbuffered version of the publishers. In this context the buffering means that more monitor point values are encapsulated in one single message instead of being sent one by one. The latter implies more network messages but allow to take advantage of the buffering and optimization of the adopted framework.
