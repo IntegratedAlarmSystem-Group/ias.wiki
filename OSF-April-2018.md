@@ -2,6 +2,7 @@
 * Show actual status of the IAS at the operators and collect feedback
 * Present the tool to developer?
 * Talk with Tzu about handover and testing of the IAS
+* Check the view of operators regarding ACK and shelve
 
 ## Next alarms 
 * Emilio gave me the specifications for the next plugin: start getting data from the utility modules
