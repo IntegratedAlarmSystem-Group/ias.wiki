@@ -6,6 +6,34 @@ This release will be installed at the OSF during the duty trip tentatively sched
 * Support to replicaton of DASU, ASCEs and plugins
 * Heartbeat [#60](https://github.com/IntegratedAlarmSystem-Group/ias/issues/60) to monitor the status of the IAS
 * Tentatively: injection of `IASValue`s in the LTDB (Cassandra)
+
 ## Web server and display
-## Configuration, and plugins
-## Deployment
+* Acknowledgement:
+  - Database model and implementation in Webserver to handle acknowledgement
+  - REST API on Webserver (to provide acknowledgement functionality)
+  - Modal component in Display
+  - Service in Display to make the requests to Webserver's API
+  - Extend acknowledgement to dependent Alarms (based on hierarchy from the IASIOS properties)
+
+* Make Display get data of the CDB from the Webserver:
+  - REST API on Webserver (to provide functionality to request data stored on the CDB)
+  - Service in Display to make the requests to Webserver's API
+
+* Improvements to the tabular view:
+  - Improve explanatory legend
+  - Remove timestamp column
+  - Add short-description and link to the ALMA wiki page (dummy link for now)
+  - Blinking of new Alarms, in order to highlight them and make them easily identifiable
+
+* Overview panel: in the meantime it will contain only the overview of the Weather Station. That is, a summary of Alarms of Temperature, Humidity and Wind Direction.
+
+## Plugins and transfer functions
+* We need a transfer function to summarize alarms from a subsystem. For example: take as input all the weather alarms and generate a global "Weather System" alarm. (Need Ale's help here, if it is not implemented yet, can you help us with that?)
+
+## Configuration and Deployment
+* Use the new transfer function
+* Use the new CDB configuration by templates
+
+## Follow up the milestones:
+* Display: [release 3 milestone](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/3)
+* Webserver: [release 3 milestone](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/3)
