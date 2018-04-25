@@ -7,7 +7,7 @@
 
 # Topics to discuss
 
-* Milestong for [release 3](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-3.x)
+* Milestone for [release 3](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-3.x)
 * Ale to the OSF: [mission page](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/OSF-April-2018)
 
 # Ale´s worklog
@@ -19,6 +19,11 @@
 * Prepared a [twiki to get monitor points and alarm from the ALMA online system](https://ictwiki.alma.cl/twiki/bin/view/Main/IASWithTheOnlineSystem)
 
 # Inria Chile's worklog
+* Made webserver send refresh rate from CDB to Display [#25](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/25)
+* Working on acknowledge on Display [#14](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/14)
+  - Implementing HttpClientService in Display to handle Http requests to the backend API provided by the Webserver
+  - Implementing Acknowledge component as a modal.
+
 
 # Filippo´s worklog
 * Logging from python scripts [#64](https://github.com/IntegratedAlarmSystem-Group/ias/issues/64) finished and merged in develop
