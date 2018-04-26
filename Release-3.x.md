@@ -29,7 +29,8 @@ This release will be installed at the OSF during the duty trip tentatively sched
 * Overview panel: in the meantime it will contain only the overview of the Weather Station. That is, a summary of Alarms of Temperature, Humidity and Wind Direction.
 
 ## Plugins and transfer functions
-* We need a transfer function to summarize alarms from a subsystem. For example: take as input all the weather alarms and generate a global "Weather System" alarm. (Need Ale's help here, if it is not implemented yet, can you help us with that?)
+* :question: We need a transfer function to summarize alarms from a subsystem. For example: take as input all the weather alarms and generate a global "Weather System" alarm. (Need Ale's help here, if it is not implemented yet, can you help us with that?)
+  - there is already the `[MultiplicityTF](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/CompElement/src/scala/org/eso/ias/asce/transfer/impls/MultiplicityTF.scala)` that takes n alarms in inputs and raise the alarm (output) if there are at least x (1<=x<=n) inputs set
 
 ## Configuration and Deployment
 * Use the new transfer function
