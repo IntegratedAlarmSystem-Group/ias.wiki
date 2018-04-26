@@ -39,6 +39,7 @@ This release will be installed at the OSF during the duty trip tentatively sched
 * Use the new CDB configuration by templates
 
 ## Follow up the milestones:
+* Core: [release 3 milestone](https://github.com/IntegratedAlarmSystem-Group/ias/milestone/2)
 * Display: [release 3 milestone](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/3)
 * Webserver: [release 3 milestone](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/3)
 * Integration Tools: [release 3 milestone](https://github.com/IntegratedAlarmSystem-Group/integration-tools/milestone/1)
