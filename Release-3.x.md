@@ -24,7 +24,7 @@ This release will be installed at the OSF during the duty trip tentatively sched
   - Remove timestamp column
   - Add short-description and link to the ALMA wiki page (dummy link for now)
   - Blinking of new Alarms, in order to highlight them and make them easily identifiable
-  - :question: Any chance to implement the ordering of the alarms [#21](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/21)?
+  - :question: Any chance/time to implement [#21](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/21), the ordering of the alarms ?
 
 * Overview panel: in the meantime it will contain only the overview of the Weather Station. That is, a summary of Alarms of Temperature, Humidity and Wind Direction.
 
