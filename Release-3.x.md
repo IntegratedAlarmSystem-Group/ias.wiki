@@ -27,6 +27,7 @@ This release will be installed at the OSF during the duty trip tentatively sched
   - :question: Any chance/time to implement [#21](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/21), the ordering of the alarms ?
 
 * Overview panel: in the meantime it will contain only the overview of the Weather Station. That is, a summary of Alarms of Temperature, Humidity and Wind Direction.
+  - If I manage to implement [#60](https://github.com/IntegratedAlarmSystem-Group/ias/issues/60), we could have a box for the healthiness of the IAS
 
 ## Plugins and transfer functions
 * :question: We need a transfer function to summarize alarms from a subsystem. For example: take as input all the weather alarms and generate a global "Weather System" alarm. (Need Ale's help here, if it is not implemented yet, can you help us with that?)
