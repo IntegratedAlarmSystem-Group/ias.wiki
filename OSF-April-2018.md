@@ -18,9 +18,9 @@
 * By talking with operator I realized that sending of emails by the IAS has not yet been implemented It is one requirement of the IAS: [Issue #94](https://github.com/IntegratedAlarmSystem-Group/ias/issues/94) to follow up in the core
 --------------------------------------
 
-## Meeting with Hector
+## Table of alarms (with Hector)
 
-### Table of alarms
+### Time
 
 At the last meeting with Bernard and Emilio, we decided to remove the column with the times from the table.
 
@@ -29,12 +29,22 @@ Now we display the time when a message arrives and while this is very useful for
 
 The table should probably have a normal and a detailed view that shows more detailed information usually not very important. 
 
-Does it make sense to show clear alarms? In the detailed view yes but normally?
-On the other hand automatically remove unset alarms does not tell that a pre-existing abnormal situation has been fixed.
+### Clear alarms
+
+Does it make sense to show clear alarms? In the detailed view yes, but normally shall the table show unset alarms?
+On the other hand automatically remove unset alarms does not tell that an abnormal situation has been fixed.
 
 Unset alarms shall not be displayed unless they have been activated at a certain point in time (i.e. operators are very interested in catching the situation of a problem being solved).
 
-A possible solution is to implement a command in the panel that removes all the unset (green) alarms from the table.
+Possible solution:
+* at startup the table does not show unset alarms
+* when an alarm is set, it appears in the table in red
+* when an alarm in the table becomes green, it remains in the table (i.e. no action, just change of color as it is right now)
+* the operator can press a dedicated button in the panel (to be added) to remove all and only the cleared (green) alarms
+
+*Note*: the detailed table of alarms always shows all the alarms whatever state they have.
+
+
 
 There are cases like the visual inspection to clear an alarms that cannot be done by the system: the inspection is communicated to the operator that clear the alarm. In the [weather web page](http://weather.aiv.alma.cl/) there is a ACk button that the supervisor at the AOS presses when the inspection is done
 Shelving shall we force operators to add a message? It can be useful to record the reason
