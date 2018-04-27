@@ -48,7 +48,13 @@ Possible solution:
 
 *Note*: the detailed table of alarms always shows all the alarms whatever state they have.
 
-### Shelving
+### Default order of alarms
+
+1. SET not ACK on top
+1. then SET ACK
+1. then SET invalid
+
+## Shelving
 
 Shelving can be done on a single alarm.
 
@@ -60,7 +66,7 @@ For example if a sensor is broken an alarm can be shelved but then it must be re
 When an alarm is shelved it is shown in green but with a different tonality then the normal greem (darker or lighter).
 All other alarms dependent of this one, shall inherit the same color pattern.
 
-### ACK
+## ACK
 
 Mandatory: a message shall always be provided when acknowledging an alarm. The message is archived for future investigation and shall report the action started by the operator.
 
