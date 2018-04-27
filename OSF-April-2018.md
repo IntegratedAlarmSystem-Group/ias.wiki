@@ -65,6 +65,13 @@ All other alarms dependent of this one, shall inherit the same color pattern.
 Mandatory: a message shall always be provided when acknowledging an alarm. The message is archived for future investigation and shall report the action started by the operator.
 
 The discussion was about how to ack an alarm as the ack is propagated
+
 1 ack from the top: i.e. an ACK at the weather box will ack all the alarms in all the weather stations
 1 ack from the bottom: i.e. ACK a wind of a weather station will propagate the ACK to higher levels unless another alarms forbids
 1 ack in the middle: shall propagate bottom and up with the rules already described. Does it makes sense?
+
+We agreed that ACK should be in the lower level i.e. the real reason of a problem like the wind.
+Acknowledging from the top, in fact, increases the risk to ACK without fulling understanding the problem.
+
+However what if there are many problems at the same time?
+For example wind speed and temperature from 3 weather stations? In that case the operators must ACK 2*3=6 alarms providing a message each time. During high load it is not desirable.
