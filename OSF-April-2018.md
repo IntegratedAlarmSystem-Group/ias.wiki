@@ -13,3 +13,6 @@
 
 ## Weather station alarms
 * Change the configuration of the IAS for the weather station with the DelayedAlarmTF 
+
+## Work log
+* By talking with operator I realized that sending of emails by the IAS has not yet been implemented It is one requirement of the IAS. I created [#94](https://github.com/IntegratedAlarmSystem-Group/ias/issues/94) to follow up in the core
