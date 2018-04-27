@@ -76,7 +76,7 @@ The discussion was about how to propagate the acknowledgment once an alarm is ac
 1. ack in the middle: shall propagate bottom and up with the rules already described. Does it makes sense?
 
 We agreed that ACK should be in the lower level i.e. the real reason of a problem like the wind.
-Acknowledging from the top, in fact, increases the risk to ACK without fulling understanding the problem.
+Acknowledging from the top, in fact, increases the risk to ACK without fully understanding the problem.
 
 However what if there are many problems at the same time?
 For example wind speed and temperature from 3 weather stations? In that case the operators must ACK 2*3=6 alarms providing a message each time. During high load it is not desirable.
