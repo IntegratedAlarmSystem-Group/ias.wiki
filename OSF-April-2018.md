@@ -16,8 +16,10 @@
 
 ## Work log
 * By talking with operator I realized that sending of emails by the IAS has not yet been implemented It is one requirement of the IAS: [Issue #94](https://github.com/IntegratedAlarmSystem-Group/ias/issues/94) to follow up in the core
-* the weather [web page](http://weather.aiv.alma.cl/) has a column titled status that does not report the status of the device but is related to the Visual Insepction Required (VIR). When the wind becomes very high (30?) a visual inspection is required before using the antennas. The supervisor is responsible to do the inspection then he notifies the event by pressing the link [ACK VIR alarm](http://weather.aiv.alma.cl/all/vir_ack.php) in the weather page.
-
+* weather
+  * the weather [web page](http://weather.aiv.alma.cl/) has a column titled status that does not report the status of the device but is related to the Visual Insepction Required (VIR). When the wind becomes very high (30?) a visual inspection is required before using the antennas. The supervisor is responsible to do the inspection then he notifies the event by pressing the link [ACK VIR alarm](http://weather.aiv.alma.cl/all/vir_ack.php) in the weather page
+  * lines in red means that a device is powered off i.e. it is not an alarm!
+  * cells marked _nan_ mean that a device is not available for example MeteoItinerant only has wind sensors but not temperature neither humidity
 --------------------------------------
 
 ## Table of alarms (with Hector)
