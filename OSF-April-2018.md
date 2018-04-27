@@ -75,3 +75,5 @@ Acknowledging from the top, in fact, increases the risk to ACK without fulling u
 
 However what if there are many problems at the same time?
 For example wind speed and temperature from 3 weather stations? In that case the operators must ACK 2*3=6 alarms providing a message each time. During high load it is not desirable.
+
+I propose that when Acknowledging from top down, the panel shall present a dialog that reports all the alarms that will be acknowledged and a text filed for the unique message provided by the operator. In this way this panel will show each propblem and the operator selects what to ACK
