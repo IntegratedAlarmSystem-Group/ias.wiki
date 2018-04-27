@@ -16,3 +16,9 @@
 
 ## Work log
 * By talking with operator I realized that sending of emails by the IAS has not yet been implemented It is one requirement of the IAS: [Issue #94](https://github.com/IntegratedAlarmSystem-Group/ias/issues/94) to follow up in the core
+--------------------------------------
+Time: we decided to remove from the table
+Hector thinks instead that the time when an alarm is set or cleared can be useful in the detailed view Now we display the time when a message arrives and this is useless
+Does it make sense to show clear alarms? In the detailed view yes but normally? We can think to implement a command in the panel that removes unset alarms from the table
+There are cases like the visual inspection to clear an alarms that cannot be done by the system: the inspection is communicated to the operator that clear the alarm. In the [weather web page](http://weather.aiv.alma.cl/) there is a ACk button that the supervisor at the AOS presses when the inspection is done
+Shelving shall we force operators to add a message? It can be useful to record the reason
