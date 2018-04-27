@@ -16,6 +16,8 @@
 
 ## Work log
 * By talking with operator I realized that sending of emails by the IAS has not yet been implemented It is one requirement of the IAS: [Issue #94](https://github.com/IntegratedAlarmSystem-Group/ias/issues/94) to follow up in the core
+* the weather [web page](http://weather.aiv.alma.cl/) has a column titled status that does not report the status of the device but is related to the Visual Insepction Required (VIR). When the wind becomes very high (30?) a visual inspection is required before using the antennas. The supervisor is responsible to do the inspection then he notifies the event by pressing the link [ACK VIR alarm](http://weather.aiv.alma.cl/all/vir_ack.php) in the weather page.
+
 --------------------------------------
 
 ## Table of alarms (with Hector)
@@ -44,6 +46,17 @@ Possible solution:
 
 *Note*: the detailed table of alarms always shows all the alarms whatever state they have.
 
+### Shelving
+
+Shelving can be done on a single alarm.
+
+It is already implemented in some operator panel. There is a field to add a comment but it is not mandatory so nobody adds comment.
+
+We believe that the operator shall always add a comment when shelving an alarm with an explication of the reason.
+For example if a sensor is broken an alarm can be shelved but then it must be recorded that the sensor is broken and an action to fix started.
+
+When an alarm is shelved it is shown in green but with a different tonality then the normal greem (darker or lighter).
+All other alarms dependent of this one, shall inherit the same color pattern.
 
 
 There are cases like the visual inspection to clear an alarms that cannot be done by the system: the inspection is communicated to the operator that clear the alarm. In the [weather web page](http://weather.aiv.alma.cl/) there is a ACk button that the supervisor at the AOS presses when the inspection is done
