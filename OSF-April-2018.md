@@ -60,6 +60,6 @@ For example if a sensor is broken an alarm can be shelved but then it must be re
 When an alarm is shelved it is shown in green but with a different tonality then the normal greem (darker or lighter).
 All other alarms dependent of this one, shall inherit the same color pattern.
 
+### ACK
 
-There are cases like the visual inspection to clear an alarms that cannot be done by the system: the inspection is communicated to the operator that clear the alarm. In the [weather web page](http://weather.aiv.alma.cl/) there is a ACk button that the supervisor at the AOS presses when the inspection is done
-Shelving shall we force operators to add a message? It can be useful to record the reason
+Mandatory: a message shall always be provided when acknowledging an alarm. The message is archived for future investigation and shall report the action started by the operator.
