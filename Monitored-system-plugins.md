@@ -24,7 +24,7 @@ To ease the work of the developer, the API allows the developer to push the moni
 
 A monitor point value or alarm, after being filtered, must sent to &brvbar;AS core on change or, if its values does not change, at the latest when a specified time interval elapses. The latter ensures that the source is still alive and the value up-to-date.
 
-Sending monitor point values and alarms to the &brvbar;AS happens in two times: monitor point values and alarms are initially sent to the BackSage DataBase (BSDB) and later on converted into a common data type (the Integrated Alarm System Input/Output, or IASIO) understood by the &brvbar;AS core. 
+Sending monitor point values and alarms to the &brvbar;AS happens in two times: monitor point values and alarms are initially sent to the BackStage DataBase (BSDB) and later on converted into a common data type (the Integrated Alarm System Input/Output, or IASIO) understood by the &brvbar;AS core. 
 The plugin API takes care of sending monitor point values and alarms to the BSDB while the conversion of such values into IASIOs is performed by other software tools.
 
 The plugin API transparently sends filtered monitor point values and alarms to the BSDB: no knowledge of low level details is requested to the developer. An abstraction layer allows to transparently change the implementation of the sending. The only requested piece of information that the developer must provide is the host and port to send data to but the way they will be used is out of his/her control.
@@ -46,6 +46,7 @@ The configuration of a plugin consists at least of
 * the unique identifier of the plugin
 * the identifier of the monitored system
 * the identifier, filter and sending time interval of each of the monitor point values and alarms it collects from the monitored system and send to the BSDB
+* the refresh rate (seconds, defaults to 5) to automatically send the last computed value of a monitor point or alarm
 * the host and port to send the values to the BSDB
 * a user defined set of properties in the form key,value
 
@@ -66,9 +67,10 @@ The configuration can be passed to the &brvbar;AS plugin API with a single JSON 
 * an array of user defined properties composed of key and value
 * the name of a global filter to apply of all the monitor points
   * global options to the filter: a string of comma-separated to pass as they to the global filter
+* time interval in secs: the values are sent to the &brvbar;AS on change or after this time interval elapses
 * an array of monitor point values and alarms read from the monitored system and forwarded to the &brvbar;AS; each values is composed of
   * unique ID of the value
-  * time interval in msec: the value is sent to the &brvbar;AS on change or after this time interval elapses
+  * refresh rate (msecs): the refresh rate at which the monitored system or the devices produces values
   * the name of the local filter to apply, if any; the API provides a set of predefined filters in the filters package
     * local options to the filter: a string of comma-separated options to pass as they are to the filter
 
@@ -79,6 +81,9 @@ A type mismatch is detected by the plugin if the filter to apply is incompatible
 It's possible set a global filter and a global filter option for all the monitor points instead of set the local filter in every monitor points, the plugin configuration give the priority to the local filter first then check the global ones.
 
 Examples of valid and not valid JSON configuration files can be read from `plugin/test/resources/org/eso/iasplugin/config/test/jsonfiles`.
+
+The time interval for the plugin is used to periodically send the value of a monitor point if its value did not change. Before sending, the validity is evaluated against the actual time stamp.
+In addition, each monitor point has a refresh rate in the configuration that is the rate at which the monitored system or the device produces a new sample. The implementation of the plugin, is supposed to offer a new value before the refresh rate elapses otherwise the monitor point will be marked as invalid when sent to the BSDB.
 
 ### Runtime configuration
 
@@ -96,6 +101,7 @@ The table summarize the available java properties for the plugin (`org.eso.ias.p
 | `throttling` | 500 | 100<=int<=1000 | The throttling time (msec) to send monitor point values to the IAS |
 | `buffersize` | `131072` | int>0 | The max number of monitor point values to buffer in the throttling time interval |
 | `validity.delta` | 500 | long>0 | The delta time in msec to add to the refresh rate when deciding if a values is reliable or not |
+| timeinterval | 5 | Integer>0 | The time interval (seconds) to automatically re-send values | 
 
 ## Notes for developers
 
@@ -120,6 +126,18 @@ We kindly suggest implementers of filters to look at the existing filters in the
 #### NoneFilter
 If the user does not provide a filter to apply, the `NoneFilter` is used by default.
 This filter simply returns the last sample provided by the monitored system.
+
+#### AverageBySamples
+`AverageBySamples` return the average of the last `n` received samples. The number of samples is a positive integer greater than 1, passed in the property of the filter.
+
+#### AverageByTime
+`AverageByTime` is very similar to `AverageBySamples` but returns the average of the samples received in the last time frame. The time frame is a positive long (milliseconds) greater than 0, passed in the property of the filter.
+
+### Replication (@see [#81](https://github.com/IntegratedAlarmSystem-Group/ias/issues/81))
+In the real world it happens to have identical devices. The core supports the replication of identical plugin to get monitor point values and alarms from identical devices.
+The same configuration provided for standard plugins can be reused for replicated plugins: what makes the difference is the number of the instance passed in the constructor of the `Plugin`. In such a case the ID of the plugin and those of the monitor points sent to the BSDB are remapped to contain the number of the instance by delegating to the scala `Identifier`.
+The user defined part that gets values from the monitored device must be aware of which device to connect to for each instance. It can be a command line parameter for example. But this is the only difference for example the IDs of the collected monitor points to send to the BSDB does not change because the magic is done by the `Plugin`.
+The advantage of the replication is that only one configuration must be written for all the replicated instances reducing the effort in configuring and reducing the risk of errors.
 
 ### Publishing monitor point values
 

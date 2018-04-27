@@ -30,8 +30,13 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 
 [[IAS git branching]] wiki page describes the actual git branching schema and the purpose of each branch.
 
+### Milestones
+* [[Release 3.x]] - June 2018
+
 ### Minutes of meetings
 #### 2018
+* [Meeting 25 Apr 2018](Meeting-25-April-2018)
+* [Meeting 20 Apr 2018](Meeting-20-April-2018): Presentation to Lidia
 * [Meeting 17 Apr 2018](Meeting-17-April-2018)
 * [Meeting 10 Apr 2018](Meeting-10-April-2018)
 * [Installation of the first version of the IAS at the OSF](Meeting-2018-04-03-(install))
@@ -62,6 +67,10 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 * [[Videocon 21 Sep 2017]]
 * [[Videocon 12 Sep 2017]]
 * [[Videocon 07 Sep 2017]]
+
+## Duty trips
+
+* [[OSF April 2018]]
 
 ------
 

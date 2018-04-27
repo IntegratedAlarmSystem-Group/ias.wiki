@@ -20,6 +20,8 @@ Internally, the CDB implementation uses hibernate whose properties are defined i
 
 The tables are created by the [CreateTables.sql](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/resources/org/eso/ias/rdb/sql/CreateTables.sql) script.
 
+[[https://github.com/IntegratedAlarmSystem-Group/ias/wiki/img/RCDB.png|alt=Schema of the RDB CDB]]
+
 ## IAS 
 
 This table contains global IAS properties
@@ -93,6 +95,49 @@ The user defined properties in the form name,value to pass java properties aroun
 * docUrl (string): the URL to browse the documentation of the alarm
 * canShelve (boolean, number(1)): `true` (default) if the alarm can be shelved
 * template_id (FK, optional): the ID of the template, if any
+
+# Replication
+
+Very often there is the need to monitor different instances of the same equipment. For example in ALMA there are identical antennas or identical weather stations. 
+They are indistinguishable one another and must be monitored in the very same way to generate the very same set of alarms.
+
+The CDB supports the replication in order to simplify the editing of the CDB by means of template: the user needs to insert only the template. During the template, the Supervisor translates a template into a concrete item.
+
+In the scope of the IAS, the DASUs with its ASCEs, inputs and output can be templated. In the core it is not possible to distinguish if a DASU has been generated out of the template i.e. the DASUs and the ASCEs do not have any code to be run when they are generated out of a template.
+The only exception is the number of the instance that is needed in transfer function as we will explain later.
+
+A device is represented by one or more DASUs, the ASCEs that run in each DASU, the inpus and finally the output produced by the DASUs. If we need to replicate the monitoring of a device, we need to be able to replicate DASUs, ASCEs and IASIOs (both inputs and outputs). In that case we have to add a template to each of them in the CDB.
+
+The supervisor, knows the DASUs to instantiate and, if they are generated out of a template, it knows the identifier of the template and the instance.
+The definition of the template includes the range, [min,max] of the instances that can be generated out of the template: this is mostly to catch errors at deployment time.
+
+Replicated DASUs, ASCEs and IASIOs must all refer to the same template: one ASCE that runs in a DASU must all have the same template of the DASU; if the DASU is not-templated then the ASCEs must also be not-templated.
+The inputs are a little bit different because even e replicated ASCEs could need to receive a non replicated input: i.e. the inputs of an ASCE can be not-template or have the same template of the ASCE (and therefore the same template of the DASU).
+The output of ASCEs and DASUs is always templated otherwise it would not be possible to distinguish who produced what.
+
+It is the Supervisor that generates concrete instances of DASUs when a template and a number of instance is provided. The Supervisor basically transform each identifier into a another identifier that includes the number of the instance.
+At the time of writing the pattern is to transform the identifier `name` of a instance `n` of a template into `name[!#n!]`: by looking at an identifier it is immediately possible to recognize if it has been generated out of a template.
+
+:exclamation: _sources shall never directly use the pattern of the identifier_ as it could change from one version to another. The [`Identifier`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/BasicTypes/src/scala/org/eso/ias/types/Identifier.scala) offers methods to deal with templates
+
+More information about templates can be found in the [Issue #80](https://github.com/IntegratedAlarmSystem-Group/ias/issues/80).
+
+## Transfer function for templates
+
+The transfer function gets a map of inputs and outputs that depends on the number of instance i.e. known only at run-time.
+The typical usage to get a input is to access the map passing the identifier of the IASValue in input.
+
+As we already said, the instance `n` of an ASCE can get non templated inputs, or templated inputs of the same instance `n`. 
+The code of the TF does not need to know if a IASValue is templated or not because scala and java APIs provide a method just for that: `getValue(id: String)` that returns the IASValue in input being the ASCE or the input itself templated or not templated.
+
+We _strongly_ recommend to get the inputs by calling `getValue(id)` instead of accessing the map directly.
+
+However, there could be case where this is not needed like the MinMaxThreshold that expects to receive only one input and does not really care if it is generated out of a template or not.
+
+## Limitations
+* ASCEs running in a DASU, the inputs of the ASCEs and the outputs can all be non-templated or refer to the same template
+* the checking of the rule of the point above is done by the supervisor when instantiating the DASUs
+* the name of the template is not added to the pattern of the identifiers to keep the strings shorter and more readable
 
 # GUI 
 
