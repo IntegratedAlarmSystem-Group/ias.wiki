@@ -43,3 +43,9 @@ _- I think there is no need to run things without docker. In the ultimate case y
 _- I really think we should not mess with the installation on site right now. These new transfer functions, etc should be tested in a development environment (for example the version we have running in your office) and follow the natural cycle in order to arrive in master._
 _- If you really really consider there is absolutely no option to keep docker as it is now, you can try to redeploy everything manually. We can provide you with a smaller docker-compose file to run the webserver, display and nginx._
 _- You mentioned that docker is not for development but it is!! :) We use it and it is really useful as you do not need to mess and install things in the host system. Maybe when you come back we can show you the docker-compose files we use for development (they are in integration-tools/docker/develop) and give you a little docker lecture, I am sure you will love it :)_
+
+ACA: Yes Sebastian, I might not know enough Dockers.
+Changes in the configuration, i.e. in the CDB, are independent of the life cycle of the software.
+Development of filters, transfer functions and plugins is also independent of the life cycle of the core. We must be able to change a reduction rule at any time and quickly and do not have to wait for a next release. 
+This does not mean that we do not have to follow the usual rules for the development i.e. develop, test, git flow and so no. Only the life cycle is different. 
+For this reason I believe that all of them must go in a dedicated repository. We already have one for the plugins, we might just put there other stuff.
