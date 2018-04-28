@@ -19,16 +19,16 @@ Another problem we have is about logging. All the logs. All the logs should go i
 Finally, the CDB installed in operations should be checked out of the repository sothat we can change the CDB and commit changes in the repo.
 
 The only solution I see in the short term is to deploy in operation without docker containers until we find a solution to the problem. This means
-# install kafka in /opt (this will not change often)
-# build the core (creates the IAS_ROOT)
-# install the CDB
-# run the tools with a bash/python script
+* install kafka in /opt (this will not change often)
+* build the core (creates the IAS_ROOT)
+* install the CDB
+* run the tools with a bash/python script
 
 We shall then refactor our docker containers. Tis is my proposal
 1. kafka serrvice stays untouched (but with a newer version of kafka)
 1. one containers builds and install `$IAS_ROOT` from the master branch
 1. one container installs the CDB
 1. start one container for each tool:
-  # using the root installed by the other container
-  # using the CDB installed by the other container
-  # logging in the root
+  * using the root installed by the other container
+  * using the CDB installed by the other container
+  * logging in the root
