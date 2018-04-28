@@ -29,6 +29,6 @@ We shall then refactor our docker containers. Tis is my proposal
 1. one containers builds and install `$IAS_ROOT` from the master branch
 1. one container installs the CDB
 1. start one container for each tool:
-  * using the root installed by the other container
-  * using the CDB installed by the other container
-  * logging in the root
+   * using the root installed by the other container
+   * using the CDB installed by the other container
+   * logging in the root
