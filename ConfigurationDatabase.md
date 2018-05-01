@@ -29,7 +29,7 @@ This table contains global IAS properties
 * logLevel (String): the log level
 * refreshRate (integer): time interval in seconds to resend a value even if its value/mode/validity did not change
 * tolerance (integer): delta time the clients expect after the refresh rate to invalidate a monitor point
-*hbFrequency (integer): time interval (seconds) to periodically send the heartbeat
+* hbFrequency (integer): time interval (seconds) to periodically send the heartbeat
 
 The log level will be used by all other components unless overridden locally i.e. a DASU logs at the minimum log level between the log level defined in the IAS and those defined in the DASU.
 The log level defaults is set in the logback config file.
