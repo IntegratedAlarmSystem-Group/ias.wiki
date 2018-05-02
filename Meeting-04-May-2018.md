@@ -7,11 +7,23 @@
 
 # Topics to discuss
 
-* Status of [release 3](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-3.x)
-   * we need to be able to update the configuration (CDB, filters, TFs)
+* Status of [release 3](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-3.x) but we must absolutely be able to
+   * to update the configuration (CDB, filters, TFs)
+   * inject monitor point with python [#5](https://github.com/IntegratedAlarmSystem-Group/ias/issues/95)
+   * have the main IAS panel (the one with boxes) that is able to open a filtered table
 
 # Ale´s worklog
 * Report from the duty trip at the OSF
+  * Meeting with Hector (@see twiki pages)
+  * IAS presentation
+  * Fixed the problem with Kakfa not deleting logs
+  * Working on heartbeat (it is needed to monitor the IAS, one of the requirements)
+  * We will be able to deploy out plugins in support server into the APE network
+  * found a way to get the association antennas vs pads with a python script (for the weather plugin)
+  * found a way to monitor points from utility modules of the antennas with a python script (next set of alarms)
+  * found a way to know on which APE networks are the antennas again with a python script
+* Started a discussion for handing over the IAS to JAO (now Managers will start discussing)
+* Started to think about a formal acceptance, actually waiting for a reply from Bernard
 
 # Inria Chile's worklog
 
