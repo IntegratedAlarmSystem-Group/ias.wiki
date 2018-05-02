@@ -27,7 +27,8 @@
   * found a way to get the association antennas vs pads with a python script (for the weather plugin)
   * found a way to monitor points from utility modules of the antennas with a python script (next set of alarms)
   * found a way to know on which APE networks are the antennas again with a python script
-* Started a discussion for handing over the IAS to JAO (now Managers will start discussing)
+* Started a discussion for handing over the IAS to JAO (now Managers will start discussing who takes what)
+  * at a certain point we will have to move (sources to ALMA git bitbucket, JIRA ticketing,...)
 * Started to think about a formal acceptance, actually waiting for a reply from Bernard
 
 # Inria Chile's worklog
