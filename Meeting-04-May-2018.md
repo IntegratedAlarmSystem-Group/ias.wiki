@@ -14,9 +14,14 @@
 
 # Ale´s worklog
 * Report from the duty trip at the OSF
-  * Meeting with Hector (@see twiki pages)
+  * Meeting with Hector (@see [twiki pages](https://ictwiki.alma.cl/twiki/bin/view/Management/IntegratedAlarmSystem)) about Hack, shelve, table...
+  * New [IAS area in the ALMA twiki](https://ictwiki.alma.cl/twiki/bin/view/Management/IntegratedAlarmSystem)
+    * Created account for Sebastian, Jazmine, Maximiliano and Grazia
+  * Defined the schema of DASUs for the alarms for weather conditions (still need reworking)
   * IAS presentation
   * Fixed the problem with Kakfa not deleting logs
+  * Big troubles setting the configuration of the IAS with the actual [deployment](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Deployment)
+    * Need to change platform from ubuntu to CentOs
   * Working on heartbeat (it is needed to monitor the IAS, one of the requirements)
   * We will be able to deploy out plugins in support server into the APE network
   * found a way to get the association antennas vs pads with a python script (for the weather plugin)
