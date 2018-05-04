@@ -32,6 +32,11 @@
 * Started to think about a formal acceptance, actually waiting for a reply from Bernard
 
 # Inria Chile's worklog
+* Added blinking to distinguish new (unacknowledged) alarms
+* Make Webserver create Tickets (object that represents the pending acknowledge of an Alarm) upon Alarm triggering
+* Review twiki documents
+* Trigger ack modal on Alarm click in the Display
+* Analyse Acknowledge options and identify technical difficulties associated to them
 
 # Filippo´s worklog
 
