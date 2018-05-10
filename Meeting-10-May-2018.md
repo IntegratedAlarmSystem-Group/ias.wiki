@@ -14,6 +14,10 @@
 * working on the development of a python plugin [#95](https://github.com/IntegratedAlarmSystem-Group/ias/issues/95)
 
 # Inria Chile's worklog
+* Preparation of Duty trip to OSF on June
+* Closed issue [#23](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/23) on Webserver
+* Implement logic to create tickets and handle acknowledgement status of Alarms in Webserver
+* Implement logic to handle acknowledgement status of Alarms in Display and call the Webserver (still fixing some issues)
 
 # Filippo´s worklog
 
