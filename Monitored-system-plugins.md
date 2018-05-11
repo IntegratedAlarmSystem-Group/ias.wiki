@@ -249,3 +249,9 @@ The kafka converter needs the following properties passed in the command line
 ## Python plugins ([#95](https://github.com/IntegratedAlarmSystem-Group/ias/issues/95))
 
 In the ALMA operational environment, we have found that it would be useful to be able to develop plugins in python. Python is very easy to write and there ar, in ALMA, a lot of python scripts already used to get monitor points and alarms that can be adapted to feed the IAS.
+
+Instead of an entire new python implementation of the java plugin, the IAS provides a python binding: the python script sends monitor points to a dedicated java plugin that, reusing the existing framework, takes care of filtering and sending the data to the BSDB.
+
+The binding happens by means of sockets: the python plugin sends monitor points and alarms formatted as JSON strings to the java plugin. 
+At the present the IAS offers only one implementation based on UDP sockets; other implementation can be offered on demand.
+It s possible to develop plugins with any other programming language as soon as they send a properly formatted JSON string to the java plugin.
