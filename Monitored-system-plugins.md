@@ -246,4 +246,6 @@ The plugin provides methods to stop and resume the periodic sending of monitor p
 
 The kafka converter needs the following properties passed in the command line
 
-## Plugin development example ([95](https://github.com/IntegratedAlarmSystem-Group/ias/issues/95))
+## Python plugins ([#95](https://github.com/IntegratedAlarmSystem-Group/ias/issues/95))
+
+In the ALMA operational environment, we have found that it would be useful to be able to develop plugins in python. Python is very easy to write and there ar, in ALMA, a lot of python scripts already used to get monitor points and alarms that can be adapted to feed the IAS.
