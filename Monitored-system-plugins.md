@@ -255,3 +255,7 @@ Instead of an entire new python implementation of the java plugin, the IAS provi
 The binding happens by means of sockets: the python plugin sends monitor points and alarms formatted as JSON strings to the java plugin. 
 At the present the IAS offers only one implementation based on UDP sockets; other implementation can be offered on demand.
 It s possible to develop plugins with any other programming language as soon as they send a properly formatted JSON string to the java plugin.
+
+The functioning of the python plugin is summarized in the following schema.
+
+![Python plugin schema](https://user-images.githubusercontent.com/8500519/39758645-d75bc0f6-52a6-11e8-8ebe-f962aba1805c.png)
