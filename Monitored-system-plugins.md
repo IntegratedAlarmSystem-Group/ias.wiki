@@ -245,3 +245,5 @@ Form the core of the &brvbar;AS there are 2 possibilities:
 The plugin provides methods to stop and resume the periodic sending of monitor point values to the core of the &brvbar;AS. You can try the effect of calling such methods by modifying the source code of the example.
 
 The kafka converter needs the following properties passed in the command line
+
+## Plugin development example ([95](https://github.com/IntegratedAlarmSystem-Group/ias/issues/95))
