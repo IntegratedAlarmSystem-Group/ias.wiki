@@ -256,6 +256,37 @@ The binding happens by means of sockets: the python plugin sends monitor points 
 At the present the IAS offers only one implementation based on UDP sockets; other implementation can be offered on demand.
 It s possible to develop plugins with any other programming language as soon as they send a properly formatted JSON string to the java plugin.
 
-The functioning of the python plugin is summarized in the following schema.
+The functioning of the python plugin is summarized in the following schema. The detailed description of the implementation is in the [ticket](https://github.com/IntegratedAlarmSystem-Group/ias/issues/95).
 
 ![Python plugin schema](https://user-images.githubusercontent.com/8500519/39758645-d75bc0f6-52a6-11e8-8ebe-f962aba1805c.png)
+
+### Python plugin howto
+
+The UDP python plugin sends data to a stand alone tool, the `UdpPlugin`, that needs the same JSON configuration file of the java plugin: all the expected monitor points must be present in the JSON file with the same rule we have already described for the java plugin. The command line of the `UdpPlugin` must provide the UDP port to get monitor points from.
+
+The following example shows how to develop a python plugn:
+```
+if __name__ == '__main__':
+    udpPlugin = UdpPlugin("iastest.osf.alma.cl",10101)
+    udpPlugin.start()
+    
+    # Collect monitor points
+    ....
+    # Send few examples...
+    udpPlugin.submit("ID-Double", 122.54, IASType.DOUBLE, operationalMode=OperationalMode.INITIALIZATION)
+    udpPlugin.submit("ID-Long", 1234567, IASType.INT, operationalMode=OperationalMode.STARTUP)
+    udpPlugin.submit("ID-Bool", False, IASType.BOOLEAN, operationalMode=OperationalMode.OPERATIONAL)
+    udpPlugin.submit("ID-Char", 'X', IASType.CHAR, operationalMode=OperationalMode.DEGRADED)
+    udpPlugin.submit("ID-String", 'Testing for test', IASType.STRING, operationalMode=OperationalMode.CLOSING)
+    udpPlugin.submit("ID-Alarm", Alarm.SET, IASType.ALARM)
+
+
+    udpPlugin.shutdown()
+```
+
+The python plugin sends UDP datagrams to the port 10101 of the iastest server by using the UdpPlugin IAS library.
+`UdpPlugin.start()` must be called before sending monitor points and `UdpPlugin.shutdown()` must be called before exiting.
+
+The collecting and sending of monitor points is normally done in a loop, not show in the code snippet.
+
+`UdpPlugin.submit(...)` is used to send monitor points to the java plugin. It is optionally possible to associate the operational mode to a monitor point that will be forwarded up to the BSDB.
