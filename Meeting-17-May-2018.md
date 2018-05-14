@@ -8,6 +8,11 @@
 # Topics to discuss
 * Duty trip at the OSF postponed due to new contract negotiation
 * Progress of [release 3](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-3.x)
+  * Display provides acknowledge functionality of a Alarm on click, but the selection of dependencies to acknowledge is pending
+  * Webserver provides acknowledge functionality of multiple alarms at once, but the auto acknowledgement of dependencies is pending
+  * Currently, when an Alarm changes from SET to CLEAR with no acknowledgement, the Alarm is auto acknowledged. We can change this behaviour after Release 3, depending on feedback and priorities.
+  * Nicolas have been working on changing docker images to CentOS.
+* Change structure and name of ias-plugins: can we do this, does anyone have anything pending to merge?
 
 # Ale´s worklog
 * Development of the python plugin complete [#95](https://github.com/IntegratedAlarmSystem-Group/ias/issues/95)
@@ -15,7 +20,16 @@
 * kafka 1.1 installed in IAS server (where applicable)
 
 # Inria Chile's worklog
-
+* Fix VPN access issues
+* Finish basic acknowledge in display:
+  * Closed issue [#14](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/14)
+  * Split one of the requirements of the issue to: [#30](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/30)
+  * Closed issue [#25](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/25)
+* Finish basic acknowledge in webserver:
+  * Closed issue [#23](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/23)
+  * Closed issue [#26](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/26)
+  * Closed issue [#27](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/27)
+  * Closed issue [#28](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/28)
 
 # Filippo´s worklog
 
