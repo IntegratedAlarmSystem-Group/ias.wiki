@@ -16,7 +16,7 @@
 
 # Ale´s worklog
 * Development of the python plugin complete [#95](https://github.com/IntegratedAlarmSystem-Group/ias/issues/95)
-* Upgrade of core tools: scala-test, scala-logging- scalactic
+* Upgrade of core tools: scala-test, scala-logging- scalactic, junit5
 * kafka 1.1 installed in IAS server (where applicable)
 
 # Inria Chile's worklog
