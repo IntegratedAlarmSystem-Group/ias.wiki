@@ -12,8 +12,9 @@
   * Webserver provides acknowledge functionality of multiple alarms at once, but the auto acknowledgement of dependencies is pending
   * Currently, when an Alarm changes from SET to CLEAR with no acknowledgement, the Alarm is auto acknowledged. We can change this behaviour after Release 3, depending on feedback and priorities.
   * Nicolas have been working on changing docker images to CentOS.
-  * I have found an innteresting [article about Java and Docker containers](http://royvanrijn.com/blog/2018/05/java-and-docker-memory-limits/) 
+* I have found an innteresting [article about Java and Docker containers](http://royvanrijn.com/blog/2018/05/java-and-docker-memory-limits/) 
 * Change structure and name of ias-plugins: can we do this, does anyone have anything pending to merge?
+* Meeting with CTA yesterday. We discussed potential use of [drools](https://docs.jboss.org/drools/release/7.7.0.Final/drools-docs/html_single/index.html) together with the IAS
 
 # Ale´s worklog
 * Development of the python plugin complete [#95](https://github.com/IntegratedAlarmSystem-Group/ias/issues/95)
