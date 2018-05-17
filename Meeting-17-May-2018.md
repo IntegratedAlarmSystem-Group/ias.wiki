@@ -36,5 +36,5 @@
   * Closed issue [#28](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/28)
 
 # Filippo´s worklog
-
+* Working on issue [#102](https://github.com/IntegratedAlarmSystem-Group/ias/issues/102)
 # Next Meeting:
