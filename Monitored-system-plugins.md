@@ -193,8 +193,18 @@ More detailed statistics can be collected by setting the `stats.detailed` java p
 
 ### Dependencies
 
-* [slf4j](https://www.slf4j.org/): the plugin logs messages with slf4j with no binding: the binding is left to the developer as it depends on the environment where the plugin runs.
-* [jackson2](https://www.mkyong.com/java/jackson-2-convert-java-object-to-from-json/): to convert from JSON to java pojos and vice-versa
+The list of direct dependencies of `ias-plugin.jar` can be obtained by `jdeps`:
+```
+ias-plugin.jar -> /home/acaproni/IasRoot/lib/ias-basic-types.jar
+ias-plugin.jar -> /home/acaproni/IasRoot/lib/ias-heartbeat.jar
+ias-plugin.jar -> /home/acaproni/IasRoot/lib/ias-kafka-tools.jar
+ias-plugin.jar -> /home/acaproni/IasRoot/lib/ExtTools/jackson-core-2.9.4.jar
+ias-plugin.jar -> /home/acaproni/IasRoot/lib/ExtTools/jackson-databind-2.9.4.jar
+ias-plugin.jar -> /home/acaproni/IasRoot/lib/ExtTools/kafka-clients-1.0.0.jar
+as-plugin.jar -> /home/acaproni/IasRoot/lib/ExtTools/slf4j-api-1.7.25.jar
+```
+
+The plugin
 
 ## Plugin development example
 
