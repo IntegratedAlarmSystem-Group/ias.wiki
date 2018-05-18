@@ -7,6 +7,10 @@
 
 # Topics to discuss
 * Progress of [release 3](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-3.x)
+* Weather plugin
+  * `logback.xml` included in the plugin
+  * how does it take IAS jars? there are also some that are very old like `org/eso/ias/prototype/input/`
+  * external jars: how to keep in sync with those in the core?
 
 # Ale´s worklog
 
