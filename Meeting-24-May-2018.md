@@ -11,6 +11,7 @@
   * `logback.xml` included in the plugin
   * how does it take IAS jars? there are also some that are very old like `org/eso/ias/prototype/input/`
   * external jars: how to keep in sync with those in the core?
+* How the status of the testing? I prepared the virtual machine with oracle long ago. I would integrate the testing of the webserver and the display into the existing IAS jenkins
 
 # Ale´s worklog
 
