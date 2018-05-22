@@ -27,8 +27,11 @@
   - There is a problem of thread handling in the new implementation of the WebserverSender
   - These issues can be seen: executing the following:
 ```
-cd integration-tools/docker/develop
-docker-compose -f dc-web-mount-core-build.yml
+cd integration-tools/docker/production
+docker-compose -f docker-compose-dev.yml up -d
+docker-compose -f docker-compose-dev.yml logs converter
+docker-compose -f docker-compose-dev.yml logs supervisor
+docker-compose -f docker-compose-dev.yml logs sender
 ```
 
 # Ale´s worklog
