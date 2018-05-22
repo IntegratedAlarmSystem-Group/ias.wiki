@@ -11,7 +11,9 @@
   * `logback.xml` included in the plugin
   * how does it take IAS jars? there are also some that are very old like `org/eso/ias/prototype/input/`
   * external jars: how to keep in sync with those in the core?
-* How the status of the testing? I prepared the virtual machine with oracle long ago. I would integrate the testing of the webserver and the display into the existing IAS jenkins
+  * what are there properties in the [config.json](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/blob/develop/Plugins/AlmaWeatherStationPlugin/config.json)?
+    The constructor of [Plugin](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/plugin/src/java/org/eso/ias/plugin/Plugin.java) automatically adds the monitor points taken from the config file. Why does the [WeatherPlugin](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/blob/develop/Plugins/AlmaWeatherStationPlugin/src/WeatherPlugin.java) adds new monitor points (lines 75-77)? 
+* What is the status of the testing? I prepared the virtual machine with oracle long ago. I would integrate the testing of the webserver and the display into the existing IAS jenkins
 
 # Ale´s worklog
 
