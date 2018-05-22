@@ -26,6 +26,10 @@
   - It seems we need to update the CDB for the Supervisors. We already renamed "dasusIDs" to "dasusToDeploy" but we still have problems
   - There is a problem of thread handling in the new implementation of the WebserverSender
   - These issues can be seen: executing the following:
+```
+cd integration-tools/docker/develop
+docker-compose -f dc-web-mount-core-build.yml
+```
 
 # Ale´s worklog
   * Alarm priorities implemented [#82](https://github.com/IntegratedAlarmSystem-Group/ias/issues/82)
