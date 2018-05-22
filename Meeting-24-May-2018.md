@@ -16,9 +16,10 @@
 * What is the status of the testing? I prepared the virtual machine with oracle long ago. I would integrate the testing of the webserver and the display into the existing IAS jenkins
 
 # Ale´s worklog
-   * Alarm priorities implemented [#82](https://github.com/IntegratedAlarmSystem-Group/ias/issues/82)
-   * Looking at Cassandra; it is installed in `pc017982`.
-   * The kafka server is in the CDB (java property overrides the value [#99](https://github.com/IntegratedAlarmSystem-Group/ias/issues/99)
+  * Alarm priorities implemented [#82](https://github.com/IntegratedAlarmSystem-Group/ias/issues/82)
+  * Looking at Cassandra; it is installed in `pc017982`.
+  * The kafka server is in the CDB (java property overrides the value [#99](https://github.com/IntegratedAlarmSystem-Group/ias/issues/99)
+  * New [diagram](https://ictwiki.alma.cl/twiki/bin/view/Management/WeatherStationAlarms#Reviewed_configuration_with_PMs) for weather alarms
 
 # Inria Chile's worklog
 
