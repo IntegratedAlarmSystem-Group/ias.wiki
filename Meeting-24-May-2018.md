@@ -25,7 +25,7 @@
   - Do we need to add a flag (Heartbeat frequency) when we run the components now? The Converter fails because it expects a non-zero HB frequency
   - It seems we need to update the CDB for the Supervisors. We already renamed "dasusIDs" to "dasusToDeploy" but we still have problems
   - There is a problem of thread handling in the new implementation of the WebserverSender
-  - These issues can be seen: executing the following:
+  - These issues can be seen executing the following:
 ```
 cd integration-tools/docker/production
 docker-compose -f docker-compose-dev.yml up -d
