@@ -16,7 +16,7 @@
   * what are there properties in the [config.json](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/blob/develop/Plugins/AlmaWeatherStationPlugin/config.json)?
     - We already discussed this, it is map to associate the name of the monitoring point in the IAS and the number and parameter to extract from the SOAP request.
     The constructor of [Plugin](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/plugin/src/java/org/eso/ias/plugin/Plugin.java) automatically adds the monitor points taken from the config file. 
-    - Why does the [WeatherPlugin](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/blob/develop/Plugins/AlmaWeatherStationPlugin/src/WeatherPlugin.java) adds new monitor points (lines 75-77)? 
+  * Why does the [WeatherPlugin](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/blob/develop/Plugins/AlmaWeatherStationPlugin/src/WeatherPlugin.java) adds new monitor points (lines 75-77)? 
 * What is the status of the testing? I prepared the virtual machine with oracle long ago. I would integrate the testing of the webserver and the display into the existing IAS jenkins
   - Unit testing in each repo.
   - Executed automatically by Jenkins (Inria Jenkins) after every push to develop and master branches (everything except Core).
