@@ -23,7 +23,6 @@
   - We have not checked the Virtual machine.
   - Sebastian (personal opinion): I agree that we should integrate this in the Alma Jenkins. I propose we start replacing Jenkins jobs in GUI configuration by scripts as a low priority task (with help of Nicolás), and then, once finished, proceed to change to the Alma Jenkins
 * Compatibility issues:
-  - Can we make the ias components able to override the kafka properties if they are received as parameters again?: https://github.com/IntegratedAlarmSystem-Group/ias/issues/99
   - Do we need to add a flag (Heartbeat frequency) when we run the components now? The Converter fails because it expects a non-zero HB frequency
   - It seems we need to update the CDB for the Supervisors. We already renamed "dasusIDs" to "dasusToDeploy" but we still have problems
   - There is a problem of thread handling in the new implementation of the WebserverSender
