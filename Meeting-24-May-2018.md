@@ -39,6 +39,7 @@ docker-compose -f docker-compose-dev.yml logs sender
   * Looking at Cassandra; it is installed in `pc017982`.
   * The kafka server is in the CDB (java property overrides the value [#99](https://github.com/IntegratedAlarmSystem-Group/ias/issues/99)
   * New [diagram](https://ictwiki.alma.cl/twiki/bin/view/Management/WeatherStationAlarms#Reviewed_configuration_with_PMs) for weather alarms
+  * Asked IT to create a new account in the APEs to deploy python scripts and java plugin for the IAS
 
 # Inria Chile's worklog
   * Implemented recursive upwards acknowledgement: [#29](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/29)
