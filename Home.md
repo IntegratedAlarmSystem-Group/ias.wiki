@@ -32,6 +32,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 [[IAS git branching]] wiki page describes the actual git branching schema and the purpose of each branch.
 
 ### Milestones
+* [[Release 4.x]] - July 2018
 * [[Release 3.x]] - June 2018
 
 ### Minutes of meetings
