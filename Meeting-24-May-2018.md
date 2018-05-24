@@ -52,7 +52,7 @@ docker-compose -f docker-compose-dev.yml logs sender
   * Moved Kafka image to a repo in the [alarmsystem](https://hub.docker.com/r/alarmsystem/) organization on DockerHub
   * Moving other images to the [alarmsystem](https://hub.docker.com/r/alarmsystem/) organization on DockerHub, in progress
   * Improving the look and feel of Acknowledge modal on display
-  * Improving the Table view on Display: https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/24
+  * Improved the Table view on Display: https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/24
 
 # Filippo´s worklog
 * End issue [#102](https://github.com/IntegratedAlarmSystem-Group/ias/issues/102) wait for the ok for close the ticket.
