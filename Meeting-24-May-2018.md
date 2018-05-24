@@ -24,7 +24,7 @@
   - Sebastian (personal opinion): I agree that we should integrate this in the Alma Jenkins. I propose we start replacing Jenkins jobs in GUI configuration by scripts as a low priority task (with help of Nicolás), and then, once finished, proceed to change to the Alma Jenkins
 * Compatibility issues:
   - Do we need to add a flag (Heartbeat frequency) when we run the components now? The Converter fails because it expects a non-zero HB frequency
-    * HB is a global property defined in the IAS table or JSON. The CDB in the Supervisor module offers a valid example. It has an entry like `"hbFrequency":"5"`
+    * HB is a global property defined in the IAS table or JSON. The CDB in the Supervisor module offers a valid example. It has an entry like `"hbFrequency":"5"`. I have added this entry in the develop branch.
   - It seems we need to update the CDB for the Supervisors. We already renamed "dasusIDs" to "dasusToDeploy" but we still have problems
   - There is a problem of thread handling in the new implementation of the WebserverSender
   - These issues can be seen executing the following:
