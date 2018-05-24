@@ -54,6 +54,6 @@ docker-compose -f docker-compose-dev.yml logs sender
   * Improving the Table view on Display: https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/24
 
 # Filippo´s worklog
-* Finished issue [#102](https://github.com/IntegratedAlarmSystem-Group/ias/issues/102) wait for the ok for close the ticket.
+* End issue [#102](https://github.com/IntegratedAlarmSystem-Group/ias/issues/102) wait for the ok for close the ticket.
 * Start working on issue [#100] (https://github.com/IntegratedAlarmSystem-Group/ias/issues/100)
 # Next Meeting:
