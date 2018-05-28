@@ -126,6 +126,6 @@ Replication allows to have many of such devices and subdevices writing the confi
 For replication a template DASU must be added in the CDB.
 The Supervisor is able to run a given concrete instance of such a DASU.
 
-Replication allows to write in the CDB only a template that will be transformed by the Supervisor into a concrete instance at run-time.
+Replication allows to write in the CDB only a template that will be transformed by the Supervisor into a concrete instance at run-time (see [#80](https://github.com/IntegratedAlarmSystem-Group/ias/issues/80))
 
-replication is supported also at level of plugin (see [plugin](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Monitored-system-plugins))
+Replication is supported also at level of plugin (see [plugin](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Monitored-system-plugins))
