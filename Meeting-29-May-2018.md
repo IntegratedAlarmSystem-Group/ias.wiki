@@ -11,6 +11,7 @@
 
 # Ale´s worklog
 * Looking at Cassandra (time series), PyQt, kafka-python, reading oracle tables from python...
+* Implementing the new TFs for the alarms from bad weather conditions. BackupSelector showed a problem updating the validity to the one of the selected input [#103](https://github.com/IntegratedAlarmSystem-Group/ias/issues/103)
 
 # Inria Chile's worklog
 
