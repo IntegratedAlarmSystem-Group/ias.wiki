@@ -25,6 +25,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Validity]]
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
+* [[Alarm System configuration howto]]
 
 ------
 ## Project development and progress
