@@ -113,4 +113,19 @@ This can be done by splitting one transfer function into many transfer function 
 
 How the output of one ASCE is passed to one or many ASCEs is configured in the CDB with the only constraint to avoid cycles.
 
-replication
+### Replication
+
+Replication is part of the reusability of the components.
+We have already described how to write and reuse the same transfer function in different contexts (ASCEs) by passing a proper set of java properties.
+
+Replication allows to reuse the same DASUs with their topology of inputs to produce different outputs.
+
+As we just said a complex device can be modeled by a set of interconnected DASUs each of which models one of its sub-devices.
+Replication allows to have many of such devices and subdevices writing the configuration of the DASUs only once in the CDB.
+
+For replication a template DASU must be added in the CDB.
+The Supervisor is able to run a given concrete instance of such a DASU.
+
+Replication allows to write in the CDB only a template that will be transformed by the Supervisor into a concrete instance at run-time.
+
+replication is supported also at level of plugin (see [plugin](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Monitored-system-plugins))
