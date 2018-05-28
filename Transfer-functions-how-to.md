@@ -38,3 +38,5 @@ The configuration of the Supervisor assigns DASUs to it.
 
 DASUs are not directly connected: the output of each DASU goes straight to the BSDB.
 If one DASU running in one supervisor needs the output produced by another DASU it will get it from the BSDB even if the two DASUs run in the same supervisor.
+
+# Transfer functions
