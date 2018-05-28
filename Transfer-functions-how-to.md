@@ -66,12 +66,46 @@ The map of inputs contains all the inputs needed by the TF: if the ASCE does not
 Once all the inputs have been received by the ASCE then it executes `eval()` even if only one of the inputs change but passing all the inputs.
 At a given point in time the map of inputs passed to `eval()`could contain very old inputs whose value is therefore invalid.
 
-Note that even if the inputs did not change, the ASCE runs `eval()` at regular time intervals to assess the validity of the output (see [validity wiki](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Validity)).
+Note that even if the inputs did not change, the ASCE runs `eval()` at regular time intervals to assess the validity of the output (see [validity](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Validity)).
+
+At run time, the TF is a scala/java object of the computing element.
+It is built during the initialization of the ASCE and shut down upon termination.
+
+The TF is statefull where the state is represented by the values of its variables and resources: there is no need to initialize the variable or read resources at each invocation of `eval()` as it can be done during the inizialization.
+
+## TransferFunction guidelines
+
+### Modify the `actualOutput` instead of building a new output
+The output returned by the `eval()` method of the TF should be a transformation of the `actualOutput` received as parameter instead of being a new `InOut`.
+This is ensures the consistency of the output. 
+
+The output is an immutable object that allows the TF to return something like `actualOutput.updateValue(Some(iasio.value.get)).updateProps(iasio.props.get)` and it is the preferred way instead of building a new `InOut` object.
+
+### Never save the value of the last computed output
+The core can modify the output outside of the control of the TF itself so the value of the output passed to the `eval()` method can differ from the one saved between invocations.
+
+There could be reason to save the value of the output in the implementation of the TF because there could be validi reasons to do that.
+However, it is strongly discouraged and must be used with caution.
+
+### The TF must be fast
+
+The `eval()` method must be short and fast to not affect the functioning of the entire DASU and in the worst case all the DASUs running in the same Supervisor.
+
+The ASCE monitors the execution of time of the transfer function and can inhibit its execution if it is too slow.
+
+In particular the TF shall avoid to access slow resources like making queries to remote database or reading and parsing long XML files. If such computation is needed, it must be done by a plugin and the result of the computation pushed in the BSDB as synthetic parameter: the TF receives the value in one of its inputs and the TF.
+
+### DASU to model complex devices
+
+Modelling complex devices can be done by one single TF with a very long list of inputs. 
+In this case there is only one DASU that runs a single ASCE.
+
+In general it is not very easy to cope with many inputs to produce the output: the TF becomes very long and complex and the development error prone.
+
+A model of the device is generally possible by means of an acyclic graph of interconnected subdevices.
+Such modelling can be mapped to interconnected DASU by associating the subdevices to the DASUs.
+In this way it is possible to decompose the modeling of a complex device into the modeling of many easier interconnected sub devices.
 
 
-## TF guiledlines
-stetefull
-Reuse the same output
-short and fast
-DASU to modelling complex devices
+
 replication
