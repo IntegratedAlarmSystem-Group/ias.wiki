@@ -25,7 +25,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Validity]]
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
-* [[Transfer functions howto]]
+* [Transfer functions howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
 
 ------
 ## Project development and progress
