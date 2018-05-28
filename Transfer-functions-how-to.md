@@ -40,3 +40,36 @@ DASUs are not directly connected: the output of each DASU goes straight to the B
 If one DASU running in one supervisor needs the output produced by another DASU it will get it from the BSDB even if the two DASUs run in the same supervisor.
 
 # Transfer functions
+
+The transfer functions contains the heuristic needed by the ASCE to produce the output depending on the value of the inputs.
+The output of an ASCE is normally an alarm that can be clear or set with a given priority.
+There are cases where the output of a ASCE is a synthetic parameter of any supported IAS data type. 
+Such synthetic parameters are stored in the BSDB as the alarms are can be the inputs of DASUs and ASCEs.
+
+The purpose of synthetic parameters is to produce value to be reused by many other ASCEs reducing replication.
+They can also be used to decompose a complex heuristic in sub task allowing to write shorter and clearer TFs.
+
+The powerful of the IAS is mostly given by the fact that it is possible to write and run whatever TF to cope even with the most complex cases.
+
+
+## TF APIs
+
+The TF API is composed of three methods that needs to be implemented:
+* `initialize`: the ASCE runs this method soon after builnding the TF; all the initialization should go in this method
+* `shutdown`: is the method called by the ASCE before shutting down to the the TF release all the allocated resource
+* `eval`: invoked by the ASCE when a new set of inputs must be processed to produce the output
+
+`eval` contains the heuristic to evaluate the inputs and produce the output and as such is the most important method.
+It receives as parameters a map of the inputs and the last computed output.
+
+The map of inputs contains all the inputs needed by the TF: if the ASCE does not have all the inputs (not yet published in the BSDB for example) then it does not invoke `eval()`.
+Once all the inputs have been received by the ASCE then it executes `eval()` even if only one of the inputs change but passing all the inputs.
+At a given point in time the map of inputs passed to `eval()`could contain very old inputs whose value is therefore invalid
+
+
+## TF guiledlines
+stetefull
+Reuse the same output
+short and fast
+DASU to modelling complex devices
+replication
