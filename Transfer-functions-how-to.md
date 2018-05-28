@@ -106,6 +106,11 @@ A model of the device is generally possible by means of an acyclic graph of inte
 Such modelling can be mapped to interconnected DASU by associating the subdevices to the DASUs.
 In this way it is possible to decompose the modeling of a complex device into the modeling of many easier interconnected sub devices.
 
+### Split complex TF between many ASCEs
 
+Another way to reduce the complexity of a transfer function is to split its computation into easier parts like decomposing the function into sub-steps.
+This can be done by splitting one transfer function into many transfer function each of which is executed be a ASCEs.
+
+How the output of one ASCE is passed to one or many ASCEs is configured in the CDB with the only constraint to avoid cycles.
 
 replication
