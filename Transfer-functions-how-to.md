@@ -64,7 +64,9 @@ It receives as parameters a map of the inputs and the last computed output.
 
 The map of inputs contains all the inputs needed by the TF: if the ASCE does not have all the inputs (not yet published in the BSDB for example) then it does not invoke `eval()`.
 Once all the inputs have been received by the ASCE then it executes `eval()` even if only one of the inputs change but passing all the inputs.
-At a given point in time the map of inputs passed to `eval()`could contain very old inputs whose value is therefore invalid
+At a given point in time the map of inputs passed to `eval()`could contain very old inputs whose value is therefore invalid.
+
+Note that even if the inputs did not change, the ASCE runs `eval()` at regular time intervals to assess the validity of the output (see [validity wiki](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Validity)).
 
 
 ## TF guiledlines
