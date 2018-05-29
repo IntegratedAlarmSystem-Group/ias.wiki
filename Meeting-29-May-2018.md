@@ -8,6 +8,7 @@
 # Topics to discuss
 * Progress of [release 3](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-3.x).
   * Are we ready to create the releases?
+* Account for the ias in the APEs ready. Login name ialarms, password will be communicated by other means
 
 # Ale´s worklog
 * Looking at Cassandra (time series), PyQt, kafka-python, reading oracle tables from python...
