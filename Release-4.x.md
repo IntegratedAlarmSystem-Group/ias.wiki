@@ -3,9 +3,12 @@ This release will be installed at the OSF at the beginning of july
 # List of improvements
 
 ## Core
-* Tentatively: injection of `IASValue`s in the LTDB (Cassandra)
+* The core to send email [#94](https://github.com/IntegratedAlarmSystem-Group/ias/issues/94)
+* Tentatively: injection of `IASValue`s in the LTDB (Cassandra) [#93](https://github.com/IntegratedAlarmSystem-Group/ias/issues/93)
 
 ## Web server and display
+* Shelving of alarms
+* Login and roles (operator, engineer, admin)
 
 ## Plugins and transfer functions
 
