@@ -15,6 +15,18 @@
 * Fixes in python sources
 
 # Inria Chile's worklog
+* Complete reimplementation of table view in Display
+* Reimplementation of Legend of the table view
+* Finished Overview
+* Release 3:
+  - Webserver,
+  - Display
+  - Plugins
+  - IntegrationTools
+* General update of documentation
+* Fix tests of Display, still pending testing of part of the new Table (should we deliver this in a Release 3.0.1?)
+* Fixed issue of icons not displayed on the production environment
+* Start a review of Angular Material for the UI components, in order to migrate from the Nebular framework.
 
 # Filippo´s worklog
 
