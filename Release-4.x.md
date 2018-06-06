@@ -1,4 +1,4 @@
-This release will be installed at the OSF at the beginning of july
+This release will be completed 29/06/2018 and installed at the OSF at the beginning of july
 
 # List of improvements
 
