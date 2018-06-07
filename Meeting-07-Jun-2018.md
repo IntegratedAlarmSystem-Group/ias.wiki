@@ -29,6 +29,6 @@
 * Start a review of Angular Material for the UI components, in order to migrate from the Nebular framework.
 
 # Filippo´s worklog
-* Working on issue [#100] (https://github.com/IntegratedAlarmSystem-Group/ias/issues/100)
+* Working on issue [#100](https://github.com/IntegratedAlarmSystem-Group/ias/issues/100)
 
 # Next Meeting:
