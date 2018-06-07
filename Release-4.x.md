@@ -1,4 +1,4 @@
-This release will be completed 29/06/2018 and installed at the OSF at the beginning of july
+This release will be completed **29/06/2018** and installed at the OSF at the beginning of july
 
 # List of improvements
 
@@ -7,13 +7,20 @@ This release will be completed 29/06/2018 and installed at the OSF at the beginn
 * Tentatively: injection of `IASValue`s in the LTDB (Cassandra) [#93](https://github.com/IntegratedAlarmSystem-Group/ias/issues/93)
 
 ## Web server and display
-* Shelving of alarms
-* Login and roles (operator, engineer, admin)
 * Upgrade of tools
+* Improvements of Acknowledgment: Acknowledgment of already cleared Alarms, and selection of dependencies in acknowledge view.
+* Shelving of alarms
+* Add box for Health of the System to the Overview, and redirect to filtered Table on click.
+* Start looking at login and roles (operator, engineer, admin) (desirable)
 
 ## Plugins and transfer functions
+* Antenna-Pad Association
+* Ias Status Plugin
+* Plugin for Utility Module of Antennas
+* Review and refactor of AlmaWeatherPlugin
 
 ## Configuration and Deployment
+* Check if we can add a separate Sender for health Alarms (desirable)
 
 ## Follow up the milestones:
 * Core: release 4 milestone
