@@ -23,7 +23,7 @@ This release will be completed **29/06/2018** and installed at the OSF at the be
 * Check if we can add a separate Sender for health Alarms (desirable)
 
 ## Follow up the milestones:
-* Core: release 4 milestone
+* Core: [release 4 milestone](https://github.com/IntegratedAlarmSystem-Group/ias/milestone/3)
 * Display: release 4 milestone
 * Webserver: release 4 milestone
 * Integration Tools: release 4 milestone
