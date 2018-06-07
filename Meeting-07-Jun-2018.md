@@ -27,7 +27,8 @@
   - Plugins
   - IntegrationTools
 * General update of documentation
-* Fix tests of Display, still pending testing of part of the new Table (should we deliver this in a Release 3.0.1?)
+* Fix tests of Display, still pending testing of part of the new Table (should we deliver this in a Release 3.0.1 -> No)
+* Fixed the testing in Jenkins
 * Fixed issue of icons not displayed on the production environment
 * Start a review of Angular Material for the UI components, in order to migrate from the Nebular framework.
 
