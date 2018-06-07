@@ -9,6 +9,7 @@ This release will be completed 29/06/2018 and installed at the OSF at the beginn
 ## Web server and display
 * Shelving of alarms
 * Login and roles (operator, engineer, admin)
+* Upgrade of tools
 
 ## Plugins and transfer functions
 
