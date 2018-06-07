@@ -9,6 +9,7 @@
 * tasks for release 4
 * :unamused: need to produce 3.0.1 (problems with python logging + new TFs)
 * cannot ping the IAS servers from the APE account `iasalarms`: created a ticket but until solved we cannot send alarms from the online software to the IAS. 
+  * We found out that the linx box is unresponsive because of disk full
 
 # Ale´s worklog
 * Finished the setting of validity constraints in the TF
