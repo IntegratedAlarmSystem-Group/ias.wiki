@@ -7,12 +7,15 @@
 # Topics to discuss
 * deployment of release 3
 * tasks for release 4
+* needs to produce 3.0.1 (problems with python logging + new TFs)
+* cannot ping the IAS servers from the APE account `iasalarms`: created a ticket but until solved we cannot send alarms from the online software to the IAS. 
 
 # Ale´s worklog
 * Finished the setting of validity constraints in the TF
 * Details of the internals of the IASIO (inOut()) are hidden in the TF using encaspluation; this also made the java and scala API more consistent
 * release 3 of the core out
 * Fixes in python sources
+* TF for selecting one valid operational input amongs many is ready
 
 # Inria Chile's worklog
 * Complete reimplementation of table view in Display
