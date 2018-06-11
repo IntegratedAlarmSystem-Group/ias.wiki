@@ -276,6 +276,8 @@ The UDP python plugin sends data to a stand alone tool, the `UdpPlugin`, that ne
 
 The following example shows how to develop a python plugn:
 ```
+from IasPlugin.UdpPlugin import UdpPlugin
+
 if __name__ == '__main__':
     udpPlugin = UdpPlugin("iastest.osf.alma.cl",10101)
     udpPlugin.start()
