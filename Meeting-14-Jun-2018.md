@@ -6,8 +6,10 @@
 * Sebastian Fehlandt ([Inria Chile](http://inria.cl/))
 
 # Topics to discuss
+* How to install python libs? Need to install kafka-python with (`pip install kafka-python`) and maybe `cx_Oracle` to access oracle RDBMS from python.
 
 # Ale´s worklog
+* New `Support` module with python scripts to deliver engineering tools (testing, configuring, investigating...) 
 
 # Inria Chile's worklog
 
