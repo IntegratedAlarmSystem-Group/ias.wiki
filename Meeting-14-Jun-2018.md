@@ -7,13 +7,9 @@
 
 # Topics to discuss
 
-```
-
 # Ale´s worklog
 
-
 # Inria Chile's worklog
-
 
 # Filippo´s worklog
 
