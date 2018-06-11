@@ -274,9 +274,12 @@ The functioning of the python plugin is summarized in the following schema. The 
 
 The UDP python plugin sends data to a stand alone tool, the `UdpPlugin`, that needs the same JSON configuration file of the java plugin: all the expected monitor points must be present in the JSON file with the same rule we have already described for the java plugin. The command line of the `UdpPlugin` must provide the UDP port to get monitor points from.
 
-The following example shows how to develop a python plugn:
+There are 2 versions of the UpdPlugin, one for python 3.x, `UdpPlugin3` and one for python 2.7, `UdpPlugin2`.
+They are very similar apart that the version for python 2 uses strings instead of enumerated that have been introduced in version 3.
+
+The following example shows how to develop a python 3 plugin:
 ```
-from IasPlugin.UdpPlugin import UdpPlugin
+from IasPlugin3.UdpPlugin import UdpPlugin
 
 if __name__ == '__main__':
     udpPlugin = UdpPlugin("iastest.osf.alma.cl",10101)
