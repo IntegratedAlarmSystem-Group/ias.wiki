@@ -17,7 +17,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Build system and module structure|Build-with-ant]]
     * [[Deployment]]
     * [[Configuration database|ConfigurationDatabase]]
-    * [Plugins|Monitored-system-plugins]]: how to feed the IAS with alarms and monitor points
+    * [[Plugins|Monitored-system-plugins]]: how to feed the IAS with alarms and monitor points
     * [[Covert raw monitor point and values in &brvbar;AS data type|Raw-type-converter]]
     * [[Computing-Element-(ASCE)]]
     * [[Distributed Alarm System Unit|Distributed-Alarm-System-Unit]]
