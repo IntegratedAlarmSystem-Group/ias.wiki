@@ -7,6 +7,7 @@
 
 # Topics to discuss
 * How to install python libs? Need to install kafka-python with (`pip install kafka-python`) and maybe `cx_Oracle` to access oracle RDBMS from python.
+  * I guess it goes in the core [Dockerfile](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Dockerfile)
 
 # Ale´s worklog
 * New `Support` module with python scripts to deliver engineering tools (testing, configuring, investigating...) 
