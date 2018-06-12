@@ -15,6 +15,7 @@
 
 # Ale´s worklog
 * New `Support` module with python scripts to deliver engineering tools (testing, configuring, investigating...) 
+* python plugin to get the location of antennas to pads has been developed but cannot send messages to the kafka running in the container
 
 # Inria Chile's worklog
 
