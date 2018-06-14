@@ -30,15 +30,12 @@
   - Made display request Alarm documentation URLs to the Webserver (CDB) [#43](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/43)
   - Findings regarding dependencies [#28](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/28)
   - Working on removing Nebular: [#41](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/41)
-
 * Webserver:
   - Added doc_url field to the Iasio model and allow CDB-API to provide it [#32](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/32)
-
 * Plugins:
   - Fix excessive logging of AlmaWeatherPlugin: [#4](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/issues/4)
   - Refactor of AlmaWeatherPlugin
   - Replicate scheme of properties of the Core in the Plugins in order to pass some parameters [#5](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/issues/5)
-
 * Integration Tools:
   - Allowed external processes to access kafka from the containers [#9](https://github.com/IntegratedAlarmSystem-Group/integration-tools/issues/9) (working in a firewall-free tcp6-friendly environment, to be closed when it is working on the ias-server)
 
