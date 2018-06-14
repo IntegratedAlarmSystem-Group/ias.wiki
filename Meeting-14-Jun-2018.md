@@ -10,6 +10,7 @@
   * How to install python libs? Need to install kafka-python with (`pip install kafka-python`) and maybe `cx_Oracle` to access oracle RDBMS from python.
     * I guess it goes in the core [Dockerfile](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Dockerfile)
       - Sebastian: Depends on the service that will use kafka-python. If the a converter, supervisor or webserverSender needs it, then it should be in the core image. If not and is, for instance, a plugin, then the plugin image needs to install the libraries.
+      - Sebastian: Now, if it is something like the java Plugin library, defined in the core to be used by the plugin implementations, we would need to think a little bit more about it. Probably replicate the scheme of an artifactory. I suggest we set a work meeting to work in this kind of things together.
   * Comments in line 20 of [Dockerfile](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Dockerfile) says that it is going to build the IAS but it is not the case.
     - Sebastian: It is the case, we are not commenting line by line, just the main points. Anyway, feel free to modify the comments if this bothers you.
   * the structure of the containers is not what we agreed i.e. services (kafka), IAS core with shared folder, tools (converters, supervisor, plugins)
@@ -24,6 +25,7 @@
 * python plugin (in ias-contrib) to get the location of antennas to pads has been developed but cannot send messages to the kafka running in the container
 
 # Inria Chile's worklog
+* 
 
 # Filippo´s worklog
 
