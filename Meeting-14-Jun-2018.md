@@ -37,7 +37,10 @@
 * Plugins:
   - Fix excessive logging of AlmaWeatherPlugin: [#4](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/issues/4)
   - Refactor of AlmaWeatherPlugin
-  - Replicate scheme of properties of the Core in the Plugins in order to pass some parameters [#5]()
+  - Replicate scheme of properties of the Core in the Plugins in order to pass some parameters [#5](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/issues/5)
+
+* Integration Tools:
+  - Allowed external processes to access kafka from the containers [#9](https://github.com/IntegratedAlarmSystem-Group/integration-tools/issues/9) (working in a firewall-free tcp6-friendly environment, to be closed when it is working on the ias-server)
 
 # Filippo´s worklog
 
