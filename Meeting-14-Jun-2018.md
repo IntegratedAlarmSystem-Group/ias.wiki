@@ -31,6 +31,9 @@
   - Findings regarding dependencies [#28](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/28)
   - Working on removing Nebular: [#41](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/41)
 
+* Webserver:
+  - Added doc_url field to the Iasio model and allow CDB-API to provide it [#32](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/32)
+
 * Plugins:
   - Fix excessive logging of AlmaWeatherPlugin: [#4](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/issues/4)
   - Refactor of AlmaWeatherPlugin
