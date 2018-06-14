@@ -9,8 +9,12 @@
 * Containers
   * How to install python libs? Need to install kafka-python with (`pip install kafka-python`) and maybe `cx_Oracle` to access oracle RDBMS from python.
     * I guess it goes in the core [Dockerfile](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Dockerfile)
+      - Sebastian: Depends on the service that will use kafka-python. If the a converter, supervisor or webserverSender needs it, then it should be in the core image. If not and is, for instance, a plugin, then the plugin image needs to install the libraries.
   * Comments in line 20 of [Dockerfile](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Dockerfile) says that it is going to build the IAS but it is not the case.
+    - Sebastian: It is the case, we are not commenting line by line, just the main points. Anyway, feel free to modify the comments if this bothers you.
   * the structure of the containers is not what we agreed i.e. services (kafka), IAS core with shared folder, tools (converters, supervisor, plugins)
+     - Sebastian: Core images do share the base image. As we have said before, since the containers are using the same image they are actually sharing the image, it is not a copy for each of them. Hence, they share everything they need to read (jars, config files, etc) through the image. The files they need to write, which now are just the logs, are being shared in a volume mounted on the host machine (the logs folder alongside the docker-compose files).
+     - Sebastian: I do not understand what is wrong about kafka.
 * Audible for alarms [#106](https://github.com/IntegratedAlarmSystem-Group/ias/issues/106): in spite of my comments in the ticket, IMO the CDB of the IASIO should only associate a sound to a IASIO something like (none, A,B,C,D). Which sounds to play for A, B, C, D is a global configuration of the web server to be passed to the display. Do you agree?
 * scala updated to v2.12.6 in the docker container (please ensure nothing is missing)
 
