@@ -25,7 +25,16 @@
 * python plugin (in ias-contrib) to get the location of antennas to pads has been developed but cannot send messages to the kafka running in the container
 
 # Inria Chile's worklog
-* 
+* Display:
+  - Upgraded to Angular 6 [#40](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/40)
+  - Made display request Alarm documentation URLs to the Webserver (CDB) [#43](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/43)
+  - Findings regarding dependencies [#28](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/28)
+  - Working on removing Nebular: [#41](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/41)
+
+* Plugins:
+  - Fix excessive logging of AlmaWeatherPlugin: [#4](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/issues/4)
+  - Refactor of AlmaWeatherPlugin
+  - Replicate scheme of properties of the Core in the Plugins in order to pass some parameters [#5]()
 
 # Filippo´s worklog
 
