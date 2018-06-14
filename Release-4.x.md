@@ -24,6 +24,6 @@ This release will be completed **29/06/2018** and installed at the OSF at the be
 
 ## Follow up the milestones:
 * Core: [release 4 milestone](https://github.com/IntegratedAlarmSystem-Group/ias/milestone/3)
-* Display: release 4 milestone
-* Webserver: release 4 milestone
-* Integration Tools: release 4 milestone
+* Display: [release 4 milestone](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/4)
+* Webserver: [release 4 milestone](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/4)
+* Integration Tools: [release 4 milestone](https://github.com/IntegratedAlarmSystem-Group/integration-tools/milestone/2)
