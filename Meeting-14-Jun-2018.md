@@ -16,6 +16,7 @@
      - Sebastian: Core images do share the base image. As we have said before, since the containers are using the same image they are actually sharing the image, it is not a copy for each of them. Hence, they share everything they need to read (jars, config files, etc) through the image. The files they need to write, which now are just the logs, are being shared in a volume mounted on the host machine (the logs folder alongside the docker-compose files).
      - Sebastian: I do not understand what is wrong about kafka.
 * Audible for alarms [#106](https://github.com/IntegratedAlarmSystem-Group/ias/issues/106): in spite of my comments in the ticket, IMO the CDB of the IASIO should only associate a sound to a IASIO something like (none, A,B,C,D). Which sounds to play for A, B, C, D is a global configuration of the web server to be passed to the display. Do you agree?
+  - Sebastian: That sounds good. This way we separate concerns. Cdb defines which IASIOS shoudl have the same sound, but each actual sound is another configuration.
 * scala updated to v2.12.6 in the docker container (please ensure nothing is missing)
 
 # Ale´s worklog
