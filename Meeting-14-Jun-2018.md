@@ -40,5 +40,6 @@
   - Allowed external processes to access kafka from the containers [#9](https://github.com/IntegratedAlarmSystem-Group/integration-tools/issues/9) (working in a firewall-free tcp6-friendly environment, to be closed when it is working on the ias-server)
 
 # Filippo´s worklog
+* Continue working on issue [#100](https://github.com/IntegratedAlarmSystem-Group/ias/issues/100)
 
 # Next Meeting:
