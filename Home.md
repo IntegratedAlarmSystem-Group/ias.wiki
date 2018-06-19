@@ -23,6 +23,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Distributed Alarm System Unit|Distributed-Alarm-System-Unit]]
     * [[Supervisor]]
     * [[Validity]]
+    * [[IasValueProcessor]]
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
 * [IAS configuration (CDB+TFs) howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
