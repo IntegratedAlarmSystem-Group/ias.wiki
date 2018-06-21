@@ -10,4 +10,5 @@ The processors accepts the following properties to override the values read from
 | -------- | --------------| ---- | ------- |
 | `org.eso.ias.kafka.brokers` | localhost:9092 | String | kafka brokers |
 | `org.eso.ias.valueprocessor.minsize` | 10 | Integer | The size of the list of IasValues to process |
-| `org.eso.ias.valueprocessor.periodic.process.time` | 500 | Integer | The frequency of the periodic processing of values |
+| `org.eso.ias.valueprocessor.
+periodic.process.time` | 500 | Integer | The frequency of the periodic processing of values |
