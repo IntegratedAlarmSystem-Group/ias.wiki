@@ -4,7 +4,7 @@ The IasValueProcessor is a kafka sink tool that gets all the IasValues published
 
 The IasValueProcessor is a kafka consumer that forwards the values to one or more listeners for processing. The values read from the BSDB are not sent one by one to the processors but buffered in a list whose minimum size can be customized by setting the `org.eso.ias.valueprocessor.thread.minsize` java property property. The processing is also periodically triggered. If this property is 1 then one thread per listener is spwaned to process only one received IasValue. If it is set to _n_ then one thread is created to process a set of _n_ values.
 
-The `IasValueListener` detect and logs the name of the slowest threads. The warning is issued if the qeueu of IasValues waiting in the queue to be processed grows too much. At the same time the tool detects the threads that take too much time and logs their IDs.
+The `IasValueListener` detect and logs the name of the slowest threads. The warning is issued if the queue of IasValues waiting in the queue to be processed grows too much. At the same time the tool detects the threads that take too much time and logs their IDs. Finally, it kill threads that do not terminate after a timeout
 
 The processors accepts the following properties to override the values read from the CDB
 
