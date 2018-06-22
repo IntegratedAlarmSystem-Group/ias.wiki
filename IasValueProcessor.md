@@ -27,3 +27,6 @@ The listener of events produced by the IASValueProcessor process the IASValues r
 * `close()` is called at the end of the computation to close the listener and free all the acquired resources
 
 The `IasValueProcessor` allows to register more listeners each of which concurrently run to process the value. At the present the slowest thread is the one who slow down all other processor. For this reason the `IasValueProcessor` constantly monitors the slowest threads, logs message to detect bottlenecks and even close misbehaving processors.
+
+In general, kafka processors must be fast enough to cope with the data produced in the kafka topic. The process method should be fast enough for that otherwise the process should be replicated.
+The `IasValueProcessor` monitors the queue of unprocessed events and automatically discard the old ones if the processors are too slow. Also in this case logs allows to detect and investigate the problem.
