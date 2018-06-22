@@ -14,6 +14,7 @@ The processors accepts the following properties to override the values read from
 | `org.eso.ias.valueprocessor.thread.minsize` | 50 | Integer | The size of the list of IasValues to process |
 | `org.eso.ias.valueprocessor.thread.timeout` | 3 | Integer | The time (secs) to wait for thread termination |
 | `org.eso.ias.valueprocessor.thread.periodic.time` | 500 | Integer | The frequency of the periodic processing of values |
+| `org.eso.ias.valueprocessor.thread.killafter` | 60 | Int | Kill threads that do not terminate in this number of seconds |
 | `org.eso.ias.valueprocessor.maxbufsize` | 100000 | Int | Max size of the buffer to save unprocessed values |
 | `org.eso.ias.valueprocessor.log.throttling` | 5 | Int | Log throttling time in seconds |
 | `org.eso.ias.valueprocessor.log.warningbuffersize` | 25000 | Int | If the number of non processed values is greater this vale the process logs messages |then 
