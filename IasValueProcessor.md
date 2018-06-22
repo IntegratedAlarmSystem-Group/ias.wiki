@@ -12,5 +12,6 @@ The processors accepts the following properties to override the values read from
 | -------- | --------------| ---- | ------- |
 | `org.eso.ias.kafka.brokers` | localhost:9092 | String | kafka brokers |
 | `org.eso.ias.valueprocessor.thread.minsize` | 50 | Integer | The size of the list of IasValues to process |
-| `oorg.eso.ias.valueprocessor.thread.periodic.time` | 500 | Integer | The frequency of the periodic processing of values |
+| `org.eso.ias.valueprocessor.thread.timeout` | 3 | Integer | The time (secs) to wait for thread termination |
+| `org.eso.ias.valueprocessor.thread.periodic.time` | 500 | Integer | The frequency of the periodic processing of values |
 | `org.eso.ias.valueprocessor.maxbufsize` | 100000 | Int | Max size of the buffer to save unprocessed values | 
