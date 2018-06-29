@@ -23,6 +23,7 @@
 * Associated alarms of the weather overview with alarms received from the webserver
 * Format timestamps with ISO8601 ([#44](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/44))
 * Meeting wit Emilio Barrios and Alessandro Carponi to review progress in the interfaces and new mockups
+* Releases 4.x of webserver and display
 
 # Filippo´s worklog
 
