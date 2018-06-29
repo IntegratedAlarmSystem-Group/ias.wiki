@@ -8,6 +8,7 @@
 # Topics to discuss
 * deployment of release 4
 * when do you need the quote? I am trying to understand if ESO imposes constraints on this kind of things
+* how to start the web server without containers?
 
 # Ale´s worklog
 * Finished the sending of email #94
