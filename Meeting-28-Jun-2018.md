@@ -9,6 +9,7 @@
 * deployment of release 4
 * when do you need the quote? I am trying to understand if ESO imposes constraints on this kind of things
 * how to start the web server without containers?
+* Alarms from the IAS: `IAS-GLOBAL` is set if any between `IAS-SERVER01-CPU` or `IAS-SERVER01-DISKFULL` is set
 
 # Ale´s worklog
 * Finished the sending of email #94
