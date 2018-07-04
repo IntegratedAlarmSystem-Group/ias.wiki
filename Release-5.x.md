@@ -29,7 +29,7 @@ This release will be completed **Sept.2018**.
 ## Configuration and Deployment
 
 ## Follow up the milestones:
-* Core: [release 5 milestone](https://github.com/IntegratedAlarmSystem-Group/ias/milestone/4)
+* Core: [release 5](https://github.com/IntegratedAlarmSystem-Group/ias/milestone/4)
 * Display: [release 5 part 1](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/5), [release 5 part 2](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/6), [release 5 part 3](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/7)
-* Webserver: 
+* Webserver: [release 5](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/5)
 * Integration Tools: 
