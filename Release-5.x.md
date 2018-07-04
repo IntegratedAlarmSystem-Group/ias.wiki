@@ -6,7 +6,22 @@ This release will be completed **Sept.2018**.
 * The converters to share the same `group.id` [#112](https://github.com/IntegratedAlarmSystem-Group/ias/issues/112)
 * Tentatively: injection of `IASValue`s in the LTDB (Cassandra) [#93](https://github.com/IntegratedAlarmSystem-Group/ias/issues/93)
 
-## Web server and display
+## Web server and Display
+* Pending improvements:
+  - [ ] Change ack and shelve modals by sidebars
+  - [ ] Extend ack tree to all subalarms levels, recurisvely
+  - [ ] New Icons
+  - [ ] Initialize Alarms (when the webserver starts) based on acknowledgement and shelving states saved in the database
+* Weather View
+  - [ ] Weather Map
+  - [ ] Weather Sidebar
+  - [ ] Weather display configuration, DB models and API
+* Array View
+  - [ ] Array Map
+  - [ ] Array table
+  - [ ] Array summary (for overview)
+  - [ ] Array display configuration, DB models and API
+
 
 ## Plugins and transfer functions
 
