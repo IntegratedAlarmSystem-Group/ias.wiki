@@ -21,5 +21,7 @@
 - Refactor of Display into modules [#49](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/49)
 
 # Filippo´s worklog
-
+- Working on issue [#100] (https://github.com/IntegratedAlarmSystem-Group/ias/issues/100)
+- Received new email from INFN.
+- Wait the upload of VM. 
 # Next Meeting:
