@@ -40,6 +40,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 
 ### Minutes of meetings
 #### 2018
+* [Meeting 16 Aug 2018](Meeting-16-Aug-2018)
 * [Meeting 17 Jul 2018](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Meeting-17-Jul-2018)
 * [Meeting 28 Jun 2018](Meeting-28-Jun-2018)
 * [Meeting 21 Jun 2018 - ALMA wiki](https://ictwiki.alma.cl/twiki/bin/view/Management/UIRevisionMeeting20180621)
