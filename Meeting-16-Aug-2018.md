@@ -8,6 +8,7 @@
 # Topics to discuss
 * Web interfaces progress
 * Release 5
+* Upgrade Kafka to v2. Anything against?
 
 # Ale´s worklog
 * Nothing to report (holidays)
