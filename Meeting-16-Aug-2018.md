@@ -23,5 +23,5 @@
 * Styles theme for the user interface according to the definitions of material design
 
 # Filippo´s worklog
-
+* Nothing news, Holidays.
 # Next Meeting:
