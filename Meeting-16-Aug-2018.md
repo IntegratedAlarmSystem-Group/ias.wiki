@@ -16,7 +16,6 @@
 # Inria Chile's worklog
 * Weather View [#53](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/53) [#54](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/54)
 * Improve performance of tabular view [#60](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/60)
-* Changed Ack and Shelve modals to sidenav
 * Implement functionality to get Maps from Webserver [#40](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/40)
 
 # Filippo´s worklog
