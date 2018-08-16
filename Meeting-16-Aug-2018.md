@@ -3,6 +3,8 @@
 * Filippo Fagioli ([ASTRI/CTA](http://www.brera.inaf.it/astri/))
 * Maximiliano Olivares ([Inria Chile](http://inria.cl/))
 * Sebastian Fehlandt ([Inria Chile](http://inria.cl/))
+* Grazia Prato ([Inria Chile](http://inria.cl/))
+
 
 # Topics to discuss
 * Web interfaces progress
