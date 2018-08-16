@@ -17,6 +17,10 @@
 * Weather View [#53](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/53) [#54](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/54)
 * Improve performance of tabular view [#60](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/60)
 * Implement functionality to get Maps from Webserver [#40](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/40)
+* Fix Vulnerabilities in Display: [#28](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/28)
+* General map component code refactoring in progress
+* Antennas view development in progress
+* Mockups for weather, antennas, and building. Evaluation for power (sunburst) in progress
 
 # Filippo´s worklog
 
