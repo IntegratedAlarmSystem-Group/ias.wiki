@@ -10,6 +10,10 @@
 # Topics to discuss
 * New IP of the server in my office: `10.200.114.92`
 * release 5 delivery date?
+* Bug in multiplicity Transfer Function: mode is unknown and validity flashes
+* Should we merge groups Morita and Inner? (considerations for weather view)
+* What do we need to get the alarms associated to the antennas?
+* Next steps
 
 # Ale´s worklog
 * Kafka upgraded to v2. Core tests pass. Please update the docker image.
