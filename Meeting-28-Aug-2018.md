@@ -25,7 +25,7 @@
 * Antennas View [#55](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/55) [#56](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/56)
 * Fix issues with Ack Component and dependencies tree: [#61](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/61), [#62](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/62), [#63](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/63)
 * Add 2 dummy plugins with a parent Alarm for testing purposes
-* Improvements to Dummy Plugin: (https://github.com/IntegratedAlarmSystem-Group/ias-contrib/issues/6)[#6]
+* Improvements to Dummy Plugin: [#6](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/issues/6)
 * Working in possible bug related to handling of ack and dependencies in Webserver
 * Review of information and identify info to gather on Visit
 
