@@ -17,6 +17,7 @@
 * Issue [#114](https://github.com/IntegratedAlarmSystem-Group/ias/issues/114): increased robustness of JSON CDB
 
 # Inria Chile's worklog
+* Antennas View [#55](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/55) [#56](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/56)
 
 # Filippo´s worklog
 
