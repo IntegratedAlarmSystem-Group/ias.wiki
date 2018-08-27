@@ -1,6 +1,6 @@
 # Participants
 * Alessandro Caproni ([ESO](http://www.eso.org/public/))
-* ~Filippo Fagioli ([ASTRI/CTA](http://www.brera.inaf.it/astri/))
+* Filippo Fagioli ([ASTRI/CTA](http://www.brera.inaf.it/astri/))
 * Grazia Prato ([Inria Chile](http://inria.cl/))
 * Maximiliano Olivares ([Inria Chile](http://inria.cl/))
 * Sebastian Fehlandt ([Inria Chile](http://inria.cl/))
