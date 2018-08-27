@@ -4,6 +4,7 @@
 * Grazia Prato ([Inria Chile](http://inria.cl/))
 * Maximiliano Olivares ([Inria Chile](http://inria.cl/))
 * Sebastian Fehlandt ([Inria Chile](http://inria.cl/))
+* Jazmine Maldonado ([Inria Chile](http://inria.cl/))
 * Vicente Kiekebusch
 
 # Topics to discuss
