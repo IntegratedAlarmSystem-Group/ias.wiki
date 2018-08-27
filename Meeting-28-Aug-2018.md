@@ -18,6 +18,7 @@
 
 # Inria Chile's worklog
 * Antennas View [#55](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/55) [#56](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/56)
+* Fix issues with Ack Component and dependencies tree: [#61](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/61), [#62](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/62), [#63](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/63)
 
 # Filippo´s worklog
 
