@@ -1,6 +1,6 @@
 **Current State:**
 
-Currently the alarm dummy plugin publishes ias-values of type INT associated to one monitoring point in the kafka queue. On start, it publishes ias-values with value 10, operational mode "operational" and refresh time of 1000 milliseconds. We can modify the value, operational mode or refresh time through command line. 
+Currently the alarm dummy plugin publishes ias-values of type INT associated to one monitoring point in the kafka queue. On start, it publishes ias-values with value 10, operational mode "operational" and refresh time of 1000 milliseconds. We can modify the value, operational mode or refresh time through command line. The id of the monitoring point can be specified in the third argument (optional) and by default the id is "dummy". 
 
 **Requirements:**
 
