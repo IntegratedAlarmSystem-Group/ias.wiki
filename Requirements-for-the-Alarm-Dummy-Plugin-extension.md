@@ -12,5 +12,5 @@ Currently the alarm dummy plugin publishes ias-values of type INT associated to 
 **References:**
 - [Dummy Plugin Repository](https://github.com/IntegratedAlarmSystem-Group/ias-contrib/tree/develop/Plugins/DummyPlugin)
 - [Introduction to Git Version Control](http://rogerdudler.github.io/git-guide/)
-- [Introduction to GitFlow paradigm](https://danielkummer.github.io/git-flow-cheatsheet/): We use this tool to make the use of git easier and avoid errors.
+- [Introduction to Git Flow paradigm](https://danielkummer.github.io/git-flow-cheatsheet/): We use this tool to make the use of git easier and avoid errors.
 
