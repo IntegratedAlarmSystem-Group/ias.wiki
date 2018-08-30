@@ -11,15 +11,15 @@ This release will be completed **Sept.2018**.
   - [x] Change ack and shelve modals by sidebars
   - [x] Extend ack tree to all subalarms levels, recurisvely
   - [x] New Icons
-  - [ ] Initialize Alarms (when the webserver starts) based on acknowledgement and shelving states saved in the database
-* [ ] Weather View
+  - [x] Initialize Alarms (when the webserver starts) based on acknowledgement and shelving states saved in the database
+* [x] Weather View
   - [x] Weather Map
   - [x] Weather Sidebar
   - [ ] Weather display configuration, DB models and API
-* [ ] Array View
-  - [ ] Array Map
-  - [ ] Array table
-  - [ ] Array summary (for overview)
+* [x] Array View
+  - [x] Array Map
+  - [x] Array table
+  - [x] Preliminary Array summary (for overview)
   - [ ] Array display configuration, DB models and API
 
 
