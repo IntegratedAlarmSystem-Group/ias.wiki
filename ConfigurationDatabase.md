@@ -195,3 +195,8 @@ JSON files resemble the structure of the table we described upon and subject to 
 * `CDB/TF/fts.json`: the definition of the transfer function
 * `CDB/IASIO/IASIO.json`: a single file with all IASIOs: an array of &lt;ID, type, refreshRate>*
 * `CDB/TEMPLATE/templates.json`: the definition of the templates for replication
+
+* Using python oracle RDBMS
+
+Version 5 introduced a set of classes to access the CDB in the oracle server.
+You need to have [cx_Oracle](http://www.oracle.com/technetwork/articles/dsl/python-091105.html) installed. You ca find [here](https://cx-oracle.readthedocs.io/en/latest/installation.html#installing-cx-oracle-on-linux) the installation instructions.
