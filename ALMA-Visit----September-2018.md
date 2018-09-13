@@ -25,6 +25,7 @@ For the currently developed displays will be considered minor modifications, if 
 The activities for the visit are listed below, organized in 4 categories, with mention to the specific displays to be evaluated with each group of tasks.
 
 **UI Testing and Review**
+
 Related displays: Tabular View, Weather, Antennas
 
 
@@ -35,6 +36,7 @@ Related displays: Tabular View, Weather, Antennas
 Notes: These activities are related to the currently developed displays. If required from the conclusions of the activities, could be considered minor updates, validating the changes with mockups during the visit.
 
 **UI Design**
+
 Related displays: Antennas, Process, Overview
 
 
@@ -44,6 +46,7 @@ Related displays: Antennas, Process, Overview
 Notes: The related displays are currently non-developed (Process) or partially developed (Antennas, Overview) which means that the display is functionally ready in the application but requires the confirmation of content to be complete.
 
 **UI Research and Validation**
+
 Related displays: Building, Power
 
 
