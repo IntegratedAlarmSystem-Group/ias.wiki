@@ -7,6 +7,7 @@ Summary of the activities for the next visit to ALMA, from September 21, 2018 to
 - Jazmine Maldonado
 - Grazia Prato
 - Maximiliano Olivares
+- Alessandro Caproni
 
 
 ## Objectives
