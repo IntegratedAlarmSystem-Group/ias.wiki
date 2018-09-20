@@ -52,5 +52,9 @@ Related displays: Building, Power
 Notes: Non-developed displays, with available proposals in a mockup format. Some printed copies of the mockups could be used in the activities with operators.
 
 **Data sources**
-
 - Brief meetings and coding sessions to research how to obtain data from specific devices, if required
+- Alarms from the Correlator rooms at the AOS (possibly show the fire alarms)
+
+**Alarms from meteo**
+- configuration of CDB and deployment of new Supervisors
+- getting of the visual inspection and injecting into the IAS
