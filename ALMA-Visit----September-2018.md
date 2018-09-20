@@ -19,6 +19,8 @@ The main goals for the visit are:
 
 For the currently developed displays only minor modifications would be considered, depending on the conclusions of the related activities. For the pending displays, the goal is to clarify the data sources and the required information, evaluating what displays will be developed (according to the available resources), and the scope of the next development stages.
 
+A prioritized list of panels to develop shall be prepared in close collaboration with operators.
+
 
 ## Activities
 
