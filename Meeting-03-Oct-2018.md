@@ -1,0 +1,21 @@
+# Participants
+* Alessandro Caproni ([ESO](http://www.eso.org/public/))
+* Grazia Prato ([Inria Chile](http://inria.cl/))
+* Sebastian Fehlandt ([Inria Chile](http://inria.cl/))
+* Jazmine Maldonado ([Inria Chile](http://inria.cl/))
+
+# Topics to discuss
+* Changes in the log level: it is selected by setting the log in the IAS (logback remains as fallback). Override by setting the log in CDB of the tool like the Supervisor or in the command line with `-x`
+* Investigation of the flashing of values at the OSF. Now the site is up and still flashing. Need some tool to investigate; the only relevant finding is that the Antennas Supervisor instantiated more than *800* threads. No clue why yet
+
+# Ale´s worklog
+* Assignement of log levels by tools
+* Improvements in the statistics published by DASUs and Supervisor #129
+* Removed a deprecated Kafka poll #128
+* Investigation of the flashing at the OSF
+
+# Inria Chile's worklog
+
+# Filippo´s worklog
+
+# Next Meeting:
