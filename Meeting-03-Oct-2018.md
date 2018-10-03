@@ -21,6 +21,6 @@
 # Inria Chile's worklog
 * Added new tools to Jenkins pipelines
 * Refactoring docker-compose files for development [#16](https://github.com/IntegratedAlarmSystem-Group/integration-tools/issues/16)
-* Modifying Sender to accept filters and pass them to the KafkaPublisher [#17](https://github.com/IntegratedAlarmSystem-Group/integration-tools/issues/17)
+* Modifying Sender to accept filters and pass them to the KafkaConsumer [#17](https://github.com/IntegratedAlarmSystem-Group/integration-tools/issues/17)
 
 # Next Meeting:
