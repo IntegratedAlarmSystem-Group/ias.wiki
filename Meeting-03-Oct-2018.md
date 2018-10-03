@@ -13,6 +13,8 @@
 * Improvements in the statistics published by DASUs and Supervisor #129
 * Removed a deprecated Kafka poll #128
 * Investigation of the flashing at the OSF
+* Prepared the document for the handover iterating with Erich.
+* Discussed with JAO about the repository in ALMA bitbucket. Hope to have a reply by the end of this week and clone the repos there by the end of next week.
 
 # Inria Chile's worklog
 
