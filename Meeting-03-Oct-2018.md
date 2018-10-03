@@ -1,5 +1,6 @@
 # Participants
 * Alessandro Caproni ([ESO](http://www.eso.org/public/))
+* Arturo Hoffstadt ([ALMA](http://www.alma.cl)
 * Grazia Prato ([Inria Chile](http://inria.cl/))
 * Sebastian Fehlandt ([Inria Chile](http://inria.cl/))
 * Jazmine Maldonado ([Inria Chile](http://inria.cl/))
