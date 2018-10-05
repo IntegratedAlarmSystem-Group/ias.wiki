@@ -3,7 +3,7 @@ This release will be completed **24 Oct. 2018**.
 # List of improvements
 
 ## Core
-* Improvements in the templates [#125](https://github.com/IntegratedAlarmSystem-Group/ias/issues/125)
+* Improvements in the templates [#124](https://github.com/IntegratedAlarmSystem-Group/ias/issues/124)
 * Validity of alarms change too often [#131](https://github.com/IntegratedAlarmSystem-Group/ias/issues/131)
 * The IAS to monitor itself [#126](https://github.com/IntegratedAlarmSystem-Group/ias/issues/126)
 * Missing operational mode for malfunctioning devices [#121](https://github.com/IntegratedAlarmSystem-Group/ias/issues/121)
