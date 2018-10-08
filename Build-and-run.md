@@ -25,6 +25,7 @@ Some environment variable must be set to let the build succeed:
 - `JRE_HOME`
 - `SCALA_HOME`
 - `IAS_ROOT`: IAS Integration area
+- `KAFKA_HOME`: optional, for usage of ias debugging tools that make of kafka.
 
 IAS binaries will be installed in the IAS_ROOT folder. The structure of the folder is generated at build time.
 
