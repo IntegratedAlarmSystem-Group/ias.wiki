@@ -11,6 +11,7 @@ IAS is built on CentOS, v7.3 64bit, at the time of writing. We plan to upgrade t
 The following tools must be installed on the linux box:
 * ant
 * ant-contrib
+* maven
 * java jdk (at the present we adopt [OpenJDk](http://openjdk.java.net/))
 * [scala](http://www.scala-lang.org/) v.2.12.4
 * python 2.7 is usually installed together with the operating system
