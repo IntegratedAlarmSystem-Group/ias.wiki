@@ -16,6 +16,31 @@ Running the tests against a database instead of text files ensures that test fol
 
 Internally, the CDB implementation uses hibernate whose properties are defined in `hibernate.cfg.xml`.
 
+# Installation of Oracle Xe 
+You can skip this chapter if want to use the JSON implementation only.
+
+We follow the Oracle xe installation procedure described [here](http://www.davidghedini.com/pg/entry/install_oracle_11g_xe_on): 
+* Port 8090 (as 8080 already used by jenkins) 
+* Database listener port: 1521, default 
+* Initial password for SYS and SYSTEM: oradbSys 
+* Oracledb will start at boot 
+* The user needs to source `/u01/app/oracle/product/11.2.0/xe/bin/oracle_env.sh` in the bash_profile 
+* increase the number of processes: 
+```
+sqlplus sys/oradbSys as sysdba 
+sqlplus>alter system set processes=300 scope=spfile; 
+sqlplus>shut immediate; 
+sqlplus>startup 
+```
+We suggest to use this [web page](https://docs.oracle.com/cd/E17781_01/admin.112/e18585/toc.htm#XEGSG109) as a quick oracle guide
+
+Create a user for test (iastest and password test) and one for operations (ias and password operDb) and grant all the rights:
+```
+sqlplus sys/oradbSys as sysdba; 
+create user iastest identified by test; 
+grant CREATE SESSION, ALTER SESSION, CREATE DATABASE LINK, CREATE MATERIALIZED VIEW, CREATE PROCEDURE, CREATE PUBLIC SYNONYM, CREATE ROLE, CREATE SEQUENCE, CREATE SYNONYM, CREATE TABLE, CREATE TRIGGER, CREATE TYPE, CREATE VIEW, UNLIMITED TABLESPACE to iastest; 
+```
+
 # Tables 
 
 The tables are created by the [CreateTables.sql](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/resources/org/eso/ias/rdb/sql/CreateTables.sql) script.
