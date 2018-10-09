@@ -10,6 +10,7 @@
 * Porting of jenkins instances to ALMA servers
 * Use of ALMA JIRA
 * Planning of [Release 6](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-6.x) 24/10/2018
+* Any question about the handover plan?
 
 # Ale´s worklog
 
