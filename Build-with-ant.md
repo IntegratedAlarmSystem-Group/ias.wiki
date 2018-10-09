@@ -16,17 +16,18 @@ The following is the structure of a &brvbar;AS module name `iasmodule`:
 ```
 iasmodule
  +| src
-   +| scala
-   +| java
-   +| python
-   +| resources
-    | build.xml
- +| test
-   +| scala
-   +| java
-   +| python
-   +| resources
-    | build.xml
+   +| main
+      +| scala
+      +| java
+      +| python
+      +| resources
+       | build.xml
+    +| test
+      +| scala
+      +| java
+      +| python
+      +| resources
+       | build.xml
    +| cdb
      +| Supervisor
      +| Dasus
