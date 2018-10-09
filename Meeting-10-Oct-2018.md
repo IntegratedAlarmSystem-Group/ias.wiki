@@ -6,7 +6,7 @@
 * Jazmine Maldonado ([Inria Chile](http://inria.cl/))
 
 # Topics to discuss
-* Porting of IAs repos in ALMA bitbucket. You should have already received the accounts
+* Porting of IAS repos in ALMA bitbucket. You should have already received the accounts together with the ones for JIRA
 * Porting of jenkins instances to ALMA servers
 * Use of ALMA JIRA
 * Planning of [Release 6](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-6.x) 24/10/2018
