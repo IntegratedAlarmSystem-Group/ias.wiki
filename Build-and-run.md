@@ -14,7 +14,7 @@ The following tools must be installed on the linux box:
 * maven
 * java jdk 1.8 (at the present we adopt [OpenJDk](http://openjdk.java.net/))
 * [scala](http://www.scala-lang.org/) v.2.12.6
-* python 2.7 is usually installed together with the operating system
+* python 3.5
 * [zookeeper](https://zookeeper.apache.org/) (shipped with kafka)
 * [kafka](https://kafka.apache.org/) v2.12-2.0.0
 
@@ -31,7 +31,7 @@ IAS binaries will be installed in the IAS_ROOT folder. The structure of the fold
 
 In addition to that environment variables, before building the sources or runnning the IAS, you must source the `ias-bash-profile.sh` that you can find in `Tools/config`
 
-To build the IAS, go into the main folder of the project and launch `ant build`. It will go through all the source modules, build and install in the integration area.
+To build the IAS, cd into the main folder of the project and launch `ant build`. It will go through all the source modules, build and install in the integration area.
 
 ## How to run the tests
 
