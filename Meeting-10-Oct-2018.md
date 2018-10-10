@@ -22,7 +22,7 @@
   - Clean Core ID for templated alarms on receive [#50]
   - (work in progress) Support relation between antennas to pads [#46](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/46)
 
-* Webserver Release 5.1:
+* Display Release 5.1:
   - Reorganize alarms in the antennas sidebar [#81](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/81)
   - Add markers for the AOS and a compass Rose to the maps [#82](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/82)
   - Reorganize alarms in the antennas sidebar [#81](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/81)
