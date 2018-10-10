@@ -28,4 +28,8 @@
   - Reorganize alarms in the antennas sidebar [#81](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/81)
   - Support new Operational Mode MALFUNCTIONING [#73](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/73)
 
+* Integration-tools:
+  - Mount CDB in Webserver as a volume to access it directly [#23](https://github.com/IntegratedAlarmSystem-Group/integration-tools/issues/23)
+  - Add mock-kafka-publisher to develop docker.compose files with mock antennas and antennas-to-pads data [#22] (https://github.com/IntegratedAlarmSystem-Group/integration-tools/issues/22)
+
 # Next Meeting:
