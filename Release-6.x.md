@@ -8,6 +8,7 @@ This release will be completed **24 Oct. 2018**.
 * The IAS to monitor itself [#126](https://github.com/IntegratedAlarmSystem-Group/ias/issues/126)
 * Missing operational mode for malfunctioning devices [#121](https://github.com/IntegratedAlarmSystem-Group/ias/issues/121)
 * The kafka consumer of the DASU must collect and send more IASValues in a single message to the listener [#39](https://github.com/IntegratedAlarmSystem-Group/ias/issues/39)
+* Add custom filters to the KafkaCoreConsumer  [#133](https://github.com/IntegratedAlarmSystem-Group/ias/issues/133)
 * Tentatively
   * injection of `IASValue`s in the LTDB (Cassandra) [#93](https://github.com/IntegratedAlarmSystem-Group/ias/issues/93)
   * Kafka producers to use only one client.id between several producers [#110](https://github.com/IntegratedAlarmSystem-Group/ias/issues/110)
