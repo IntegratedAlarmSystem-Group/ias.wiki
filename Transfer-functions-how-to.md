@@ -116,7 +116,7 @@ How the output of one ASCE is passed to one or many ASCEs is configured in the C
 ### Replication
 
 Replication is part of the reusability of the components.
-We have already described how to write and reuse the same transfer function in different contexts (ASCEs) by passing a proper set of java properties.
+We have already described how to write and reuse the same transfer function in different contexts (ASCEs and CDB) by passing a proper set of java properties.
 
 Replication allows to reuse the same DASUs with their topology of inputs to produce different outputs.
 
