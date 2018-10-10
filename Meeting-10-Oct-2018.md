@@ -15,5 +15,17 @@
 # Ale´s worklog
 
 # Inria Chile's worklog
+* Webserver Release 5.1:
+  - Remove CDB from Webserver [#45](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/45)
+  - Initialize Alarms based on DASUS outputs instead of only IASIOS [#51](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/51)
+  - Support new Operational Mode MALFUNCTIONING [#48](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/48)
+  - Clean Core ID for templated alarms on receive [#50]
+  - (work in progress) Support relation between antennas to pads [#46](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/46)
+
+* Webserver Release 5.1:
+  - Reorganize alarms in the antennas sidebar [#81](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/81)
+  - Add markers for the AOS and a compass Rose to the maps [#82](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/82)
+  - Reorganize alarms in the antennas sidebar [#81](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/81)
+  - Support new Operational Mode MALFUNCTIONING [#73](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/73)
 
 # Next Meeting:
