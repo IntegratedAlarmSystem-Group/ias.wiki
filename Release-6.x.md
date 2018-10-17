@@ -17,9 +17,8 @@ This release will be completed **24 Oct. 2018**.
 ## Web server and Display
 * Table performance improvements
 * Update overview according to last mockups
-* Improvements in the web server and display based on last visit feedback and priorization
-[Display Milestone 5.1 ](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/8?closed=1)
-[Web Server Milestone 5.1](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/6?closed=1)
+* [Display improvements post release 5](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/8?closed=1)
+* [Web Server improvements post release 5](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/6?closed=1)
 
 ## Plugins and transfer functions
 
