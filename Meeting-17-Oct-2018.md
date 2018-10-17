@@ -10,6 +10,7 @@
 * Requirements matrix
 * Modbus documentation from Romero. Is that what you need?
 * Did all of you try to access JIRA?
+* Define the management of shelve and acknowledge registries. Currently it is done by the web server in a relational database.
 
 # Ale´s worklog
 * Ported IAS sources to ALMA bitbucked
