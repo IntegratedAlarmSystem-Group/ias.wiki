@@ -12,5 +12,6 @@ The process accepts the following java properties:
 
 | Property | Default Value | Type | Meaning |
 | -------- | --------------| ---- | ------- |
-| org.eso.ias.ltdb.onchange | False | Boolean | Activate/deactivate the saving on-change |
-| org.eso.ias.ltdb.ttl | 24>=0 | Integer | Time to leave, in hours |
+| `org.eso.ias.ltdb.onchange` | False | Boolean | Activate/deactivate the saving on-change |
+| `org.eso.ias.ltdb.ttl` | 24>=0 | Integer | Time to leave, in hours |
+| `org.eso.ias.kafka.brokers` | localhost:9092 | String | kafka brokers |
