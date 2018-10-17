@@ -1,5 +1,5 @@
 # LTDBFeeder
-`LtdbFeeder` is the process in charge of saving IAS values in the LTDB; internally it uses the [[IasValueProcessor]].
+`LtdbFeeder` is the process in charge of saving IAS values in the LTDB; internally it uses the [[IasValueProcessor]]. The selected database is Cassandra.
 
 It saves all the values published in the core topic into Cassandra. Feeding the IAS with values read from Cassandra would allow to re-play real situation and can be a useful tool for debugging (not yet implemented).
 
