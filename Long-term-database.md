@@ -8,7 +8,7 @@ Also note that the `LtdbFeeder` does not persist data in this implementation. Wh
 
 The feeder associate a time to live (TTL) to each record stored in the database: the database takes care of removing records older than the associated TTL in hours. A value of 0 disables the TTL and records will never be removed from the database.
 
-The process accepts the following java properties:
+The process accepts the java properties of the [[IasValueProcessor]] plus the followings:
 
 | Property | Default Value | Type | Meaning |
 | -------- | --------------| ---- | ------- |
