@@ -7,6 +7,7 @@
 
 # Topics to discuss
 * Status of [release 6](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-6.x)
+* Requirements matrix
 * Modbus documentation from Romero. Is that what you need?
 * Did all of you try to access JIRA?
 
