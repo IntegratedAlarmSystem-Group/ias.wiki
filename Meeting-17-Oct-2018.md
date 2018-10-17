@@ -12,6 +12,9 @@
 # Ale´s worklog
 * Ported IAS sources to ALMA bitbucked
 * Working on LTDB
+* CDBchecker implemented
+* Add custom filters to IASIOs consumer
+* Improved support of templates in the CDB
 
 # Inria Chile's worklog
 
