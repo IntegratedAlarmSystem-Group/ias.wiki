@@ -19,5 +19,10 @@
 * Improved support of templates in the CDB
 
 # Inria Chile's worklog
+* Use of association Antennas-Pad in visualizations and to show nearby antennas in the displays
+* Removed relational config DB and replace it by a directed connection to the config DB in json files
+* Initialization of display alarms based on DASUS outputs
+* Clean Core ID for templated alarms in the webserver
+* Improvements in the displays (show only unack alarms in the ack tree, highlight error in shelve and ack, etc.)
 
 # Next Meeting:
