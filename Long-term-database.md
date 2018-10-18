@@ -18,7 +18,7 @@ The process accepts the java properties of the [[IasValueProcessor]] plus the fo
 
 # Installation and setup of Cassandra
 
-The LTDB is implemented with the [Cassandra](http://cassandra.apache.org/) version 3.11.x. There are many other alternatives but Cassandra is already used in ALMA for the monitoring system. In this release, Cassandra will be installed in one single dedicated server. In future you will need to customize the configuration if you want to install in more complex configurations.
+The LTDB is implemented with the [Cassandra](http://cassandra.apache.org/) version 3.11.x. There are many other alternatives but Cassandra is already used in ALMA for the monitoring system. In this release, Cassandra will be installed in one single dedicated server i.e. a very simple single data center, single rack, single node configuration. You might need to customize the configuration if you want to install in more complex configurations.
 
 To install Cassandra on CentOS 7, we follow the installation instruction provided in the [download page](http://cassandra.apache.org/download/). We added the cassandra repo and install with yum.
 
