@@ -44,6 +44,18 @@ We customized `cassandra.yaml` as follows:
 
 Finally start the server and ensure it is starts at boot:
 ```
-service cassandra start 
-chkconfig cassandra on
+> service cassandra start 
+> chkconfig cassandra on
+```
+
+To check if the server is up and running, start the cassandra shell and get the description of the cluster. You should see something like this:
+```
+> cqlsh
+Connected to IAS-LTDB cluster at 127.0.0.1:9042.
+[cqlsh 5.0.1 | Cassandra 3.11.3 | CQL spec 3.4.4 | Native protocol v4]
+Use HELP for help.
+cqlsh> DESCRIBE CLUSTER;
+
+Cluster: IAS-LTDB cluster
+Partitioner: Murmur3Partitioner
 ```
