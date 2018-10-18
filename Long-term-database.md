@@ -73,3 +73,7 @@ where the time interval is the production time of the IASIOs and not the insreti
 The records can have a time to leave so that cassandra can automatically remove the records after a customized time interval. At least in the beginning while cassandra runs in a virtual machine this parameter allows to keep disk usage under control.
 
 Each records is composed of the IASValue with its identifier, the timestamp and the TTL. The IASIO is pushed  in the kafka topic as human-readable JSON string where human readable means the fields like the timestamps internally represented by longs are formatted ISO-8601 strings.
+
+There are 2 alternatives for storing IASIOs in the database: save the JSON strings read form the kafka core topic or save each property of the IASIOs in a column. 
+In the former case we need to extract the production time (from DASU or plugin) and the ID to store together with the original JSON string. In this case the records have three columns: ID, timestamp and the JSON string.
+In the latter, the JSON string must be converted in a `IASValue` and each property mapped in a column of the LTDB. This is more coupled to the actual implementation of the `IASValue` because every property added or removed from the `IASValue` trigger a changes in the tables of the LTDB. At the present there are 16 properties including the map of properties.
