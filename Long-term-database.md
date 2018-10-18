@@ -80,3 +80,4 @@ In the former case we need to extract the production time (from DASU or plugin) 
 In the latter, the JSON string must be converted in a `IASValue` and each property mapped in a column of the LTDB. This is more coupled to the actual implementation of the `IASValue` because every property modified, added or removed from the `IASValue` triggers a change in the table definition of the database. At the present in the `IASValue` there are 16 properties, including the map of properties.
 
 From the requirements, the number of alarms and synthetic parameters is 60K. The difference between alarms and synthetic parameters is only the type of the value so we can treat them in the same way for this discussion.
+The length of the JSON string published in the factor depends from several factors that changes at run time and might depend on the deployment in particular the user defined properties and the full running Id of the dependents. 
