@@ -72,4 +72,4 @@ where the time interval is the production time of the IASIOs and not the insreti
 
 The records can have a time to leave so that cassandra can automatically remove the records after a customized time interval. At least in the beginning while cassandra runs in a virtual machine this parameter allows to keep disk usage under control.
 
-Each records is composed of the IASValue with its identifier, the timestamp and the TTL.
+Each records is composed of the IASValue with its identifier, the timestamp and the TTL. The IASIO is pushed  in the kafka topic as human-readable JSON string where human readable means the fields like the timestamps internally represented by longs are formatted ISO-8601 strings.
