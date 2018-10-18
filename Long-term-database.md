@@ -69,6 +69,7 @@ In production we foresee the following queries
 * get all the records of a IASIO with a given identifier
 * get all the records of a IASIO with a given identifier in a given time interval
 * get all the alarms that were active at a given point in time (snapshot)
+
 where the time interval is the production time of the IASIOs and not the insertion time of the record in the LTDB.
 
 The records can have a time to leave so that cassandra can automatically remove the records after a customized time interval. At least in the beginning while cassandra runs in a virtual machine this parameter allows to keep disk usage under control.
