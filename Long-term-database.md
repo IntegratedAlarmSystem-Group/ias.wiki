@@ -1,4 +1,4 @@
-# LTDBFeeder
+# Long Term DataBase (LTDB) and the LTDBFeeder
 `LtdbFeeder` is the process in charge of saving IAS values in the LTDB; internally it uses the [[IasValueProcessor]]. 
 
 It saves all the values published in the core topic into Cassandra. Feeding the IAS with values read from Cassandra would allow to re-play real situation and can be a useful tool for debugging (not yet implemented).
@@ -67,4 +67,9 @@ Cassandra will contain all the IASIOs (i.e. `IASValue`s) published in the core t
 In production we foresee the following queries
 * get all the IASIOs produced in a given time interval
 * get all the records of a IASIO with a given identifier
-* get all the records of a IASIO with a given identifier in a given time interval.
+* get all the records of a IASIO with a given identifier in a given time interval
+where the time interval is the production time of the IASIOs and not the insretion time of the record in the LTDB.
+
+The records can have a time to leave so that cassandra can automatically remove the records after a customized time interval. At least in the beginning while cassandra runs in a virtual machine this parameter allows to keep disk usage under control.
+
+Each records is composed of the IASValue with its identifier, the timestamp and the TTL.
