@@ -1,5 +1,5 @@
 # LTDBFeeder
-`LtdbFeeder` is the process in charge of saving IAS values in the LTDB; internally it uses the [[IasValueProcessor]]. The selected database is Cassandra.
+`LtdbFeeder` is the process in charge of saving IAS values in the LTDB; internally it uses the [[IasValueProcessor]]. 
 
 It saves all the values published in the core topic into Cassandra. Feeding the IAS with values read from Cassandra would allow to re-play real situation and can be a useful tool for debugging (not yet implemented).
 
@@ -59,3 +59,10 @@ cqlsh> DESCRIBE CLUSTER;
 Cluster: IAS-LTDB cluster
 Partitioner: Murmur3Partitioner
 ```
+
+## Queries
+
+Cassandra will contain all the IASIOs (i.e. `IASValue`s) published in the core topic. In production we foresee the following queries
+* get all the IASIOs produced in a given time interval
+* get all the records of a IASIO with a given identifier
+* get all the records of a IASIO with a given identifier in a given time interval
