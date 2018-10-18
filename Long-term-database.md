@@ -15,3 +15,9 @@ The process accepts the java properties of the [[IasValueProcessor]] plus the fo
 | `org.eso.ias.ltdb.onchange` | False | Boolean | Activate/deactivate the saving on-change |
 | `org.eso.ias.ltdb.ttl` | 24>=0 | Integer | Time to leave, in hours |
 | `org.eso.ias.kafka.brokers` | localhost:9092 | String | kafka brokers |
+
+# Installation and setup of Cassandra
+
+The LTDB is implemented with the [Cassandra](http://cassandra.apache.org/) version 3.11.x. There are many other alternatives but Cassandra is already used in ALMA for the monitoring system.
+
+To install Cassandra on CentOS 7, we follow the installation instruction provided in the [download page](http://cassandra.apache.org/download/)
