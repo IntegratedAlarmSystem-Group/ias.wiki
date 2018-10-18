@@ -20,4 +20,4 @@ The process accepts the java properties of the [[IasValueProcessor]] plus the fo
 
 The LTDB is implemented with the [Cassandra](http://cassandra.apache.org/) version 3.11.x. There are many other alternatives but Cassandra is already used in ALMA for the monitoring system.
 
-To install Cassandra on CentOS 7, we follow the installation instruction provided in the [download page](http://cassandra.apache.org/download/)
+To install Cassandra on CentOS 7, we follow the installation instruction provided in the [download page](http://cassandra.apache.org/download/). We added the cassandra repo and install with yum.
