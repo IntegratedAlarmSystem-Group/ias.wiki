@@ -62,7 +62,9 @@ Partitioner: Murmur3Partitioner
 
 ## Queries
 
-Cassandra will contain all the IASIOs (i.e. `IASValue`s) published in the core topic. In production we foresee the following queries
+Cassandra will contain all the IASIOs (i.e. `IASValue`s) published in the core topic. It is a time series as the producers, DASUs and plugins, pushed timestamped records in the Kafka core topic on change and periodically.
+
+In production we foresee the following queries
 * get all the IASIOs produced in a given time interval
 * get all the records of a IASIO with a given identifier
-* get all the records of a IASIO with a given identifier in a given time interval
+* get all the records of a IASIO with a given identifier in a given time interval.
