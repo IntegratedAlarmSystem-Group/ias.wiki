@@ -68,7 +68,8 @@ In production we foresee the following queries
 * get all the IASIOs produced in a given time interval
 * get all the records of a IASIO with a given identifier
 * get all the records of a IASIO with a given identifier in a given time interval
-where the time interval is the production time of the IASIOs and not the insretion time of the record in the LTDB.
+* get all the alarms that were active at a given point in time (snapshot)
+where the time interval is the production time of the IASIOs and not the insertion time of the record in the LTDB.
 
 The records can have a time to leave so that cassandra can automatically remove the records after a customized time interval. At least in the beginning while cassandra runs in a virtual machine this parameter allows to keep disk usage under control.
 
@@ -77,3 +78,5 @@ Each records is composed of the IASValue with its identifier, the timestamp and 
 There are 2 alternatives for storing IASIOs in the database: save the JSON strings read form the kafka core topic or save each property of the IASIOs in a column. 
 In the former case we need to extract the production time (from DASU or plugin) and the ID to store together with the original JSON string. In this case the records have three columns: ID, timestamp and the JSON string.
 In the latter, the JSON string must be converted in a `IASValue` and each property mapped in a column of the LTDB. This is more coupled to the actual implementation of the `IASValue` because every property modified, added or removed from the `IASValue` triggers a change in the table definition of the database. At the present in the `IASValue` there are 16 properties, including the map of properties.
+
+From the requirements, the number of alarms and synthetic parameters is 60K. The difference between alarms and synthetic parameters is only the type of the value so we can treat them in the same way for this discussion.
