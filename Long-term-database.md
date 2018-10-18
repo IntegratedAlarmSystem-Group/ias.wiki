@@ -89,6 +89,6 @@ To store in the LTDB a record with the JSON string we can estimate to 1500 bytes
 
 The length of a record mapping each property of the IASIO in a column of the database is much shorter because JSON contains the name of each property, dates are saved as 64 bits integers, enumerated like reliability, mode and type require only one byte. We can estimate the length of the worst case from the 1600 bytes calculated before and subtracting the overhead we just mentioned. A reasonable estimation for this case is 1000 bytes.
 
-Cassandra 3 has a limit of 2 billion column per row
+Cassandra 3 has a limit of 2 billion column per row i.e. 2 billion cells per partition.
 
 
