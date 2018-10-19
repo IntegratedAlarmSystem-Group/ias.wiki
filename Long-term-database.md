@@ -106,7 +106,6 @@ The length of a record mapping each property of the IASIO in a column of the dat
 
 Cassandra 3 has a limit of 2 billion (`2*10^9`) column per row i.e. 2 billion cells per partition.
 IASIOs are pushed in the BSDB on change and  periodically as defined in the refresh rate property of the IAS in the CDB. Actually the refresh rate is 3 seconds that means that at least each IASIO is pushed in the BSDB 20 times per minute i.e. 1200 times per hour, 28.800 times per day, 864K times per month (aprox) and 10.5 million times per year that is much less then the maximum allowed number of cells allowed by Cassandra. According to the requirements such figures must be multiplied by 60K, all the possible IASIOs managed by the Alarm system.
-With such figure, the limit is reached saving the IASIOs by days (1.728 million) but, according to the documentation, cassandra performances degrade approaching the limit. For a time series, the best solution is to group by hour (72 million entries).
 
 The table to store IASIOs with their JSON string representation is:
 ```
@@ -124,7 +123,7 @@ The key is compounded with the identifier and the date. In this way the key will
 Rows are ordered by event_time so that the latest produced IASIOs is is on top of the table and records removed by the TTL, if used, are at the bottom of the table.
 We can tune the date to save IASIOs by hour if there too many in one day.
 
-The JSON string of the IASIO published in the BSDB can be used to insert a IASIO directly using the `INSERT INTO table_name JSON ..` feature of Cassandra.
+A possibility to insert all the fields of an IASIO is to use the JSON support provided by cassadra. The JSON string of the IASIO published in the BSDB can be used to easily insert a IASIO using the `INSERT INTO table_name JSON ..` feature of Cassandra.
 ```
 CREATE TYPE integratedalarmsystem.iasio (
     fullrunningid text,
@@ -167,3 +166,6 @@ cqlsh:integratedalarmsystem> SELECT * FROM iasio_by_day;
 ```
 
 The identifier needs to be extracted from the `IASValue` and the event_time is the production time from DASU or plugin. The value is the JSON string read from the BSDB.
+
+We need to compare the number of cells used by the 2 different tables to check if the row will have less the 2 billion cells, using the formula suggested by Jeff Carpenter and Eneb Hewitt in _Cassandra the deinitive guide_: 
+`Nv=(Nr(Nc -Npk-Ns)+N<sub>s</sub>`
