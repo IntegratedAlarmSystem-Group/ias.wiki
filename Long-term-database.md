@@ -123,4 +123,23 @@ The key is compounded with the identifier and the date. In this way the key will
 Rows are ordered by event_time so that the latest produced IASIOs is is on top of the table and records removed by the TTL, if used, are at the bottom of the table.
 We can tune the date to save IASIOs by hour if there too many in one day.
 
-The JSON string of the IASIO published in the BSDB can be used to insert a IASIO directly using the `INSERT INTO tabel_name JSON ..` feature of Cassandra.
+The JSON string of the IASIO published in the BSDB can be used to insert a IASIO directly using the `INSERT INTO table_name JSON ..` feature of Cassandra.
+```
+CREATE TYPE integratedalarmsystem.iasio (
+    fullrunningid text,
+    valuetype text,
+    iasvalidity text,
+    mode text,
+    props map<text, text>,
+    depsfullrunningids set<text>,
+    dasuproductiontstamp timestamp,
+    readfrombsdbtstamp timestamp,
+    senttobsdbtstamp timestamp,
+    convertedproductiontstamp timestamp,
+    receivedfromplugintstamp timestamp,
+    senttoconvertertstamp timestamp,
+    pluginproductiontstamp timestamp,
+    readfrommonsyststamp timestamp,
+    value text
+);
+```
