@@ -142,4 +142,11 @@ CREATE TYPE integratedalarmsystem.iasio (
     readfrommonsyststamp timestamp,
     value text
 );
+CREATE TABLE iasio_by_day (
+    iasio_id text,
+    date text,
+    event_time timestamp,
+    value FROZEN<iasio>,
+    PRIMARY KEY ((iasio_id, date), event_time) )
+    WITH CLUSTERING ORDER BY (event_time DESC);
 ```
