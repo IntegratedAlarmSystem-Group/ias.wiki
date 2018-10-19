@@ -170,4 +170,8 @@ The identifier needs to be extracted from the `IASValue` and the event_time is t
 We need to compare the number of cells used by the 2 different tables to check if the row will have less the 2 billion cells, using the formula suggested by Jeff Carpenter and Eben Hewitt in _Cassandra the definitive guide_: 
 N<sub>v</sub>=N<sub>r</sub>(N<sub>c</sub>-N<sub>pk</sub>-N<sub>s</sub>)+N<sub>s</sub>
 
-From the figure calculated before, there N<sub>r</sub>-72M IASIOs per hour.
+From the figure calculated before, there N<sub>r</sub>-72M IASIOs per hour. N<sub>pk</sub>=2 because in both solutions there are 2 primary keys, `iasio_id` and `date`. N<sub>s</sub>=0 because there are no static columns. With this numbers we can get the size of the partion in the 2 cases:
+* table with JSON string: N<sub>v</sub>=72M*(4-2-0)+0=72M*2=144M
+* table with all the fields of the IASIO: N<sub>v</sub>=72M*(19-2-0)+0=1224M
+Both are below the 2 billion limit of Cassandra. The former solution requires considerably less values of the latter. Both allows to get the JSON string of the IASIO but the latter allows to get all the fields of a IASIO by a simple query.
+For this reason we prefer to adopt the latter solution. Converting from one version to another is an easy task in cassandra.
