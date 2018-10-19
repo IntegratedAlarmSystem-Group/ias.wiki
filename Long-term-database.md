@@ -105,7 +105,7 @@ To store in the LTDB a record with the JSON string we can estimate to 1500 bytes
 The length of a record mapping each property of the IASIO in a column of the database is much shorter because JSON contains the name of each property, dates are saved as 64 bits integers, enumerated like reliability, mode and type require only one byte. We can estimate the length of the worst case from the 1600 bytes calculated before and subtracting the overhead we just mentioned. A reasonable estimation for this case is 1000 bytes.
 
 Cassandra 3 has a limit of 2 billion (`2*10^9`) column per row i.e. 2 billion cells per partition.
-IASIOs are pushed in the BSDB on change and  periodically as defined in the refresh rate property of the IAS in the CDB. Actually the refresh rate is 3 seconds that means that at least each IASIO is pushed in the BSDB 20 times per minute i.e. 1200 times per hour, 28.800 times per day, 864K times per month (aprox) and 10.5 million times per year that is much less then the maximum allowed number of cells allowed by Cassandra. According to the requirements such figures must be multiplied by 60K, all the possible IASIOs managed by the Alarm system.
+IASIOs are pushed in the BSDB on change and  periodically as defined in the refresh rate property of the IAS in the CDB. Actually the refresh rate is 3 seconds that means that at least each IASIO is pushed in the BSDB 20 times per minute i.e. 1200 times per hour, 28.800 times per day, 864K times per month (aprox) and 10.5 million times per year that is much less then the maximum allowed number of cells allowed by Cassandra. According to the requirements such figures must be multiplied by 60K, all the possible IASIOs managed by the Alarm system. Without entering in Cassandra calculation that we will do after, saving data per month would require about 51 billion values that is much over the limit. Partitioning by day requires 1728million values that is already too close to the limit. Partitioning by time requires 72 million entries that is far less than the cassandra limit but we still have to check the number of values effectively used by cassandra that depends on the table structure.
 
 The table to store IASIOs with their JSON string representation is:
 ```
@@ -176,3 +176,5 @@ From the figure calculated before, there N<sub>r</sub>-72M IASIOs per hour. N<su
 
 Both are below the 2 billion limit of Cassandra. The former solution requires considerably less values of the latter. Both allows to get the JSON string of the IASIO but the latter allows to get all the fields of a IASIO by a simple query.
 For this reason we prefer to adopt the latter solution. Converting from one version to another is an easy task in cassandra.
+
+In the same book there is a formula to estimate the disk space. 
