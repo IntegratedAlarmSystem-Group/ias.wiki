@@ -107,3 +107,17 @@ Cassandra 3 has a limit of 2 billion column per row i.e. 2 billion cells per par
 
 IASIOs are pushed in the BSDB on change and  periodically as defined in the refresh rate property of the IAS in the CDB. Actually the refresh rate is 3 seconds that means that at lease each IASIO is pushed in the BSDB 20 times per minute i.e. 1200 times per hour, 28.800 times per day, 864K times per month (aprox) and 10.5 million times per year that is much less then the maximum allowed number of cells allowed by Cassandra.
 
+The table to store IASIOs with their JSON string representation is:
+```
+CREATE TABLE iasio_by_day (
+  iasio_id text, 
+  date text, 
+  event_time timestamp, 
+  json text, 
+  PRIMARY KEY ((iasio_id, date), event_time) ) 
+  WITH CLUSTERING ORDER BY (event_time DESC);
+```
+
+where `iasio_io` id is the identifier of the IASIO, `date` is the date when the IASIO have been inserted, `event_time` is the production time (from plugin or DASU) and `json` is the JSON string representing the IASIO.
+The key is compounded with the identifier and the date. In this way the key will group the all the IASIOs of the same day in a single row.
+Rows are ordered by event_time so that the latest produced IASIOs is is on top of the table and records removed by the TTL, if used, are at the bottom of the table.
