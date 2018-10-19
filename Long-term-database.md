@@ -79,11 +79,11 @@ At the present there is only one node: `SimpleReplication` with a factor of 1 wo
 Cassandra will contain all the IASIOs (i.e. `IASValue`s) published in the core topic. It is a time series as the producers, DASUs and plugins, pushed timestamped records in the Kafka core topic on change and periodically.
 
 In production we foresee the following queries
-* get all the IASIOs produced in a given time interval
-* get all the records of a IASIO with a given identifier
-* get all the records of a IASIO with a given identifier in a given time interval
-* get the activation state of an alarm at a given point in time (alarm status)
-* get all the alarms that were active at a given point in time (snapshot)
+* Q1: get all the IASIOs produced in a given time interval
+* Q2: get all the records of a IASIO with a given identifier
+* Q3: get all the records of a IASIO with a given identifier in a given time interval
+* Q4: get the activation state of an alarm at a given point in time (alarm status)
+* Q5: get all the alarms that were active at a given point in time (snapshot)
 
 where the time interval is the production time of the IASIOs and not the insertion time of the record in the LTDB.
 
