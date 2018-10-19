@@ -122,3 +122,5 @@ where `iasio_io` id is the identifier of the IASIO, `date` is the date when the 
 The key is compounded with the identifier and the date. In this way the key will group the all the IASIOs of the same day in a single row.
 Rows are ordered by event_time so that the latest produced IASIOs is is on top of the table and records removed by the TTL, if used, are at the bottom of the table.
 We can tune the date to save IASIOs by hour if there too many in one day.
+
+The JSON string of the IASIO publ;ished in the BSDB can be used to insert a IASIO directly using the `INSERT INTO tabel_name JSON ..` feature of Cassandra.
