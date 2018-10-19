@@ -179,4 +179,6 @@ For this reason we prefer to adopt the latter solution. Converting from one vers
 
 In the same book there is a complex formula to estimate the disk space from which we got these figures
 * table with JSON string: ~116Gb
-* table with all the fields of the IASIO: 
+* table with all the fields of the IASIO: ~95Gb
+
+The explanation is mostly due by the fact the data types like timestamps require only 64 bytes and the length of text fields is mush less than the length of the entire JSON file. In the latter case, the JSON is reconstructed by JSON feature of cassandra.
