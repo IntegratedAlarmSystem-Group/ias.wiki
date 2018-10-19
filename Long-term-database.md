@@ -150,3 +150,19 @@ CREATE TABLE iasio_by_day (
     PRIMARY KEY ((iasio_id, date), event_time) )
     WITH CLUSTERING ORDER BY (event_time DESC);
 ```
+
+With this definition we can easily insert JASON strings read from the BSDB with `INSERT` statements like this:
+```
+cqlsh:integratedalarmsystem>  INSERT INTO iasio_by_day JSON '{"iasio_id":"jsonID2", "date":"2018-10-20", "event_time":"2018-10-19T12:22:01.2", "value":{"value":"CLEARED","sentToBsdbTStamp":"2018-10-19T15:04:08.650","dasuProductionTStamp":"2018-10-19T15:04:08.469","depsFullRunningIds":["(Supervisor-Weather:SUPERVISOR)@(Dasu-WS-P-WindSpeed15:DASU)@(Asce-WS-P-WindSpeed15-Inhibitor:ASCE)@(WS-P-WindSpeed15:IASIO)","(Supervisor-Weather:SUPERVISOR)@(Dasu-WS-P-WindSpeed30:DASU)@(Asce-WS-P-WindSpeed30-Inhibitor:ASCE)@(WS-P-WindSpeed30:IASIO)","(Supervisor-Weather:SUPERVISOR)@(Dasu-WS-P-WindSpeed20:DASU)@(Asce-WS-P-WindSpeed20-Inhibitor:ASCE)@(WS-P-WindSpeed20:IASIO)"],"mode":"SHUTTEDDOWN","iasValidity":"RELIABLE","fullRunningId":"(Supervisor-Weather:SUPERVISOR)@(Dasu-WS-P-WindSpeed:DASU)@(Asce-WS-P-WindSpeed:ASCE)@(WS-P-WindSpeed:IASIO)","valueType":"ALARM"}}';
+
+cqlsh:integratedalarmsystem> SELECT * FROM iasio_by_day;
+
+
+ iasio_id | date       | event_time                      | value
+----------+------------+---------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  jsonID2 | 2018-10-20 | 2018-10-19 12:22:01.002000+0000 | {fullrunningid: '(Supervisor-Weather:SUPERVISOR)@(Dasu-WS-P-WindSpeed:DASU)@(Asce-WS-P-WindSpeed:ASCE)@(WS-P-WindSpeed:IASIO)', valuetype: 'ALARM', iasvalidity: 'RELIABLE', mode: 'SHUTTEDDOWN', props: null, depsfullrunningids: {'(Supervisor-Weather:SUPERVISOR)@(Dasu-WS-P-WindSpeed15:DASU)@(Asce-WS-P-WindSpeed15-Inhibitor:ASCE)@(WS-P-WindSpeed15:IASIO)', '(Supervisor-Weather:SUPERVISOR)@(Dasu-WS-P-WindSpeed20:DASU)@(Asce-WS-P-WindSpeed20-Inhibitor:ASCE)@(WS-P-WindSpeed20:IASIO)', '(Supervisor-Weather:SUPERVISOR)@(Dasu-WS-P-WindSpeed30:DASU)@(Asce-WS-P-WindSpeed30-Inhibitor:ASCE)@(WS-P-WindSpeed30:IASIO)'}, dasuproductiontstamp: '2018-10-19 15:04:08.469000+0000', readfrombsdbtstamp: null, senttobsdbtstamp: '2018-10-19 15:04:08.650000+0000', convertedproductiontstamp: null, receivedfromplugintstamp: null, senttoconvertertstamp: null, pluginproductiontstamp: null, readfrommonsyststamp: null, value: 'CLEARED'}
+
+
+```
+
+The identifier needs to be extracted from the `IASValue` and the event_time is the production time from DASU or plugin.
