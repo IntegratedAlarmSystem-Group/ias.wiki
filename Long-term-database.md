@@ -104,8 +104,7 @@ To store in the LTDB a record with the JSON string we can estimate to 1500 bytes
 
 The length of a record mapping each property of the IASIO in a column of the database is much shorter because JSON contains the name of each property, dates are saved as 64 bits integers, enumerated like reliability, mode and type require only one byte. We can estimate the length of the worst case from the 1600 bytes calculated before and subtracting the overhead we just mentioned. A reasonable estimation for this case is 1000 bytes.
 
-Cassandra 3 has a limit of 2 billion (`2*10^9`) column per row i.e. 2 billion cells per partition.
-
+Cassandra 3 has a limit of 2 billion (`2*10^9`) column per row i.e. 2 billion cells per partition.\
 IASIOs are pushed in the BSDB on change and  periodically as defined in the refresh rate property of the IAS in the CDB. Actually the refresh rate is 3 seconds that means that at least each IASIO is pushed in the BSDB 20 times per minute i.e. 1200 times per hour, 28.800 times per day, 864K times per month (aprox) and 10.5 million times per year that is much less then the maximum allowed number of cells allowed by Cassandra. According to the requirements such figures must be multiplied by 60K, all the possible IASIOs managed by the Alarm system.
 
 The table to store IASIOs with their JSON string representation is:
