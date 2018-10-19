@@ -170,7 +170,7 @@ The identifier needs to be extracted from the `IASValue` and the event_time is t
 We need to compare the number of cells used by the 2 different tables to check if the row will have less the 2 billion cells, using the formula suggested by Jeff Carpenter and Eben Hewitt in _Cassandra the definitive guide_: 
 N<sub>v</sub>=N<sub>r</sub>(N<sub>c</sub>-N<sub>pk</sub>-N<sub>s</sub>)+N<sub>s</sub>
 
-From the figure calculated before, there N<sub>r</sub>-72M IASIOs per hour. N<sub>pk</sub>=2 because in both solutions there are 2 primary keys, `iasio_id` and `date`. N<sub>s</sub>=0 because there are no static columns. With this numbers we can get the size of the partion in the 2 cases:
+From the figure calculated before, there are N<sub>r</sub>=72M IASIOs per hour. N<sub>pk</sub>=2 because in both solutions there are 2 primary keys, `iasio_id` and `date`. N<sub>s</sub>=0 because there are no static columns. With this numbers we can get the size of the partition in the 2 cases:
 * table with JSON string: N<sub>v</sub>=72M*(4-2-0)+0=72M*2=144M
 * table with all the fields of the IASIO: N<sub>v</sub>=72M*(19-2-0)+0=1224M
 
@@ -178,7 +178,7 @@ Both are below the 2 billion limit of Cassandra. The former solution requires co
 For this reason we prefer to adopt the latter solution. Converting from one version to another is an easy task in cassandra.
 
 In the same book there is a complex formula to estimate the disk space from which we got these figures
-* table with JSON string: ~116Gb
-* table with all the fields of the IASIO: ~95Gb
+* table with JSON string: ~116Gb/hour
+* table with all the fields of the IASIO: ~95Gb/hour
 
 The explanation is mostly due by the fact the data types like timestamps require only 64 bytes and the length of text fields is mush less than the length of the entire JSON file. In the latter case, the JSON is reconstructed by JSON feature of cassandra.
