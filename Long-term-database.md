@@ -82,6 +82,7 @@ In production we foresee the following queries
 * get all the IASIOs produced in a given time interval
 * get all the records of a IASIO with a given identifier
 * get all the records of a IASIO with a given identifier in a given time interval
+* get the activation state of an alarm at a given point in time (alarm status)
 * get all the alarms that were active at a given point in time (snapshot)
 
 where the time interval is the production time of the IASIOs and not the insertion time of the record in the LTDB.
