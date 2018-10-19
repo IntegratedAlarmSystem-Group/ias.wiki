@@ -60,6 +60,20 @@ Cluster: IAS-LTDB cluster
 Partitioner: Murmur3Partitioner
 ```
 
+## Keyspace
+
+IAS stuff goes in the "IntegratedAlarmSystem" keyspace:
+```
+cqlsh> CREATE KEYSPACE IntegratedAlarmSystem WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
+cqlsh> DESCRIBE KEYSPACE IntegratedAlarmSystem
+
+CREATE KEYSPACE integratedalarmsystem WITH replication = {'class': 'SimpleStrategy', 'replication_factor': '1'}  AND durable_writes = true;
+cqlsh> USE integratedalarmsystem;
+cqlsh:integratedalarmsystem>
+```
+
+At the present there is only one node: `SimpleReplication` with a factor of 1 would suffice. You might want to customize the replication for different cassandra topologies.
+
 ## Queries
 
 Cassandra will contain all the IASIOs (i.e. `IASValue`s) published in the core topic. It is a time series as the producers, DASUs and plugins, pushed timestamped records in the Kafka core topic on change and periodically.
@@ -85,10 +99,11 @@ From the requirements, the number of alarms and synthetic parameters is 60K. The
 The length of the JSON string published in the kafka core topic depends on several factors that change at run time and might also depend on the deployment, in particular the user defined properties and the full running Id of the dependents are difficult to estimate. It is also difficult to know the length of the value in the case of IASIO of type string: the association of antennas to pads is a IASIO of type string with a length of 640 chars however, being provided by a plugin it is not the worst case (the length of the JSON representation of this IASIO is about 1140 bytes).
 The longest JSON string representing a IASIO that we have been able to get from the core topic is about 1170 bytes so for the sake of this discussion and to have a reasonable margin, we consider that the length of the JSON strings is 1500 bytes. 
 
-To store in the LTDB a record with the JSON string we can estimate to 1500 bytes for the JSON string itself, plus the timestamp (64 bits signed integer), plus the ID of the IASIO plus another timestamp for the TTL (64 bits). Being generous with the length of the ID, we can estimate that cassandra needs 1600 bytes for each record if we save the whole JSON string plublished in the core topic.
+To store in the LTDB a record with the JSON string we can estimate to 1500 bytes for the JSON string itself, plus the timestamp (64 bits signed integer), plus the ID of the IASIO plus another timestamp for the TTL (64 bits). Being generous with the length of the ID, we can estimate that cassandra needs 1600 bytes for each record if we save the whole JSON string published in the core topic.
 
 The length of a record mapping each property of the IASIO in a column of the database is much shorter because JSON contains the name of each property, dates are saved as 64 bits integers, enumerated like reliability, mode and type require only one byte. We can estimate the length of the worst case from the 1600 bytes calculated before and subtracting the overhead we just mentioned. A reasonable estimation for this case is 1000 bytes.
 
 Cassandra 3 has a limit of 2 billion column per row i.e. 2 billion cells per partition.
 
 IASIOs are pushed in the BSDB on change and  periodically as defined in the refresh rate property of the IAS in the CDB. Actually the refresh rate is 3 seconds that means that at lease each IASIO is pushed in the BSDB 20 times per minute i.e. 1200 times per hour, 28.800 times per day, 864K times per month (aprox) and 10.5 million times per year that is much less then the maximum allowed number of cells allowed by Cassandra.
+
