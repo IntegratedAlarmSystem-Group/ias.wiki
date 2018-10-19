@@ -178,5 +178,5 @@ Both are below the 2 billion limit of Cassandra. The former solution requires co
 For this reason we prefer to adopt the latter solution. Converting from one version to another is an easy task in cassandra.
 
 In the same book there is a complex formula to estimate the disk space from which we got these figures
-* table with JSON string: 
+* table with JSON string: ~116Gb
 * table with all the fields of the IASIO: 
