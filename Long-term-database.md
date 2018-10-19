@@ -106,7 +106,7 @@ The length of a record mapping each property of the IASIO in a column of the dat
 
 Cassandra 3 has a limit of 2 billion column per row i.e. 2 billion cells per partition.
 
-IASIOs are pushed in the BSDB on change and  periodically as defined in the refresh rate property of the IAS in the CDB. Actually the refresh rate is 3 seconds that means that at lease each IASIO is pushed in the BSDB 20 times per minute i.e. 1200 times per hour, 28.800 times per day, 864K times per month (aprox) and 10.5 million times per year that is much less then the maximum allowed number of cells allowed by Cassandra.
+IASIOs are pushed in the BSDB on change and  periodically as defined in the refresh rate property of the IAS in the CDB. Actually the refresh rate is 3 seconds that means that at least each IASIO is pushed in the BSDB 20 times per minute i.e. 1200 times per hour, 28.800 times per day, 864K times per month (aprox) and 10.5 million times per year that is much less then the maximum allowed number of cells allowed by Cassandra. According to the requirements such figures must be multiplied by 60K, all the possible IASIOs managed by the Alarm system.
 
 The table to store IASIOs with their JSON string representation is:
 ```
