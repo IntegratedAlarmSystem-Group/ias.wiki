@@ -168,4 +168,4 @@ cqlsh:integratedalarmsystem> SELECT * FROM iasio_by_day;
 The identifier needs to be extracted from the `IASValue` and the event_time is the production time from DASU or plugin. The value is the JSON string read from the BSDB.
 
 We need to compare the number of cells used by the 2 different tables to check if the row will have less the 2 billion cells, using the formula suggested by Jeff Carpenter and Eneb Hewitt in _Cassandra the deinitive guide_: 
-`Nv=(Nr(Nc -Npk-Ns)+N<sub>s</sub>`
+Nv=(Nr(Nc -Npk-Ns)+N<sub>s</sub>
