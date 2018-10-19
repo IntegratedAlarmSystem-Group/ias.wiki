@@ -170,15 +170,17 @@ The identifier needs to be extracted from the `IASValue` and the event_time is t
 We need to compare the number of cells used by the 2 different tables to check if the row will have less the 2 billion cells, using the formula suggested by Jeff Carpenter and Eben Hewitt in _Cassandra the definitive guide_: 
 N<sub>v</sub>=N<sub>r</sub>(N<sub>c</sub>-N<sub>pk</sub>-N<sub>s</sub>)+N<sub>s</sub>
 
-From the figure calculated before, there are N<sub>r</sub>=72M IASIOs per hour. N<sub>pk</sub>=2 because in both solutions there are 2 primary keys, `iasio_id` and `date`. N<sub>s</sub>=0 because there are no static columns. With this numbers we can get the size of the partition in the 2 cases:
+From the figure calculated before, there are N<sub>r</sub>=72M IASIOs per hour. This number came assuming that each monitor point is refreshed every 3 seconds but without considering that a monitor point is sent also when its value changes. It is difficult to estimate how often monitor points changes in operations because some of them depends on sensors and can change very often. Usually the plugins refresh the value at a given rate that depends on the specification of the device. 
+
+N<sub>pk</sub>=2 because in both solutions there are 2 primary keys, `iasio_id` and `date`. N<sub>s</sub>=0 because there are no static columns. With this numbers we can get the size of the partition in the 2 cases:
 * table with JSON string: N<sub>v</sub>=72M*(4-2-0)+0=72M*2=144M
 * table with all the fields of the IASIO: N<sub>v</sub>=72M*(19-2-0)+0=1224M
 
-Both are below the 2 billion limit of Cassandra. The former solution requires considerably less values of the latter. Both allows to get the JSON string of the IASIO but the latter allows to get all the fields of a IASIO by a simple query.
-For this reason we prefer to adopt the latter solution. Converting from one version to another is an easy task in cassandra.
+Both are below the 2 billion limit of Cassandra but grouping by hour is probably risky because in our calculation we did not consider the publications of values on change that partially sums up to the standard refresh rate. The former solution requires considerably less values of the latter. Both allows to get the JSON string of the IASIO but the latter allows to get all the fields of a IASIO by a simple query.
+For this reason we prefer to adopt the latter solution but grouping the values per minute to stay in the safe side untile we can evaluate in operation the impact of updates of monitor points when their value changes. 
 
 In the same book there is a complex formula to estimate the disk space from which we got these figures
 * table with JSON string: ~116Gb/hour
 * table with all the fields of the IASIO: ~95Gb/hour
 
-The explanation is mostly due by the fact the data types like timestamps require only 64 bytes and the length of text fields is mush less than the length of the entire JSON file. In the latter case, the JSON is reconstructed by JSON feature of cassandra.
+The explanation is mostly due to the fact the data types like timestamps require only 64 bytes and the length of text fields is mush less than the length of the entire JSON file. In the latter case, the JSON is reconstructed by JSON feature of cassandra.
