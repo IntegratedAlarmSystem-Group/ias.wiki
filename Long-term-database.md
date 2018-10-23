@@ -265,6 +265,3 @@ The query to get the last values of all the IASIOs at a given point in time is
 select iasio_id,event_time from iasio_by_time  where event_time<='2018-10-23 11:18:07' per partition limit 1 allow filtering;
 ```
 
-## Java driver
-
-Download the proper version of the [java driver](https://docs.datastax.com/en/developer/java-driver/)
