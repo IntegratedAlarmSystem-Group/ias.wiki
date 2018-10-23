@@ -184,3 +184,60 @@ In the same book there is a complex formula to estimate the disk space from whic
 * table with all the fields of the IASIO: ~95Gb/hour
 
 The explanation is mostly due to the fact the data types like timestamps require only 64 bytes and the length of text fields is mush less than the length of the entire JSON file. In the latter case, the JSON is reconstructed by JSON feature of cassandra.
+
+### Table definition for IASIOs
+
+```
+CREATE KEYSPACE integratedalarmsystem WITH replication = {'class': 'SimpleStrategy', 'replication_factor': '1'}  AND durable_writes = true;
+
+CREATE TYPE integratedalarmsystem.iasio (
+    fullrunningid text,
+    valuetype text,
+    iasvalidity text,
+    mode text,
+    props map<text, text>,
+    depsfullrunningids set<text>,
+    dasuproductiontstamp timestamp,
+    readfrombsdbtstamp timestamp,
+    senttobsdbtstamp timestamp,
+    convertedproductiontstamp timestamp,
+    receivedfromplugintstamp timestamp,
+    senttoconvertertstamp timestamp,
+    pluginproductiontstamp timestamp,
+    readfrommonsyststamp timestamp,
+    value text
+);
+
+CREATE TABLE integratedalarmsystem.iasio_by_day (
+    iasio_id text,
+    date text,
+    event_time timestamp,
+    value frozen<iasio>,
+    PRIMARY KEY ((iasio_id, date), event_time)
+) WITH CLUSTERING ORDER BY (event_time DESC)
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy', 'max_threshold': '32', 'min_threshold': '4'}
+    AND compression = {'chunk_length_in_kb': '64', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND crc_check_chance = 1.0
+    AND dclocal_read_repair_chance = 0.1
+    AND default_time_to_live = 0
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair_chance = 0.0
+    AND speculative_retry = '99PERCENTILE';
+```
+
+### Q1: : get all the IASIOs produced in a given time interval
+
+```
+select * from iasio_by_day where event_time >= '2018-10-19 11:18:01' and event_time <= '2018-10-19 11:18:02' allow filtering;
+```
+
+### Q2: get all the records of a IASIO with a given identifier
+### Q3: get all the records of a IASIO with a given identifier in a given time interval
+### Q4: get the activation state of an alarm at a given point in time (alarm status)
+### Q5: get all the alarms that were active at a given point in time (snapshot)
