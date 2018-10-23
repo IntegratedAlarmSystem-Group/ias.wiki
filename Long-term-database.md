@@ -251,3 +251,16 @@ select * from iasio_by_day where event_time >= '2018-10-19 11:18:01' and event_t
 select * from iasio_by_day where  iasio_id='jsonID3'  and event_time<='2018-10-23 11:18:07' limit 1 allow filtering;
 ```
 ### Q5: get all the alarms that were active at a given point in time (snapshot)
+
+For supporting this last query, we need to introduce a materialized view:
+```
+create materialized view iasio_by_time 
+as select iasio_id, event_time, value 
+from iasio_by_day where iasio_id is not null and event_time is not null and date is not null 
+primary key ((iasio_id), date, event_time) WITH CLUSTERING ORDER BY (date DESC, event_time DESC);
+```
+
+The query to get the last values of all the IASIOs at a given point in time is 
+```
+select iasio_id,event_time from iasio_by_time  where event_time<='2018-10-23 11:18:07' per partition limit 1 allow filtering;
+```
