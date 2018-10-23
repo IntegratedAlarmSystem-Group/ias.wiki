@@ -1,12 +1,12 @@
-# Long Term DataBase (LTDB) and the LTDBFeeder
-`LtdbFeeder` is the process in charge of saving IAS values in the LTDB; internally it uses the [[IasValueProcessor]]. 
+# Long Term DataBase (LTDB) and the DatabaseFeeder
+`DatabaseFeeder` is the process in charge of saving IAS values in the LTDB; internally it uses the [[IasValueProcessor]]. 
 
-It saves all the values published in the core topic into Cassandra. Feeding the IAS with values read from Cassandra would allow to re-play real situation and can be a useful tool for debugging (not yet implemented).
+It saves all the values published in the core topic of the BSDB into Cassandra. Feeding the IAS with values read from Cassandra would allow to re-play real situation and can be a useful tool for debugging (not yet implemented).
 
-The feeder saves all the IAS Values without any computation. The normal functioning is to save everything on the database but it is possible to configure the feeder to save values on change only. However for the architecture of the IAS this modality is highly discouraged especially before the system is fully operational and very well debugged. For example using the on-change mode would not allow to detect if a plugin or a converter went offline just because the values produced by them have not been saved in the database.
-Also note that the `LtdbFeeder` does not persist data in this implementation. When the on-change mode is active, the process keeps in memory the last value of all the IAS values it has read from the core topic. For this reason, the feeder must be run with high memory when the on change is active to minimize the risk of out of memory at run time.
+The feeder saves all the `IASValues` without any computation. The normal functioning is to save everything on the database but it is possible to configure the feeder to save values on change only. However for the architecture of the IAS this modality is highly discouraged especially before the system is fully operational and very well debugged. For example using the on-change mode would not allow to detect if a plugin or a converter went offline just because the values produced by them have not been saved in the database.
+Also note that the `DatabaseFeeder` does not persist data in this implementation: when the on-change mode is active, the process keeps in memory the last values of all the IAS values it has read from the core topic. For this reason, the feeder must be run with high memory when the on change is active to minimize the risk of out of memory at run time.
 
-The feeder associate a time to live (TTL) to each record stored in the database: the database takes care of removing records older than the associated TTL in hours. A value of 0 disables the TTL and records will never be removed from the database.
+The feeder optionally associates a time to live (TTL) to each record stored in the database: the database takes care of removing records older than the associated TTL in hours. A value of 0 disables the TTL and records will never be removed from the database.
 
 The process accepts the java properties of the [[IasValueProcessor]] plus the followings:
 
