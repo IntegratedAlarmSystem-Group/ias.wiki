@@ -247,4 +247,7 @@ select * from iasio_by_day where iasio_id='jsonID'  allow filtering;
 select * from iasio_by_day where event_time >= '2018-10-19 11:18:01' and event_time <= '2018-10-19 11:18:02' and iasio_id='jsonID' allow filtering;
 ```
 ### Q4: get the activation state of an alarm at a given point in time (alarm status)
+```
+select * from iasio_by_day where  iasio_id='jsonID3'  and event_time<='2018-10-23 11:18:07' limit 1 allow filtering;
+```
 ### Q5: get all the alarms that were active at a given point in time (snapshot)
