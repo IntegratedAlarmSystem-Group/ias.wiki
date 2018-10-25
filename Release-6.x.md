@@ -18,7 +18,7 @@ This release will be completed **24 Oct. 2018**.
 * Support OperationalMode MALFUNCTIONING: [#48](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/48)
 * Support relation between antennas and pads [#46](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/46)
 * Replace sqlite CDB by json CDB: [#45](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/45)
-* Clean Core ID for templated alarms: [#15](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/15)
+* Clean Core ID for templated alarms: [#50](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/50)
 * Initialize Alarms based on Panels AlarmConfix and Iasios that are output of Supervisors: [#51](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/51)[#52](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/52)
 * Support sound property of IASIOS [#53](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/53)
 * Forbid Shelving alarms if their iasios have canShelve set to false [#54](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/54)
