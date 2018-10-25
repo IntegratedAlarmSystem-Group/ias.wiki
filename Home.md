@@ -42,7 +42,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 
 ### Minutes of meetings
 #### 2018
-* [Meeting 24 Oct 2018](Meeting-24-Oct-2018)
+* [Meeting 25 Oct 2018](Meeting-25-Oct-2018)
 * [Meeting 17 Oct 2018](Meeting-17-Oct-2018)
 * [Meeting 10 Oct 2018](Meeting-10-Oct-2018)
 * [Meeting 03 Oct 2018](Meeting-03-Oct-2018)
