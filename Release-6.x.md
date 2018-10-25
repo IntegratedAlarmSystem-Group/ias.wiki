@@ -40,7 +40,7 @@ This release will be completed **24 Oct. 2018**.
 * Trigger sounds on alarms arrival [#18](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/18)
 * Reevaluated (unchanged) badges colors [#83](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/83)
 * Add filter toggles to the Table [#11](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/11)
-* Fix table sorting issues [#76](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/76)
+* Fix table sorting issues [#58](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/58)
 * Forbid Shelving alarms if their iasios have canShelve set to false [#88](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/88)
 
 ## Plugins and transfer functions
