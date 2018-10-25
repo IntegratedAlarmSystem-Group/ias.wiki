@@ -14,11 +14,17 @@ This release will be completed **24 Oct. 2018**.
   * Kafka producers to use only one client.id between several producers [#110](https://github.com/IntegratedAlarmSystem-Group/ias/issues/110)
   * Ensure the topolgy of the IAS is a-cyclic  (cdb checker) [#70](https://github.com/IntegratedAlarmSystem-Group/ias/issues/70)
 
-## Web server and Display
+## Webserver and Display
 * Table performance improvements
 * Update overview according to last mockups
-* [Display improvements post release 5](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/8?closed=1)
-* [Web Server improvements post release 5](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/6?closed=1)
+* Replace sqlite CDb by json CDB
+* Initialize Alarms based on AlarmConfig and CDB IASIOS
+* Support relation between antennas and pads
+
+## Webserver:
+* 
+
+
 
 ## Plugins and transfer functions
 
@@ -26,6 +32,6 @@ This release will be completed **24 Oct. 2018**.
 
 ## Follow up the milestones:
 * Core: [release 6](https://github.com/IntegratedAlarmSystem-Group/ias/milestone/5)
-* Display: [release 5 part 1](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/5), [release 5 part 2](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/6), [release 5 part 3](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/7)
-* Webserver: [release 5](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/5)
+* Display: [release 6](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/9)
+* Webserver: [release 6](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/7)
 * Integration Tools: 
