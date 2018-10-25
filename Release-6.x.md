@@ -14,13 +14,6 @@ This release will be completed **24 Oct. 2018**.
   * Kafka producers to use only one client.id between several producers [#110](https://github.com/IntegratedAlarmSystem-Group/ias/issues/110)
   * Ensure the topolgy of the IAS is a-cyclic  (cdb checker) [#70](https://github.com/IntegratedAlarmSystem-Group/ias/issues/70)
 
-## Webserver and Display
-* Table performance improvements
-* Update overview according to last mockups
-* Replace sqlite CDb by json CDB
-* Initialize Alarms based on AlarmConfig and CDB IASIOS
-* Support relation between antennas and pads
-
 ## Webserver:
 * Support OperationalMode MALFUNCTIONING: [#48](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/48)
 * Support relation between antennas and pads [#46](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/46)
@@ -30,6 +23,18 @@ This release will be completed **24 Oct. 2018**.
 * Support sound property of IASIOS [#53](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/53)
 * Forbid Shelving alarms if their iasios have canShelve set to false [#54](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/54)
 
+## Display:
+* Support OperationalMode MALFUNCTIONING: [#73](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/73)
+* Add markers for the AOS to the maps [#82](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/82)
+* Reorganization of antennas sidebar [#81](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/81)
+* Refactorization to manage the ack and shelve routing actions in the routing service [#80](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/80)
+* Fix navigation issues between Shelve/Unshelve of the same alarm: [#70](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/70)
+* Highlight errors in Ack and Shelve requests [#71](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/71)
+* Show only non-acknowledged alarms in Ack Tree [#77](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/77)
+* Use app theme to define markers colors in maps [#79](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/79)
+* Make Alarm Component support text and/or icons [#78](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/78)
+* Show shelving time and timeout of a shelved alarm [#76](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/76)
+* Update bootstrap to fix security vulnerability [#72](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/72)
 
 ## Plugins and transfer functions
 
