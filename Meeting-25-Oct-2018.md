@@ -15,12 +15,15 @@
   - No
 * Reaction time from JAO seems to be very slow: no reply to emails, no code merged in the alma repo, no progress with Jenkins... This could easily become an issue later.
   - I do not agree with this assesment, and I will do appreciate that you bring this kind of complains to me first. -- ArturoHoffstadt
-* There will be a meeting between myself, Emilio and Bernard to double check the requirements before going officially to the acceptance.
+* Meeting between myself, Emilio and Bernard this morning to double check the requirements before going officially to the acceptance.
+* OSF duty trip: Sebastian and Jazmine 9-13/11; Ale 9-18/11; weather, ACS and online alarms takes priority; after that stability and performances; training to operators and developers
 
 # Ale´s worklog
 * Started the implementation of the [LTDB](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Long-term-database). Disk space requirements estimated as well. Will install the server in ias-server02
 * Handover documentation.
 * Taking utility module monitor points from redis does not seem too complicated but I suspect that the system at the OSF is not working. 
+* Able to get values from the dashboard. But how reliable is that?
+* LTDB: defined tables for IASIOs in Cassandra; writing a kafka connector. Writing in the LTDB i spending still
 
 # Inria Chile's worklog
 * Added sounds [#18](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/18)
