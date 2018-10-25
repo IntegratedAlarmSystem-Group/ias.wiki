@@ -14,6 +14,7 @@
 * Did you have time to check the getting of alarms for the power with `modubus`?
   - No
 * Reaction time from JAO seems to be very slow: no reply to emails, no code merged in the alma repo, no progress with Jenkins... This could easily become an issue later.
+  - I do not agree with this assesment, and I will do appreciate that you bring this kind of complains to me first. -- ArturoHoffstadt
 * There will be a meeting between myself, Emilio and Bernard to double check the requirements before going officially to the acceptance.
 
 # Ale´s worklog
