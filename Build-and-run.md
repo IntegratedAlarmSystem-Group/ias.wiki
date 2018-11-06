@@ -115,3 +115,13 @@ To check if the IAS components are running and producing monitor points and alar
 * `iasDumpKafkaTopic` allows to check what is pushed in the BSDB topics by plugins, Converters and DASUs, heartbeats.
 * `iasValueDumper` dumps the monitor points and alarms pushed in the core topic in a more human readable way than a JSON string
 
+## Stopping the IAS
+
+The IAS is designed in such a way that each part can be stopped and restarted independently. 
+Stopping a Supervisor will kill all the DASUs and ASCEs deployed into it and the alarms they produce will be marked invalid in the panels. If the Supervisor is started again, it will restart all the DASUs and ASCEs and after few moments all the alarms they produce will appear valid in the panels.
+
+To stop the IAS you need to kill the Supervisors, converters and optional components or their docker containers. IAS core components catch the kill signal and free the allocated resources before termination.
+
+Plugins must also be killed or their containers terminated.
+
+Stopping kafka is not mandatory but restarting ensures that it releases all the resources and free disk space.
