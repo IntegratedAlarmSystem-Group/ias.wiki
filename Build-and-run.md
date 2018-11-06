@@ -137,7 +137,7 @@ Note that the configuration of plugins is not part of the CDB: no need to restar
 
 As a rule of thumb: if ensure restart!
 
-# Change of transfer function
+## Change of transfer function
 
-Changing the code of a TF or its configuration in the CDB is effective only after restarting the ASCE that executes it.
-Changing the TF means a change of the java/scala class to load, the source code, the properties passed to the ASCE. Needless to say that changing the source requires a build.
+Changing the code of a TF or its configuration in the CDB is effective only after restarting the Supervisor where is deployed the ASCE that executes the transfer function. Also notes that the same TF can be run by several ASCEs.
+Changing the TF means: a change of the java/scala class to load, the source code, the properties passed to the ASCE. Needless to say that changing the source requires a build.
