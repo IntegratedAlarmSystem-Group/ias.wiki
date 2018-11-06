@@ -80,6 +80,13 @@ echo "Done"
 echo
 ```
 
+The BSDB is composed of several kafka queues and having kafka (and zookeeper) running is a prerequisite: Kafka server must be started before running any other tool of the IAS.
+
+There is no need to shutdown kafka after shutting down IAS components like converters and Supervisors: kafka is daemon service always running and ready to support communications of the core.
+Avalid reason to restart the service is to clean the content of the folders in `/opt` but keep in mind that kafka already automatically removes data older than one hour.
+
+All the monitor points and alarms as well as the heartbeats are pushed in the BSDB as human readable JSON strings to ease debugging.
+
 ## How to run the tests
 
 Each IAS module has (or should have) tests associated with it. Unit tests are in the `src/test` folder of the module and they serve to check the correctness of the code and as examples so we kindly suggest you to look at the tests to see how the code in the `src/main` folder is supposed to work and be used.
