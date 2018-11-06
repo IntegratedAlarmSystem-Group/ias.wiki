@@ -64,7 +64,7 @@ The only customization for zookeeper is about the folder the save data:
 dataDir=/opt/zookeeperdata
 ```
 
-We install the servers from tar files into `/opt`. To start the servers (and clean the environment to avoid left-over) run this bash script:
+We install the servers from tar files into `/opt`. To start the servers (and clean the environment to avoid left-over) run this bash script (`zookeeper.properties` and `server.properties`are thoss in `Tools/config` after renaming and copying in the folders in `/opt`):
 ```
 echo "Cleaning folders..."
 rm -rf /opt/kafkadata/* /opt/zookeeperdata/*
