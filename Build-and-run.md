@@ -115,7 +115,7 @@ To check if the IAS components are running and producing monitor points and alar
 * `iasDumpKafkaTopic` allows to check what is pushed in the BSDB topics by plugins, Converters and DASUs, heartbeats.
 * `iasValueDumper` dumps the monitor points and alarms pushed in the core topic in a more human readable way than a JSON string
 
-## Stopping the IAS
+## Stop the IAS
 
 The IAS is designed in such a way that each part can be stopped and restarted independently. 
 Stopping a Supervisor will kill all the DASUs and ASCEs deployed into it and the alarms they produce will be marked invalid in the panels. If the Supervisor is started again, it will restart all the DASUs and ASCEs and after few moments all the alarms they produce will appear valid in the panels.
@@ -125,3 +125,19 @@ To stop the IAS you need to kill the Supervisors, converters and optional compon
 Plugins must also be killed or their containers terminated.
 
 Stopping kafka is not mandatory but restarting ensures that it releases all the resources and free disk space.
+
+## Change of CDB configuration
+
+IAS components read the configuration only once at boot: changing the CDB require to restart all affected core components.
+* Converter: need to be restarted if the definition of a IASIO has been changed in the CDB.
+* Supervisor: need to be restarted if the change in the configuration affects the inputs of the DASUs/ASCEs or the output they produce; changes in the properties or the class of the TF executed by ASCEs needs a restarting of the Supervisor as well
+* restarting optional tools depends on what they do and we cannot give a rule here. However, the IAS is designed so that each part can be shut down and restarted independently without affecting the others. 
+
+Note that the configuration of plugins is not part of the CDB: no need to restart the plugins after changing the CDB.
+
+As a rule of thumb: if ensure restart!
+
+# Change of transfer function
+
+Changing the code of a TF or its configuration in the CDB is effective only after restarting the ASCE that executes it.
+Changing the TF means a change of the java/scala class to load, the source code, the properties passed to the ASCE. Needless to say that changing the source requires a build.
