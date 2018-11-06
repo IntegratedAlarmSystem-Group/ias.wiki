@@ -59,12 +59,14 @@ offsets.retention.check.interval.ms=60000
 offsets.retention.minutes=5
 ```
 
-The only customization for zookeeper is about the folder the save data:
+The only customization for zookeeper is about the folder the save data into:
 ```
 dataDir=/opt/zookeeperdata
 ```
 
-We install the servers from tar files into `/opt`. To start the servers (and clean the environment to avoid left-over) run this bash script (`zookeeper.properties` and `server.properties`are thoss in `Tools/config` after renaming and copying in the folders in `/opt`):
+For performance reasons, `/opt/zookeeperdata` and `/opt/kafkadata` must be in a high speed, low latency hard disk installed in the server. Remotely mounted folders must not be used. The biggest amount of RAM in the server the better as kafka largely uses available RAM to improve performances.
+
+We install the servers from tar files into `/opt`. To start the servers (and clean the environment to avoid left-over) run this bash script (`zookeeper.properties` and `server.properties`are those in `Tools/config` after renaming and copying in the proper folders in `/opt`):
 ```
 echo "Cleaning folders..."
 rm -rf /opt/kafkadata/* /opt/zookeeperdata/*
