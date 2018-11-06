@@ -109,8 +109,9 @@ Prerequisite to run the IAS:
 * Properly configure the CDB with the Supervisors, DASUs and ASCEs to deploy
 * start the converter (omit `-jcdb path` if using the RDB implementation of the CDB): `iasConverter ConverterID -jcdb /usr/src/cdb/ -Dorg.eso.ias.converter.kafka.servers=${KAFKA_SERVER}:9092`
 * start the Supervisor (omit `-jcdb path` if using the RDB implementation of the CDB): `iasSupervisor SupervisoID -jcdb /usr/src/cdb/ -Dorg.eso.ias.kafka.brokers=${KAFKA_SERVER}:9092`
+* start optional core components like the web server sender (mandatory to have alarms displayed in the browser), the email sender, the LTDB feeder 
 
-To check if the IAS components are running and producing monitor points and alarms you must check what is opushed in the BSDB:
+To check if the IAS components are running and producing monitor points and alarms you must check what is pushed in the BSDB:
 * `iasDumpKafkaTopic` allows to check what is pushed in the BSDB topics by plugins, Converters and DASUs, heartbeats.
 * `iasValueDumper` dumps the monitor points and alarms pushed in the core topic in a more human readable way than a JSON string
 
