@@ -60,6 +60,8 @@ Cluster: IAS-LTDB cluster
 Partitioner: Murmur3Partitioner
 ```
 
+Cassandra writes logs in  `/var/log/cassandra/`
+
 ## Keyspace
 
 IAS stuff goes in the "IntegratedAlarmSystem" keyspace:
