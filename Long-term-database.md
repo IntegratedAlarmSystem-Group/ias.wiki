@@ -41,6 +41,11 @@ You need to accept the key.
 Cassandra configuration is installed in `/etc/cassandra/conf` that points to ` /etc/alternatives/cassandra`.
 We customized `cassandra.yaml` as follows:
 * cluster_name='IAS-LTDB cluster'
+* seeds: "192.168.139.131"
+* listen_address: 192.168.139.131
+* rpc_address: 192.168.139.131
+
+where 192.168.139.131 is the IP of the cassandra server.
 
 Finally start the server and ensure it is starts at boot:
 ```
