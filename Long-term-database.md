@@ -46,7 +46,7 @@ where:
 * bootstrap.servers: kafka brokers
 * type.name: the name of the type
 * value.converter: the converter to get the value of a record (IAS values are strings)
-key.converter: : the converter to get the key of a record (IAS keys are strings)
+* key.converter: the converter to get the key of a record (IAS keys are strings)
 * log.level: log level
 * offset.flush.interval.ms: time interval to flush in milliseconds
 
