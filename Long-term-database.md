@@ -8,11 +8,10 @@ The kafka connector saves all the `IASValues` without any further computation. I
 
 Configuration parameters are passd to the kafka connector in 2 property files, `connector.properties` and `standalone.properties`.
 
-This is an example of `connector.properties`
+This is an example of `connector.properties`:
 ```
 name=LTDB-Cassandra-Connector
 connector.class=org.eso.ias.sink.ltdb.LtdbKafkaConnector
-plugin.path=/home/ialarms/IasRoot
 tasks.max=1
 cassandra.contact.points=192.168.139.131
 cassandra.keyspace=IntegratedAlarmSystem
@@ -23,13 +22,36 @@ task.stats.time.interval=10
 where
 * name: the name of the connector
 * connector.class: the name of the class implementing the kafka connector
-* plugin.path: the folder that contains connector classes (it points to the parent actually)
 * tasks.max: the max number of tasks to consumes items
 * cassandra.contact.points: the address of cassandra nodes to contact
 * cassandra.keyspace: cassandra keyspace to use for storing IASIOs
 * cassandra.ttl: time to leave (TTL) in hours; if <=0 TTL is disabled
 * topics: the topics to consume values
 * task.stats.time.interval: the time interval to log statistics in minutes; if <=0 no statics are logged
+
+This is an example of `standalone.properties`:
+```
+offset.storage.file.filename=/tmp/LtdbStorageFile
+plugin.path=/home/ialarms/IasRoot
+bootstrap.servers=localhost:9092
+type.name=kafka-connect
+value.converter=org.apache.kafka.connect.storage.StringConverter
+key.converter=org.apache.kafka.connect.storage.StringConverter
+log.level=DEBUG
+offset.flush.interval.ms=15000
+```
+where:
+* offset.storage.file.filename: storage file name
+* plugin.path: the folder that contains connector classes (it points to the parent actually)
+* bootstrap.servers: kafka brokers
+* type.name: the name of the type
+* value.converter: the converter to get the value of a record (IAS values are strings)
+key.converter: : the converter to get the key of a record (IAS keys are strings)
+* log.level: log level
+* offset.flush.interval.ms: time interval to flush in milliseconds
+
+The LTDB kafka connector saves in a buffer all the records consumed from the BSDB. A thread concurrently pulls record out of the buffer and stores them in the LTDB. When the flush is invoked all the remaining records in the buffer are stored in the LTDB.
+Note that kafka expects that the `put` and `flush` methods completed in a definite time interval (5 seconds by default) otherwise the connector is marked as malfunctioning. In the actual implementation. This is not a problem for the `put` method that vas the IOASIOs in the buffer; it can be a problem for the `flush` for this reason the execution time of the `flush` is monitored and logged by the statistics.
 
 # Installation and setup of Cassandra
 
