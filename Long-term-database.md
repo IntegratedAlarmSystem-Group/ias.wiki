@@ -102,7 +102,7 @@ Cluster: IAS-LTDB cluster
 Partitioner: Murmur3Partitioner
 ```
 
-Cassandra writes logs in  `/var/log/cassandra/`
+Cassandra writes logs in  `/var/log/cassandra/` and stores data in the folder pointed by the `data_file_directories` property of the `cassandra.yaml` configuration file (`/var/lib/cassandra/data` by default).
 
 ## Keyspace
 
