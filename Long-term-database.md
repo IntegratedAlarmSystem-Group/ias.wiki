@@ -1,20 +1,35 @@
-# Long Term DataBase (LTDB) and the LtdbFeeder
-`LtdbFeeder` is the process in charge of saving IAS values in the LTDB; internally it uses the [[IasValueProcessor]]. 
+# Kafka connector to store IASValues in the Long Term DataBase (LTDB)
+`LtdbKafkaConnector` is a kafka connector in charge of saving IAS values in the LTDB. In this version it is supposed to run as standalone but can be extended to run distributed. It is composed of only one task that consumes all the IASIOs from the core topic.
+There is no reason to process monitor points in the plugin topic because they are converted in IASValues and put in the core topic.Extending the `LtdbKafkaConnector` to process also monitor points from the plugin topic should be straightforward.
 
-It saves all the values published in the core topic of the BSDB into Cassandra. Feeding the IAS with values read from Cassandra would allow to re-play real situation and can be a useful tool for debugging (not yet implemented).
+It saves all the values published in the core topic of the BSDB into Cassandra. Feeding the IAS with values read from Cassandra would allow to re-play real situation and can be a useful tool for debugging. If needed it can be implemented by a tool that reads IASValues from the LTDB and push them directly in the core topic of the BSDB so that they are processed by the DASUs.
 
-The feeder saves all the `IASValues` without any computation. The normal functioning is to save everything on the database but it is possible to configure the feeder to save values on change only. However for the architecture of the IAS this modality is highly discouraged especially before the system is fully operational and very well debugged. For example using the on-change mode would not allow to detect if a plugin or a converter went offline just because the values produced by them have not been saved in the database.
-Also note that the `LtdbFeeder` does not persist data in this implementation: when the on-change mode is active, the process keeps in memory the last values of all the IAS values it has read from the core topic. For this reason, the feeder must be run with high memory when the on change is active to minimize the risk of out of memory at run time.
+The kafka connector saves all the `IASValues` without any further computation. It is possible to associates a time to live (TTL) to each record stored in the database: cassandra takes care of removing records older than the associated TTL in hours. A value of 0 disables the TTL and records will never be removed from the database. Cassandra marks deleted records (tombstone) but do not effectively remove them; as a consequence the data store does not shrink after a delete. The data store is freed after running the compaction for all the tombstones older than `gc_grace_seconds` set to 10 days by default. Such a long time is to give time for bringing back online failed nodes. To save disk space this configuration parameter must be configured until the LTDB will be moved in the production cassandra servers.
 
-The feeder optionally associates a time to live (TTL) to each record stored in the database: the database takes care of removing records older than the associated TTL in hours. A value of 0 disables the TTL and records will never be removed from the database.
+Configuration parameters are passd to the kafka connector in 2 property files, `connector.properties` and `standalone.properties`.
 
-The process accepts the java properties of the [[IasValueProcessor]] plus the followings:
-
-| Property | Default Value | Type | Meaning |
-| -------- | --------------| ---- | ------- |
-| `org.eso.ias.ltdb.onchange` | False | Boolean | Activate/deactivate the saving on-change |
-| `org.eso.ias.ltdb.ttl` | 24>=0 | Integer | Time to leave, in hours |
-| `org.eso.ias.kafka.brokers` | localhost:9092 | String | kafka brokers |
+This is an example of `connector.properties`
+```
+name=LTDB-Cassandra-Connector
+connector.class=org.eso.ias.sink.ltdb.LtdbKafkaConnector
+plugin.path=/home/ialarms/IasRoot
+tasks.max=1
+cassandra.contact.points=192.168.139.131
+cassandra.keyspace=IntegratedAlarmSystem
+cassandra.ttl=1
+topics=BsdbCoreKTopic
+task.stats.time.interval=10
+```
+where
+* name: the name of the connector
+* connector.class: the name of the class implementing the kafka connector
+* plugin.path: the folder that contains connector classes (it points to the parent actually)
+* tasks.max: the max number of tasks to consumes items
+* cassandra.contact.points: the address of cassandra nodes to contact
+* cassandra.keyspace: cassandra keyspace to use for storing IASIOs
+* cassandra.ttl: time to leave (TTL) in hours; if <=0 TTL is disabled
+* topics: the topics to consume values
+* task.stats.time.interval: the time interval to log statistics in minutes; if <=0 no statics are logged
 
 # Installation and setup of Cassandra
 
