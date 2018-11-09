@@ -12,6 +12,18 @@ CDB configuration allows to
 
 Writing transfer function allows to elaborate the inputs of an ASCE in order to produce the output being it an alarm or synthetic parameter. In a certain way, the transfer functions represent the knowledge base of the alarm system.
 
+# Plugins
+
+The plugin require its proper configuration as described in the [plugin wiki](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Monitored-system-plugins) usually passed as a JSON file to the plugin itself.
+This configuration let the plugin library know which kind of monitor points will be produced, their expected refresh rates, if they must be filtered before being sent and so on.
+If a monitor point produced by the plugin is not configured in JSON file, the library does not know what to do with it and it will never be sent to the BSDB.
+
+The plugin library pushes the monitor point produced by the plugin into the plugin topic of the BSDB waiting to be translated and pushed in the core topic of the BSDB by the Converter. Only at this point a monitor point produced by a plugin will be received by DASUs and ASCEs.
+
+For the translation the converter needs to match the ID of the monitor point sent by the plugin to one of the IASIOs defined in the `IASIO/iasio.json` (or the IASIO table) of the CDB.
+If the ID of the monitor pint does not match with any entry in that file the Converter does not know what to do and that point is discarded.
+
+
 ## ASCE 
 
 The configuration of the ASCEs includes
