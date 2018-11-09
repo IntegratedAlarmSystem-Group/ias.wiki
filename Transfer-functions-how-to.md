@@ -1,11 +1,15 @@
-A proper configuration allows the IAs produce the alarms.
-The configuration does not need changes in the core but might trigger changes in the panels.
+Only a proper configuration allows the IAS to produce alarms.
 
 The configuration is done by setting the the CDB and developing transfer functions.
 
 # CDB configuration
 
-CDB configuration allows to associate inputs to ACSEs, ASCEs to DASUs, DASUs to supervisors and transfer functions to ASCE.
+CDB configuration allows to
+* convert monitor point and alarms produced by plugin into values in the core topic of the BSDB
+* provide inputs to ACSEs
+* associate transfer functions to ASCEs
+* deploy ASCEs into DASUs
+* deploy DASUs into supervisors
 
 ## ASCE 
 
