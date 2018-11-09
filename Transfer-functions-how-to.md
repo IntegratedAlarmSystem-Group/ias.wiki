@@ -1,8 +1,7 @@
 Only a proper configuration allows the IAS to produce alarms.
+The configuration is composed of 2 parts: setting the CDB and developing the transfer functions run by the ASCEs.
 
-The configuration is done by setting the the CDB and developing transfer functions.
-
-# CDB configuration
+This wiki page describe how to write the configuration; it does not contain details of all the fields of the tables of the CDB that you can find in the [CDB wiki](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/ConfigurationDatabase).
 
 CDB configuration allows to
 * convert monitor point and alarms produced by plugin into values in the core topic of the BSDB
@@ -10,6 +9,8 @@ CDB configuration allows to
 * associate transfer functions to ASCEs
 * deploy ASCEs into DASUs
 * deploy DASUs into supervisors
+
+Writing transfer function allows to elaborate the inputs of an ASCE in order to produce the output being it an alarm or synthetic parameter. In a certain way, the transfer functions represent the knowledge base of the alarm system.
 
 ## ASCE 
 
