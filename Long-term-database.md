@@ -53,6 +53,7 @@ where:
 The LTDB kafka connector saves in a buffer all the records consumed from the BSDB. A thread concurrently pulls record out of the buffer and stores them in the LTDB. When the flush is invoked all the remaining records in the buffer are stored in the LTDB.
 Note that kafka expects that the `put` and `flush` methods completed in a definite time interval (5 seconds by default) otherwise the connector is marked as malfunctioning. In the actual implementation. This is not a problem for the `put` method that vas the IOASIOs in the buffer; it can be a problem for the `flush` for this reason the execution time of the `flush` is monitored and logged by the statistics.
 
+`iasLTDBConnector` bash scritpt starts the tool reading the configuration written in the 2 property files we described upon. Those files are installed in the `config` folder.
 # Installation and setup of Cassandra
 
 The LTDB is implemented with the [Cassandra](http://cassandra.apache.org/) version 3.11.x. There are many other alternatives but Cassandra is already used in ALMA for the monitoring system. In this release, Cassandra will be installed in one single dedicated server i.e. a very simple single data center, single rack, single node configuration. You might need to customize the configuration if you want to install in more complex configurations.
