@@ -23,21 +23,36 @@ The plugin library pushes the monitor point produced by the plugin into the plug
 For the translation the converter needs to match the ID of the monitor point sent by the plugin to one of the IASIOs defined in the `IASIO/iasio.json` (or the IASIO table) of the CDB.
 If the ID of the monitor pint does not match with any entry in that file the Converter does not know what to do and that point is discarded.
 
+# Deployment of DASUs
 
+DASUs run into supervisor. The Supervisor reads its configuration from the CDB and gets the IDs of the DASUs to deploy from the `DasuToDeploy` array i.e. to run a DASU, its ID must be present in the configuration of one Supervisor.
+There is no point to deploy the same DASU in more then one Supervisor because the 2 will make the very same computation and produce the same output.
+
+In the same way, it is enough to remove the ID of a DASU from the configuration of the Supervisor to not deploy it.
+
+The deployment of a DASU, in the `DasuToDeploy` is independent of its definition in the CDB that is in the DASU table.
+
+At run time the Supervisor gets the list of IDs of the DASU to deploy and gets their configuration form the DASU table. If the definition of a DASU is not found the Supervisor logs the error and exit (fail fast). The CDB checker helps finding inconsistencies. 
+
+# Configuration of DASUs and ASCEs
+
+The configuration of DASU depends on the configuration of the ASCEs deployed in the DASU itself. The Supervisor checks the configuration before instantiating a DASU and in case of errors logs the event and exits (fail fast).
+ 
 ## ASCE 
 
-The configuration of the ASCEs includes
+The configuration of the ASCEs includes, among the others,
 * the list of inputs expected by the ASCE
 * the output of the ASCE
 * the transfer function to apply to the inputs
 
-Often the list of inputs must match with the inputs required by the transfer function. 
-In case of mismatch the TF throws an exception at build time, initialization or run-time. 
-In any case the core does not run again a TF that failed at a certain point in time.
+The inputs and the output of the ASCE must be defined in the IASIOs. 
+The list of inputs must match with the inputs required by the transfer function. Such a check cannot be done statically before running the ASCE because the transfer function code is unknown at that moment. In case of mismatch the TF throws an exception at build time, initialization or run-time: the core catches the problem and inhibits the execution of the TF.
+This kind of Situation can be identified by reading the logs. In the panel the alarm produced by the ASCE or the output produced by all the DASUs that gets its output will be marked as invalid.
 
-The transfer function to run is composed of the java/scala class name plus the implementation language.
-The implementation language is needed by the ASCE to handled pass the data structure in the proper format. 
-The most performant programming language is scala that use the same data structures of the core that is written in scala.
+The transfer function to run is composed of the class name plus the implementation language.
+The implementation language is needed by the ASCE to pass the data structures (inputs) with the proper format. At the present the scala implementation is more performant because java needs some data type conversion due to the fact that the core that is written in scala.
+The TF must be defined in the transfer function table of the CDB. The reason to have the TFs in a separate table is to allow reusability of TFs. In practice it means that it is possible to have a library of TFs and pick the proper one instead of writing many times the same code.
+For example one of the most common TF is the threshold that activate an alarm if the value of the inputs is greater than a passed threshold: the code to execute is the same while the threshold is passed to the ASCE by means of properties in the CDB.
 
 The configuration of the ASCE accepts a user defined list of properties that will be accessible to the ASCE itself (@see the [ASCE wiki](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Computing-Element-%28ASCE%29)) and to the transfer function.
 Setting java property is the way to reuse general purpose TF like the MinMaxThreashod that set alarms whenever the value in input is lower than the min threshold or greater than the max threshold: the min and max thresholds are passedd by setting the `org.eso.ias.tf.minmaxthreshold.lowOn` and `org.eso.ias.tf.minmaxthreshold.lowOff` java properties.
