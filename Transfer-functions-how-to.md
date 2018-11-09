@@ -64,10 +64,6 @@ The configuration of the DASU tells to each DASUs which ASCEs to instantiate by 
 From the IDs of the ASCEs the DASU builds the topology of the ASCEs: the ASCEs must form a a-cyclic graph: the DASU ensures that there are no cycles in the connections.
 The topology is logged for investigation and shows how the DASU forward the values between the ASCEs until the last one produces the output of the DASU to be pushed in the core topic of the BSDB
 
-## Supervisor
-
-The configuration of the Supervisor assigns DASUs to it.
-
 DASUs are not directly connected: the output of each DASU goes straight to the BSDB.
 If one DASU running in one supervisor needs the output produced by another DASU it will get it from the BSDB even if the two DASUs run in the same supervisor.
 
