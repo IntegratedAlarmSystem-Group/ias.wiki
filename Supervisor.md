@@ -14,10 +14,10 @@ With this trick it is possible to run the DASUs as stand alone processes instead
 The Supervisor itself implements the `OutputPublisher`and `InputSubscriber` interfaces to pass to the constructor of the DASUs. In this way the DASUs publishes the outputs in the Supervisor interface and the Supervisor, in turn, forward them to its publisher i.e. to kafka BSDB. There is almost no computation in the forwarding.
 The Supervisor gets the data from its consumer i.e. from the Kafka BSDB, and forward them to the listeners of the DASUs. The only computation consists in partitioning the received IASIOs to send them only to the DASUs that expect such inputs.
 
-There is essentially nothing omplicate in the implementation of the Supervisor apart of this trick is clear.
+There is essentially nothing complicate in the implementation of the Supervisor apart of this trick is clear.
 
 | Property | Default Value | Type | Meaning |
 | -------- | --------------| ---- | ------- |
 | `ias.supervisor.autosend.time` | 5 | Integer>0 | The time interval (secs) to automatic send the last calculated output |
-| `ias.supervisor.autosend.tolerance` | 1 | Integer>=0 | The tolerance (secs) added to the to automatic send time interval before declaring an input invalid |
+| `ias.supervisor.autosend.validity.threshold` | 15 | Integer>=0 | The threshold (secs) to mark an input invalid |
 
