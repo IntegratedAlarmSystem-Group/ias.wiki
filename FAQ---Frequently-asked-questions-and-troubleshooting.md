@@ -30,7 +30,7 @@ Kafka provides tools for dumping the content what is published in a topic but th
 A nice colored pretty printing of the json strings is given by `jq` (you might need to install this package):
 ```iasDumpKafkaTopic -t topicName|jq```
 
-# what to monitor to know if the IAS is behaving as expected?
+# What to monitor to know if the IAS is behaving as expected?
 The IAS will monitor itself (the last feature to implement at the time of writing this FAQ) and display alarms if something is not working.
 
 * disk space used by kafka depends on the number of monitor points, synthetic parameters and DASUs; it should remain constant because data older than one hour (configurable at kafka level) are automatically deleted by the framework. 
@@ -39,7 +39,7 @@ The IAS will monitor itself (the last feature to implement at the time of writin
 * kafka performances: there are many ways to monitor kafka, this [web page](https://www.datadoghq.com/blog/monitoring-kafka-performance-metrics/) seems a good starting point
 
 
-# disk space used by the LTDB increases?
+# What if the disk space used by the BSDB increases?
 If the components are too slow getting data from the queues than kafka will not remove the data and the disk space increases. To debug this case you should check the statistics written in the logs. 
 
 # What happens if a TF is too slow or fails (exception)?
@@ -48,10 +48,10 @@ Both cases are clearly logged and the alarm displayed in the panel will be marke
 
 To avoid that a misbehaving TF affects all the other DASUs and ASCEs running in the same jvm, we prefer to mark and inhibit it. At the present there is no mechanism implemented to interrupt a misbehaving TF: the counter action is taken only when it terminates.
 
-# does the IAS produce statistics?
+# Does the IAS produce statistics?
 IAS tools logs statistics at customizable time intervals (10 mins by default) with a level of INFO.
 
-# what can be the cause of an alarm being invalid?
+# What can be the cause of an alarm being invalid?
 
 In general aln alarm is invalid if its value has not been refreshed or processed in time (the validity threshold of the IAs configuration in the CDB. An alarm validdity depends also one th evalidity of the monitor pints that are in input to the ASCEs (TFs).
 Some hinths:
@@ -67,15 +67,15 @@ Some hinths:
 If all the alarms are invalid in the browser than it could be that kafka is down (no disk space left for example), the web server sender is not running, no network connection.
 Single point of failure like the webserver sender and the converter can be replicated.
 
-# how to check if there are errors in the CDB?
+# How to check if there are errors in the CDB?
 The `iasCdbChecker`  can be used to test the correctness of the configuration.
 The checker produces a lot of information in the output: you might want to restrict the log level to warning.
 
-# is there a way to push manually a value in a kafka topic?
+# Is there a way to push manually a value in a kafka topic?
 You can use the DummyPlugin or the MultiDummyPlugin for that.
 They offer command line to set the value, operational mode and validity of monitor points
 
-# can teh IAS run in a simulated environment?
+# Can the IAS run in a simulated environment?
 We are deploying with docker containers (see ias-contrib repo), so you could use dockers to deploy in your simulated environment. There are two plugins that simulate the generation of monitor points, the DummyPlugin and the MultiDummyPlugin.
 You can also run the IAS in virtual machines (on top of dockers if you like) to duplicate the production environment. Production plugin could send monitor points to the simulated environment by passing the kafka server of the simulated system instead of the one of the production.
 If you want to check what a plugin produces using a simulated environment you must pass to the plugin the kafka server of the simulated environment and check what the plugin pushes in the plugin kafka topic for example.
@@ -83,8 +83,8 @@ If you want to check what a plugin produces using a simulated environment you mu
 If you want to check a new TF you can write tests that do not require the entire IAS loop (there are many example in the `TransferFunctions` module). If you change the deployment in the CDB you can start the supervisors in the simulated environment and let plugins push IASIOs in the kafka server of the simulated environment.
 There are many use cases for testing. Using virtual machines with or without dockers for the deployments could help.
 
-# Do you IAS tools communicate point to point?
-IAS tools do not communicate directly but are decouple by the kafka BSDB. The ports are 9092 for kafka and 2181 for zookeeper.
+# Do the IAS tools communicate point to point?
+IAS tools do not communicate directly but are decoupled by the kafka BSDB. The ports are 9092 for kafka and 2181 for zookeeper.
 
 # What are the network requirements for running the IAS?
 External tools need to be able to send data to kafka, including plugins so port 9092 and 2091 must accept incoming connections.
