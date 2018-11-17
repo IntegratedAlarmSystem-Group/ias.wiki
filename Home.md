@@ -28,7 +28,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
 * [IAS configuration (CDB+TFs) howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
-* [[FAQ]]
+* [FAQ - troubleshooting](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/FAQ---Frequently-asked-questions-and-troubleshooting)
 
 ------
 ## Project development and progress
