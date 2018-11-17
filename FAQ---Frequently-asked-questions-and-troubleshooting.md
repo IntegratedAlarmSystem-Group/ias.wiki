@@ -48,12 +48,23 @@ Both cases are clearly logged and the alarm displayed in the panel will be marke
 
 To avoid that a misbehaving TF affects all the other DASUs and ASCEs running in the same jvm, we prefer to mark and inhibit it. At the present there is no mechanism implemented to interrupt a misbehaving TF: the counter action is taken only when it terminates.
 
+# How often are monitor points, alarms and synthetic parameters published in the BSDB?
+The follow the same rule regardless if they come from a plugin or a DASU:
+* pushed immediately ion change i.e. if their value, mode or validity change
+* periodically if they do not change
+
+The time interval to publish monitor points in the BSDB is customizable by setting the `refreshRate` property of the IAS in the CDB.
+
+# Can we decrease the traffic in the BSDB without impacting performances?
+If a value changes it must be pushed immediately in the BSDB to be processed in a short time in case its change triggers and alarm.
+The only parameter to play with is the `refreshRate` i.e. the number of seconds a monitor point or alarms is pushed in the BSDB if it did not change.
+Bigger values of refreshRate usually requires also an increase in the validity threshold i.e. the time to wait to declare a monitor point or alarm invalid. In fact, the validity threshold cannot be less than the refreshRate.
+
 # Does the IAS produce statistics?
 IAS tools logs statistics at customizable time intervals (10 mins by default) with a level of INFO.
 
 # What can be the cause of an alarm being invalid?
-
-In general aln alarm is invalid if its value has not been refreshed or processed in time (the validity threshold of the IAs configuration in the CDB. An alarm validdity depends also one th evalidity of the monitor pints that are in input to the ASCEs (TFs).
+In general an alarm is invalid if its value has not been refreshed or processed in time (the validity threshold of the IAs configuration in the CDB. An alarm validity depends also one th evalidity of the monitor pints that are in input to the ASCEs (TFs).
 Some hinths:
 * the plugin does not produce the value (is it running? is the loop executed? check the validity in the plugin topic
 * the plugin does not produce the value in time (the expected time is configured in the plugin config file for each monitor point and must not be confused with the refresh rate): check the validity in the plugin topic
