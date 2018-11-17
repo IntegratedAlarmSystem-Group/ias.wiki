@@ -3,6 +3,8 @@ From the requirements, the IAS must cope with 50K alarms and 10k synthetic param
 
 The following table summarizes the IAS configuration in the control room
 
+| *Object type* | *Instances* |
+| ------------- | ----------- |
 | Alarms | 1025 |
 | Monitor points | 625 |
 | ASCEs | 68 |
@@ -14,7 +16,8 @@ The following table summarizes the IAS configuration in the control room
 
 We took the following figures by monitoring the traffic in the BSDB for 1 hours
 
-|| plugin topic | core topic |
+|     | *plugin topic* | *core topic* |
+| --- | -------------- | ------------ |
 | # messages | 648474 | 1036789 |
 | # bytes produced | 220Mb | 566 Mb |
 | longest message | 978 | 8096 |
