@@ -15,10 +15,10 @@ The configuration file is `SinkClient/config/kafka-connect-log4j.xml`.
 IAS tools get the log level from the CDB, the command line or the default (from logback.xml) if not available.
 
 For example the Supervisor takes the log in this order:
-1 from the command line (`-x` or `--logLevel` parameter), if defined
-1 from the supervisor configuration in the CDB, if defined
-1 from the IAS configuration in the CDB, if defined,
-1 from logback configuration file if none of the others was found
+1. from the command line (`-x` or `--logLevel` parameter), if defined
+1. from the supervisor configuration in the CDB, if defined
+1. from the IAS configuration in the CDB, if defined,
+1. from logback configuration file if none of the others was found
 
 The CDB configuration is read at startup only so to change the log level of a tool you need also to restart it.
 
