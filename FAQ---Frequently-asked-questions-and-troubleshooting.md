@@ -50,7 +50,7 @@ To avoid that a misbehaving TF affects all the other DASUs and ASCEs running in 
 
 # How often are monitor points, alarms and synthetic parameters published in the BSDB?
 The follow the same rule regardless if they come from a plugin or a DASU:
-* pushed immediately ion change i.e. if their value, mode or validity change
+* pushed immediately on change i.e. if their value, mode or validity change
 * periodically if they do not change
 
 The time interval to publish monitor points in the BSDB is customizable by setting the `refreshRate` property of the IAS in the CDB.
