@@ -27,4 +27,8 @@ For the functioning of the core, 1 hour is not really needed because each tool r
 
 Disk space required by zookeeper is as little as 28k and we can ignore for this discussion.
 
+We estimate the required resources by projecting the numbers upon to a full load of 60K Alarms.
+
+
+
 # Scalability
