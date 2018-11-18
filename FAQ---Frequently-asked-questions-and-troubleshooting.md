@@ -43,7 +43,7 @@ The IAS will monitor itself (the last feature to implement at the time of writin
 If the components are too slow getting data from the queues than kafka will not remove the data and the disk space increases. To debug this case you should check the statistics written in the logs. 
 
 # What happens if a TF is too slow or fails (exception)?
-The ASCE monitors the execution of the TF: if it throws an exception or its execution time is too high for a given amount of time the TF will not be marked as misbehaving and not executed executed anymore. 
+The ASCE monitors the execution of the TF: if it throws an exception or its execution time is too high for a given amount of time the TF will be marked as misbehaving and not executed executed anymore. 
 Both cases are clearly logged and the alarm displayed in the panel will be marked as invalid.
 
 To avoid that a misbehaving TF affects all the other DASUs and ASCEs running in the same jvm, we prefer to mark and inhibit it. At the present there is no mechanism implemented to interrupt a misbehaving TF: the counter action is taken only when it terminates.
