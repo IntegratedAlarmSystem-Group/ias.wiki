@@ -120,11 +120,11 @@ External tools need to be able to send data to kafka, including plugins so port 
 Python plugins communicate to the java counter part via UDP (the port is part of the configuration). Usually python plugins run in the same server of their java counterpart: it is the java part that connects to kafka.
 
 The WebServerSender sends alarms to the web server with websockets port 8000. The URI (customizable with a java property) is ws://localhost:8000/core/ by default (i.e it assumes that the server runs in the same host of the web server sender).
-Other tools might access different ports but these are mostly outcoming connections like the SMTP port of the email sender or the port of the LTDB feeder.
+Other tools might access different ports but these are mostly out-coming connections like the SMTP port of the email sender or the port of the LTDB feeder.
 Up to know we did not ask IT of any special setup to run the IAS servers.
 
 # What does the _"The coordinator is not aware of this member"_ error means and how to fix?
 This errors shows up if the kafka consumer spends too much time in the `poll` i.e. if it is too slow processing events.
-Aparto o finvestigatin why `poll` takes to long to terminate, there are 2 parameters in the kafka settings regarding this issue:
-- `max.poll.interval.ms` basically allows` poll` to last longer. This must be tuned when you knwo that poll needs long time
-- `max.poll.records`: limit the number of records returned to the client so that it can process them fastr in the `poll`
+Apart of investigating why `poll` takes too long to terminate, there are 2 parameters in the kafka settings regarding this issue:
+- `max.poll.interval.ms` basically allows` poll` to last longer. This must be tuned when you know that poll needs long time
+- `max.poll.records`: limit the numbers of records returned to the client so that it can process them faster in the `poll`
