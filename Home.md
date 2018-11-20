@@ -2,7 +2,7 @@
 
 ## General information
 
-The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) (&brvbar;AS)is an open source project developed at the [European Southern Observatory](http://www/eso.org) for the [Atacama Large Millimiter/submillimiter Array](http://www.almaobservatory.org/).
+The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) (&brvbar;AS)is an open source project developed at the [European Southern Observatory](http://www.eso.org) for the [Atacama Large Millimiter/submillimiter Array](http://www.almaobservatory.org/).
 
 The &brvbar;AS source code is released under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
 
