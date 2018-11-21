@@ -8,6 +8,7 @@
 # Topics to discuss
 * Status of [release 7](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-7.x)
 * Update on the handover
+* Can I merge the fix to [#131](https://github.com/IntegratedAlarmSystem-Group/ias/issues/131) in the develop branch? It is backward incompatible; details in the ticket.
 
 # Ale´s worklog
 
