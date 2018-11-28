@@ -13,7 +13,7 @@
 
 # Ale´s worklog
 * Writing a test for stressing the system and get measurements
-* A copy of teh wbe application running since last week in my desktop: no problems so far
+* A copy of the web application running since last week in my desktop: no problems so far
 
 # Inria Chile's worklog
 * Log in and roles for users are ready
