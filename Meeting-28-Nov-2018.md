@@ -8,6 +8,7 @@
 # Topics to discuss
 * Status of [release 7](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-7.x)
 * Status of the user manual
+* I need to create the pull request for the last release (R6). Arturo, are there modifications in the IAS sources in the ALMA repo?
 
 # Ale´s worklog
 * Writing a test for stressing the system and get measurements
