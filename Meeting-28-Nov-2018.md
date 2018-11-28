@@ -15,3 +15,7 @@
 * A copy of teh wbe application running since last week in my desktop: no problems so far
 
 # Inria Chile's worklog
+* Log in and roles for users are ready
+* The validity calculation was updated in the webserver and the display
+* Implementing notification in sidebar's icons to show active alarms in other views.
+* Making the database persistent
