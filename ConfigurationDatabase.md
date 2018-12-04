@@ -221,6 +221,7 @@ JSON files resemble the structure of the table we described upon and subject to 
 * `CDB/TF/fts.json`: the definition of the transfer function
 * `CDB/IASIO/IASIO.json`: a single file with all IASIOs: an array of &lt;ID, type, refreshRate>*
 * `CDB/TEMPLATE/templates.json`: the definition of the templates for replication
+* `CDB/CLIENT/ClientId.conf`: each entry contains the configuration of the a client whose ID is the name of the file plus the extension; the format of the configuration is undefined (i.e. not JSON) to leave each client free to select the best solution
 
 # Using python with the CDB (oracle implementation)
 
