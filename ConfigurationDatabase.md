@@ -122,6 +122,10 @@ The user defined properties in the form name,value to pass java properties aroun
 * canShelve (boolean, number(1)): `true` (default) if the alarm can be shelved
 * template_id (FK, optional): the ID of the template, if any
 
+## CLIENT_CONFIG
+* client_id: the identifier of the client
+* config (CLOB): the configuration of the client represented as a string whose format can be selected by each client
+
 # Replication by templates
 
 Very often there is the need to monitor different instances of the same equipment. For example in ALMA there are identical antennas or identical weather stations. 
