@@ -46,3 +46,23 @@ The following is an example of the configuration file:
   ]
 }
 ```
+
+`threshold`is the number of seconds to wait for the reception of HBs: if an heartbeat is not received and the threshold time elapses than the monitoring tool generates alarms.
+
+The IDs of the Supervisors to Monitor is taken from the CDB. The `excludedSupervisorIds`tag allows to exclude supervisors from monitoring in case they are defined in the CDB but not deployed.
+All other TAGS reports the IDs of the IAS tools to monitor by their types.
+
+`kafkaSinkConnectors` must be monitored by querying their REST API (not implemented in this version) so apart of the ID there is the host and port to query.
+
+## IDs of the alarms
+
+The monitoring tools generate the following alarms:
+- IASMON-PLUGIN_DEAD
+- IASMON-CONVERTER_DEAD
+- IASMON-SUPERVISOR_DEAD
+- IASMON-SINK_DEAD
+- IASMON-CLIENT_DEAD
+- IASMON-GLOBAL
+
+There is one alarm for each type of tool. For example `IASMON-PLUGIN_DEAD` alarm is set if at least one plugin is not publishing the Hb; a property of the alarms shows the IDs of all the failing plugins.
+`GLOBAL`, is a multiplicity alarm set if at least one of the others is SET. It is the alarm to show in the main panel to report a problem in the IAS.
