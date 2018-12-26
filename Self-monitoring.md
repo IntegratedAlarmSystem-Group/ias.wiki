@@ -1,0 +1,3 @@
+The IAS publishes alarms if one of each tool is dead. The detection of the malfunction in based on the HB: if a tool does not send the HB in time the monitoring tool sends an alarm.
+
+In this version, alarms are published in the BSDB as if they were produced by plugins. It is not optimal and there is a follow up ticket [#138](https://github.com/IntegratedAlarmSystem-Group/ias/issues/148) to let the monitoring tool send alarms directly to the web server i.e. even if the BSDB does not work.
