@@ -25,6 +25,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Validity]]
     * [[IasValueProcessor]]
     * [[Long term database]]
+    * [[Self monitoring]]
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
 * [IAS configuration (CDB+TFs) howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
