@@ -6,6 +6,7 @@
 
 # Topics to discuss
 * IAS: display: alarm docUrl starting with "https" results in wrong redirection  [ICT-14111](https://ictjira.alma.cl/browse/ICT-14111)
+* Release 8
 
 # Ale´s worklog
 
