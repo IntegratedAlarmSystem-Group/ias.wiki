@@ -45,6 +45,8 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 * :heavy_check_mark: [[Release 3.x]] - June 2018
 
 ### Minutes of meetings
+#### 2019
+* [Meeting 18 Jan 2019](Meeting-18-Jan-2019)
 #### 2018
 * [Meeting 28 Nov 2018](Meeting-28-Nov-2018)
 * [Meeting 21 Nov 2018](Meeting-21-Nov-2018)
