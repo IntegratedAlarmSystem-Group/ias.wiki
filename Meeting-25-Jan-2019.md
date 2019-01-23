@@ -12,6 +12,7 @@
   - We propose to move the cdb out of the integration tools repo to a private repo, it could be the ias-private-files repo
   - We can add a folder for CDB, DisplaysConfig, and PluginsConfig and keep everything there.
   - This way we can maintain the code public and this sensible info private
+  - Another option is to use something like [git-crypt](https://github.com/kinnalru/gitcrypt)
 
 # Ale´s worklog
 
