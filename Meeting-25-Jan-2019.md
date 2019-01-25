@@ -5,6 +5,7 @@
 * Maximiliano Olivares ([Inria Chile](http://inria.cl/))
 
 # Topics to discuss
+* Antennas config is incomplete
 * Separation of private configuration and info:
   - Currently there are lots of information that maybe should be private, such as the CDB
   - We also have some files (e.g. .env files) with configuration that is private and it is not versioned in Github, we maintain changes in the Server and we never commit them. We should keep track of them too
