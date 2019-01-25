@@ -15,6 +15,7 @@
   - Another option is to use something like [git-crypt](https://github.com/kinnalru/gitcrypt)
 
 # Ale´s worklog
+* Heartbeat IDs and message refactored (@see #145)
 
 # Inria Chile's worklog
 * Reasearch for development of BacNet plugin to get alarms from Metasys
