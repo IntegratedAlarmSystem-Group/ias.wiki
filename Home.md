@@ -46,6 +46,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 
 ### Minutes of meetings
 #### 2019
+* [Meeting 31 Jan 2019](Meeting-31-Jan-2019)
 * [Meeting 25 Jan 2019](Meeting-25-Jan-2019)
 * [Meeting 18 Jan 2019](Meeting-18-Jan-2019)
 #### 2018
