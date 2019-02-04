@@ -6,10 +6,12 @@
 * Tomas Staig ([ALMA](http://www.alma.cl)
 
 # Topics to discuss
-* The observatory is shut down: mplication for the IAS running at the OSF
+* The observatory is shut down: implication for the IAS running at the OSF
+
 # Ale´s worklog
 * Review of IASIO identifiers (@see #149)
 
 # Inria Chile's worklog
 
 # ICT-CL worklog
+* Progress for the alarms from online system? I was expecting the wiki to be edited by ICT-CL as agreed at the last meeting
