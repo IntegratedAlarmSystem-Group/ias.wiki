@@ -20,6 +20,7 @@
   - Ack and Shelve Panels [#100](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/100)
   - Table [#98](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/98)
   - Tooltip over alarm icons [#99](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/99)
+* Working in general display improvements
 
 # ICT-CL worklog
 * Progress for the alarms from online system? I was expecting the wiki to be edited by ICT-CL as agreed at the last meeting
