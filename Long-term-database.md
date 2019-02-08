@@ -110,7 +110,7 @@ Cassandra writes logs in  `/var/log/cassandra/` and stores data in the folder po
 IAS stuff goes in the "IntegratedAlarmSystem" keyspace:
 ```
 cqlsh> CREATE KEYSPACE IntegratedAlarmSystem WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
-cqlsh> DESCRIBE KEYSPACE IntegratedAlarmSystem
+cqlsh> DESCRIBE KEYSPACE IntegratedAlarmSystem;
 
 CREATE KEYSPACE integratedalarmsystem WITH replication = {'class': 'SimpleStrategy', 'replication_factor': '1'}  AND durable_writes = true;
 cqlsh> USE integratedalarmsystem;
@@ -177,13 +177,12 @@ CREATE TYPE integratedalarmsystem.iasio (
     mode text,
     props map<text, text>,
     depsfullrunningids set<text>,
-    dasuproductiontstamp timestamp,
+    productiontstamp timestamp,
     readfrombsdbtstamp timestamp,
     senttobsdbtstamp timestamp,
     convertedproductiontstamp timestamp,
     receivedfromplugintstamp timestamp,
     senttoconvertertstamp timestamp,
-    pluginproductiontstamp timestamp,
     readfrommonsyststamp timestamp,
     value text
 );
@@ -242,13 +241,12 @@ CREATE TYPE integratedalarmsystem.iasio (
     mode text,
     props map<text, text>,
     depsfullrunningids set<text>,
-    dasuproductiontstamp timestamp,
+    productiontstamp timestamp,
     readfrombsdbtstamp timestamp,
     senttobsdbtstamp timestamp,
     convertedproductiontstamp timestamp,
     receivedfromplugintstamp timestamp,
     senttoconvertertstamp timestamp,
-    pluginproductiontstamp timestamp,
     readfrommonsyststamp timestamp,
     value text
 );
