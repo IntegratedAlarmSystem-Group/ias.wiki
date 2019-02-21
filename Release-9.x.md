@@ -1,4 +1,4 @@
-This release will be completed **26 Feb. 2019**.
+This release will be completed **7 Mar. 2019**.
 
 # List of improvements
 
