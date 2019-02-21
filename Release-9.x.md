@@ -6,7 +6,19 @@ This release will be completed **26 Feb. 2019**.
 * IAS monitoring
 
 ## Web applications
-* login feature
+* Improvements in Antennas display:
+  - Change bars for boxes in main antennas sidebar
+  - Improve colors of boxes for colorblind staff
+  - Add table for antennas sub alarms
+* Improve Table performance
+* General package update and fix vulnerabilities
+* Show alarm's props:
+  - In hover over alarm icons
+  - In table
+  - In ack/shelve panels
+* Fix issue with alarms sounds
+* Fix incorrect redirection of Wiki button when URL starts with https
+* Improve loading and reloading of ack and shelve panels
 
 ## Plugins and transfer functions
 
