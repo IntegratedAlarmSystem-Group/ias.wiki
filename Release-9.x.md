@@ -14,6 +14,6 @@ This release will be completed **26 Feb. 2019**.
 
 ## Follow up the milestones:
 * Core: [release 9](https://github.com/IntegratedAlarmSystem-Group/ias/milestone/8)
-* Display: [release 9](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/11)
-* Webserver: [release 9](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/9)
+* Display: [release 9](https://github.com/IntegratedAlarmSystem-Group/ias-display/milestone/12)
+* Webserver: [release 9](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/milestone/10)
 * Integration Tools: 
