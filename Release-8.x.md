@@ -1,4 +1,4 @@
-This release will be completed **24 Oct. 2018**.
+This release will be completed by **27 Dec. 2018**.
 
 # List of improvements
 
