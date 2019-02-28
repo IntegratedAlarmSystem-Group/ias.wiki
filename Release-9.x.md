@@ -19,6 +19,7 @@ This release will be completed **7 Mar. 2019**.
 * Fix issue with alarms sounds
 * Fix incorrect redirection of Wiki button when URL starts with https
 * Improve loading and reloading of ack and shelve panels
+* Protect Webserver from anonymous connection to CoreConsumer
 
 ## Plugins and transfer functions
 
