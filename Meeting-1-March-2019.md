@@ -19,7 +19,7 @@
 
 # Inria Chile's worklog
 * Fix issue with props displaying [#111](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/111)
-* Hide no properties [#109] (https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/109)
+* Hide no properties [#109](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/109)
 * Working on recolouring icons
 * Protect connection of Sender [#156](https://github.com/IntegratedAlarmSystem-Group/ias/issues/156) to Webserver [#65](https://github.com/IntegratedAlarmSystem-Group/ias-webserver/issues/65)
 
