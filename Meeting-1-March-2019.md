@@ -8,14 +8,16 @@
 * New proposal for alarms display
 * Update of the CDB for the antennas
   - Working on it
-  - Need to update Plugin (is it ready?)
+  - Need to update Plugin -> Alessandro will update the plugin
 * Display of affected antennas
   - Will not be ready for Release 9
+    - Ok, we will let Emilio know we are going to implement the changes though
   - Propose to use MultidummyPlugin to test (and demonstrate) the Weather Stations behaviour
+     - We will test and if it takes too much time we will use regular DummyPlugins
 * How about using MultidummyPlugin to replace all Plugins for development (and demonstration to Operators?)
+  - We will test and if it takes too much time we will use regular DummyPlugins
 
 # Ale´s worklog
-* 
 
 # Inria Chile's worklog
 * Fix issue with props displaying [#111](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/111)
