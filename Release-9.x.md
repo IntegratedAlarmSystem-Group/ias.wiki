@@ -3,7 +3,9 @@ This release will be completed **7 Mar. 2019**.
 # List of improvements
 
 ## Core
-* IAS monitoring
+* [Monitoring tool](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Self-monitoring)
+* Refactoring of the identifer used by heartbeats that is separated from the Identifier used by core components like the IASIOs, ASCEs, DASUs, Spervisors..
+* Improvements in the transfer functions
 
 ## Web applications
 * Improvements in Antennas display:
