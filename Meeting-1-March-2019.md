@@ -18,6 +18,7 @@
   - We will test and if it takes too much time we will use regular DummyPlugins
 
 # Ale´s worklog
+* Fixed TFs for the new release
 
 # Inria Chile's worklog
 * Fix issue with props displaying [#111](https://github.com/IntegratedAlarmSystem-Group/ias-display/issues/111)
