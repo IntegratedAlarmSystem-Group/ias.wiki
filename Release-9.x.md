@@ -11,6 +11,7 @@ This release will be completed **7 Mar. 2019**.
 * Improvements in Antennas display:
   - Change bars for boxes in main antennas sidebar
   - Improve colors of boxes for colorblind staff
+  - Add tags or lines to show alarm priority and help distinguish set alarms for unknown and maintenance operational modes
   - Add table for antennas sub alarms
 * Improve Table performance
 * General package update and fix vulnerabilities
@@ -26,6 +27,11 @@ This release will be completed **7 Mar. 2019**.
 ## Plugins and transfer functions
 
 ## Configuration and Deployment
+* Update the configuration of Antenna Alarms
+* Add monitor points for IAS Monitoring
+* Add IAS Monitor service to docker-compose files
+* Add password for authentication of WebserverSender in Webserver
+* Define the Django SECRET_KEY from environment variables to improve security
 
 ## Follow up the milestones:
 * Core: [release 9](https://github.com/IntegratedAlarmSystem-Group/ias/milestone/8)
