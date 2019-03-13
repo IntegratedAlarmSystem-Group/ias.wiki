@@ -17,6 +17,7 @@
     * Extend panels to show additional monitor points provided by the 2 new plugins
   * Integration
     * Support for the monitor points provided by the 2 new plugins
+    * cleanup property string displayed in table to hide internals (JSON)
 * Acceptance
 
 # Ale´s worklog
