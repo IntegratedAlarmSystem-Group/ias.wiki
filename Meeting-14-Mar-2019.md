@@ -5,7 +5,7 @@
 * Tomas Staig ([ALMA](http://www.alma.cl)
 
 # Topics to discuss
-* Release 10 planning
+* Release 10 planning: to be completed before deployment, wednesday 27th
   * Core
     *   ?
   * Plugins
