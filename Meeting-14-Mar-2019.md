@@ -13,7 +13,7 @@
     * Bacnet/Metasys: get fire alarms for CORR: out of my knowledge almost ready; Ale to convert the python script into a IAS plugin
   * Display
     * Show affected antennas
-    * Fix bug reported by Emilio
+    * ~~Fix bug reported by Emilio~~ (already fixed)
     * Extend panels to show additional monitor points provided by the 2 new plugins
   * Integration
     * Support for the monitor points provided by the 2 new plugins
