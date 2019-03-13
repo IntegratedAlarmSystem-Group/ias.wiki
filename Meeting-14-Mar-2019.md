@@ -6,6 +6,17 @@
 
 # Topics to discuss
 * Release 10 planning
+*   Core
+     *   ?
+  *   Plugins
+     *   Online system (IDL methods): some monitor point already available but tool need to be converted in a IAS python plugin
+     *   Bacnet/Metasys: get fire alarms for CORR: out of my knowledge almost ready; Ale to convert the python script into a IAS plugin
+  *   Display
+     *   Show affected antennas
+     *   Fix bug reported by Emilio
+     *   Extend panels to show additional monitor points provided by the 2 new plugins
+  *   Integration
+     *   Support for the monitor points provided by the 2 new plugins
 * Acceptance
 
 # Ale´s worklog
