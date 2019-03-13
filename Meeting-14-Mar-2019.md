@@ -18,7 +18,7 @@
   * Integration
     * Support for the monitor points provided by the 2 new plugins
     * cleanup property string displayed in table to hide internals (JSON)
-* Acceptance
+* Acceptance (tentatively Friday 29th)
 
 # Ale´s worklog
 
