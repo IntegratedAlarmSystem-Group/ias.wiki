@@ -4,7 +4,7 @@ This release will be completed **27 Mar. 2019**.
 
 ## Core
 * A TF to generate alarms from boolean inputs [#159](https://github.com/IntegratedAlarmSystem-Group/ias/issues/159)
-* A TF to generate alarms from string inputs that match a regular expression [#160(https://github.com/IntegratedAlarmSystem-Group/ias/issues/16-)
+* A TF to generate alarms from string inputs that match a regular expression [#160](https://github.com/IntegratedAlarmSystem-Group/ias/issues/160)
 
 ## Web applications
 
