@@ -7,6 +7,9 @@ This release will be completed **27 Mar. 2019**.
 * A TF to generate alarms from string inputs that match a regular expression [#160](https://github.com/IntegratedAlarmSystem-Group/ias/issues/160)
 
 ## Web applications
+* Add blinking for new alarms
+* Highlight affected antennas on weather view
+* Improve props displaying
 
 ## Plugins and transfer functions
    * A plugin to generate alarms calling IDL method of the online software
@@ -17,7 +20,7 @@ This release will be completed **27 Mar. 2019**.
 
 ## Follow up the milestones:
 * Core: [release 10](https://github.com/IntegratedAlarmSystem-Group/ias/milestone/9)
-* Display: release 9
-* Webserver: release 9
+* Display: release 10
+* Webserver: release 10
 
 
