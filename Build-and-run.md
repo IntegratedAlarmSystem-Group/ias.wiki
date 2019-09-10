@@ -6,7 +6,7 @@ This twiki pages explains how to install and run the &brvbar;AS after you checko
 
 &brvbar;AS is built on CentOS, v7.5 64bit, at the time of writing. We plan to upgrade the tools and the operating system until almost ready to deliver the tool in operation. At that time the operating system and the tools will be frozen in favour of stability.
 
-:exclamation: the version of ant shipped with CentOS 7.6 (1.9.4-2) has a bug untarring files that affects the build of the &brvbar;AS
+:exclamation: the version of ant shipped with CentOS 7.6 (1.9.4-2) has a [bug](https://bz.apache.org/bugzilla/show_bug.cgi?id=56641) untarring files that affects the build of the &brvbar;AS
 
 ### Dependencies
 
