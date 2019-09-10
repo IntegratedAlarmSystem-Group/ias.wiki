@@ -8,7 +8,7 @@ This twiki pages explains how to install and run the &brvbar;AS after you checko
 
 :exclamation: the version of ant shipped with **CentOS 7.6**  (1.9.4-2) has a [bug](https://bz.apache.org/bugzilla/show_bug.cgi?id=56641) untarring files that affects the build of the &brvbar;AS.
 The bug has been fixed but you need to install a newer version of ant:
-1. [Download](http://ant.apache.org/bindownload.cgi) a binary distribution of ant for ant website (I have installed v1.10.7)
+1. [Download](http://ant.apache.org/bindownload.cgi) a binary distribution of ant from ant website (I have installed v1.10.7)
 1. as root, extract the tar file in `/opt`
 1. as root copy `ant-contrib.jar` in the `lib` folder of ant uncompressed in the previous step
 1. edit the user `.bash_profile` by exporting `ANT_HOME`and by adding ANT_HOME/bin to the PATH
