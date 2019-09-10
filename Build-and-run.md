@@ -10,7 +10,7 @@ This twiki pages explains how to install and run the &brvbar;AS after you checko
 The bug has been fixed but you need to install a newer version of ant:
 1. [Download](http://ant.apache.org/bindownload.cgi) a binary distribution of ant from ant website (I have installed v1.10.7)
 1. as root, extract the tar file in `/opt`
-1. as root copy `ant-contrib.jar` in the `lib` folder of ant uncompressed in the previous step
+1. as root copy `ant-contrib.jar` in the `lib` folder of ant uncompressed in the previous step: `cp /usr/share/java/ant/ant-contrib.jar /opt/apache-ant-1.10.7/lib/`
 1. edit the user `.bash_profile` by exporting `ANT_HOME`and by adding ANT_HOME/bin to the PATH
 
 
