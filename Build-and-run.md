@@ -12,8 +12,8 @@ The bug has been fixed but you need to install a newer version of ant:
 1. as root, extract the tar file in `/opt`
 1. as root copy `ant-contrib.jar` in the `lib` folder of ant uncompressed in the previous step: `cp /usr/share/java/ant/ant-contrib.jar /opt/apache-ant-1.10.7/lib/`
 1. edit the user `.bash_profile` by exporting `ANT_HOME`and by adding ANT_HOME/bin to the PATH
-⋅⋅* export ANT_HOME="/opt/apache-ant-1.10.7"
-⋅⋅* export PATH="$ANT_HOME/bin:$PATH"
+  * export ANT_HOME="/opt/apache-ant-1.10.7"
+  * export PATH="$ANT_HOME/bin:$PATH"
 
 
 ### Dependencies
