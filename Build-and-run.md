@@ -4,7 +4,7 @@ This twiki pages explains how to install and run the &brvbar;AS after you checko
 
 ## Prerequisites
 
-&brvbar;AS is built on CentOS, v7.5 64bit, at the time of writing. We plan to upgrade the tools and the operating system until almost ready to deliver the tool in operation. At that time the operating system and the tools will be frozen in favour of stability.
+&brvbar;AS is built on CentOS, v7.7 64bit, at the time of writing. The is proved to work with CentOS (7.5+).
 
 :exclamation: the version of ant shipped with **CentOS 7.6**  (1.9.4-2) has a [bug](https://bz.apache.org/bugzilla/show_bug.cgi?id=56641) untarring files that affects the build of the &brvbar;AS.
 The bug has been fixed but you need to install a newer version of ant:
