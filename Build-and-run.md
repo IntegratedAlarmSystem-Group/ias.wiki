@@ -46,7 +46,7 @@ To build the &brvbar;AS, cd into the main folder of the project and launch `ant 
 
 ### Installation of kafka and zookeeper
 
-The installation of kafka and zookeeper can be done as you prefer (i.e. RPMs or tgz or sopurces). Configuration files are provided in `Tools/config` for the single-server use case.
+The installation of kafka and zookeeper can be done as you prefer (i.e. RPMs or tgz or sources). Configuration files are provided in [`Tools/config`](https://github.com/IntegratedAlarmSystem-Group/ias/tree/develop/Tools/config) for the single-server use case.
 
 At the bottom of `Tools/config/kafka-server.properties` you can see the customization we did:
 
