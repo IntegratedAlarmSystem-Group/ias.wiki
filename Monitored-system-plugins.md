@@ -296,7 +296,7 @@ if __name__ == '__main__':
     udpPlugin.submit("ID-Char", 'X', IASType.CHAR, operationalMode=OperationalMode.DEGRADED)
     udpPlugin.submit("ID-String", 'Testing for test', IASType.STRING, operationalMode=OperationalMode.CLOSING)
     udpPlugin.submit("ID-Alarm", Alarm.SET, IASType.ALARM)
-
+    udpPlugin.submit("ID-ArrayDouble", [-123,0.654,7], IASType.ARRAYOFDOUBLES)
 
     udpPlugin.shutdown()
 ```
