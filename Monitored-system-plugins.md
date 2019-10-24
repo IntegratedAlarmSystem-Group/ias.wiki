@@ -14,7 +14,9 @@ Each plugin has its own unique identifier that allows the &brvbar;AS core to und
 
 The plugins support all the primitive data types plus the alarm (with the `AlarmSample` java class).
 
-Support for complex data type like user defined objects or arrays of primtives is not yet supported (@see [Issue18](https://github.com/IntegratedAlarmSystem-Group/ias/issues/18))
+The plugin supports arrays of doubles and longs (@see [#166](https://github.com/IntegratedAlarmSystem-Group/ias/issues/166)). To submit arrays, the value must have type `List<Long>` or `List<Double>`
+
+To make the API and python configuration easy, there is no type associated to the values produced by plugins. The translation of the value in the proper type is done by the `Converter` when the value received by a plugin is translated and pushed in the BSDB. if the type of the value produced by a plugin mismatch with the type of the monitor point defined in the CDB, the Converter logs an error and the monitor point is discarded.
 
 ## Filtering values
 
