@@ -28,6 +28,7 @@ The following tools must be installed on the linux box:
 * [zookeeper](https://zookeeper.apache.org/) (shipped with kafka)
 * [kafka](https://kafka.apache.org/) v2.12-2.3.0 (but it works also with v2.12-2.0.0)
 * Oracle 11 Xe (optional) if you want to use the RDB implementation of the CDB. Installation instructions in [[ConfigurationDatabase]]
+* [jep](https://github.com/ninia/jep/wiki/How-Jep-Works) if you want to write transfer functions in the python programming language
 
 ### Environment
 
@@ -37,6 +38,7 @@ Some environment variable must be set to let the build succeed:
 - `SCALA_HOME`
 - `IAS_ROOT`: IAS Integration area
 - `KAFKA_HOME`: optional, for usage of ias debugging tools that make use of kafka.
+- `LD_LIBRARY_PATH` must point to the folder where jep is installed, if you plan to write transfer functions in python
 
 &brvbar;AS binaries will be installed in the IAS_ROOT folder. The structure of the folder is generated at build time.
 
