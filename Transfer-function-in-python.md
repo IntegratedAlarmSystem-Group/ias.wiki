@@ -39,6 +39,8 @@ The following table explains how scala and java datatype are mapped to python
 | DOUBLE, FLOAT | float |
 | BOOLEAN | `True`, `False` |
 | CHAR, STRING | str |
+| ARRAYOFLONGS | List[int] |
+| ARRAYOFDOUBLES | List[float] |
 
 The TIMESTAMP is a long with the same meaning of java: the difference, measured in milliseconds, between the current time and midnight, January 1, 1970 UTC.
 
