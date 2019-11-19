@@ -2,7 +2,7 @@
 
 ## General information
 
-The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) (&brvbar;AS)is an open source project developed at the [European Southern Observatory](http://www.eso.org) for the [Atacama Large Millimiter/submillimiter Array](http://www.almaobservatory.org/).
+The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) (&brvbar;AS) is an open source project developed at the [European Southern Observatory](http://www.eso.org) for the [Atacama Large Millimiter/submillimiter Array](http://www.almaobservatory.org/).
 
 The &brvbar;AS source code is released under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
 
@@ -29,7 +29,8 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Web server sender]]
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
-* [IAS configuration (CDB+TFs) howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
+* [&brvbar;AS configuration (CDB+TFs) howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
+* [[Transfer function in python]]
 * [FAQ - troubleshooting](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/FAQ---Frequently-asked-questions-and-troubleshooting)
 * [[Hardware requirements]]
 
