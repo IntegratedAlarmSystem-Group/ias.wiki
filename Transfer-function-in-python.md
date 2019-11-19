@@ -17,6 +17,8 @@ For this reason execution of the python TF is the less performant method provide
 ## HowTo
 In the actual implementation the python TF is executed by java by means of [jep](https://github.com/ninia/jep/wiki) (v3.9.0): the folder that contains `libjep.so` must be in the path of the libraries to load (for example in `LD_LIBRARY_PATH`)
 
+`PYTHON_PATH` must point (among the others) to the folder where the python transfer function have been stored. The ones provided by the core are in `$IAS_ROOT/lib/python` that is already set in the path.
+
 In the CDB, the ASCE has the full name of the python class of the TF function, as usual. The definition of the transfer function in tfs.json must report the name of the name of the python class to run and python as programming language.
 For example
 ```
