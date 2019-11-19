@@ -41,6 +41,7 @@ The following table explains how scala and java datatype are mapped to python
 | CHAR, STRING | str |
 | ARRAYOFLONGS | List[int] |
 | ARRAYOFDOUBLES | List[float] |
+| ALARM | [Alarm](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/PythonTF-Issue%23165/BasicTypes/src/main/python/IasBasicTypes/Alarm.py) |
 
 The TIMESTAMP is a long with the same meaning of java: the difference, measured in milliseconds, between the current time and midnight, January 1, 1970 UTC.
 
