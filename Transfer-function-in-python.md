@@ -37,5 +37,6 @@ The following table explains how scala and java datatype are mapped to python
 | ---------- | ------ |
 | LONG, INT, SHORT, BYTE | int |
 | DOUBLE, FLOAT | float |
+| BOOLEAN | `True`, `False` |
 
 
