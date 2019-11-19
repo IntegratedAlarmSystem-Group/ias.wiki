@@ -46,3 +46,8 @@ The following table explains how scala and java datatype are mapped to python
 The TIMESTAMP is a long with the same meaning of java: the difference, measured in milliseconds, between the current time and midnight, January 1, 1970 UTC.
 
 The python [Alarm](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/PythonTF-Issue%23165/BasicTypes/src/main/python/IasBasicTypes/Alarm.py) is an enumerated.
+
+## Templates
+
+If the component where the python TF runs is templated, the number of the instance is available in the `self.instance` property: it is an int if the component is templated, `None` otherwise.
+The method `getValue(inputs, id, instance)` helps getting an input of the passed instance
