@@ -33,10 +33,11 @@ tfs.json
 The IAS supports a definite set of data types as defined in [IASTypes](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/PythonTF-Issue%23165/BasicTypes/src/main/java/org/eso/ias/types/IASTypes.java). 
 The following table explains how scala and java datatype are mapped to python
 
-| java/scala | python |
-| ---------- | ------ |
+| IAS type | python |
+| -------- | ------ |
 | LONG, INT, SHORT, BYTE | int |
 | DOUBLE, FLOAT | float |
 | BOOLEAN | `True`, `False` |
+| CHAR | char |
 
 
