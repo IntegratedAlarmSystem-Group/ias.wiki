@@ -1,4 +1,5 @@
 Since v11 it is possible to write the transfer functions in python (@see [#165](https://github.com/IntegratedAlarmSystem-Group/ias/issues/165)).
+The great advantage is that the developer can take advantage of the simplicity of this language and the great number of python libraries to write their preferred transfer function. 
 
 Internally a java object loads the python code and delegates to it the execution of the transfer function. The python code 
 is a class that extends [TransferFunction](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/PythonTF-Issue%23165/CompElement/src/main/python/IasTransferFunction/TransferFunction.py). An example is provided by the [MinMaxThreshold](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/PythonTF-Issue%23165/CompElement/src/main/python/IasTransferFunction/Impls/MinMaxThreshold.py).
@@ -19,5 +20,10 @@ tfs.json
         { "className" : "IasTransferFunction.Impls.MinMaxThreshold", "implLang" : "PYTHON" }
 ]
 ```
+
+At run-time, the computing element loads a special java transfer function, [PythonExecutorTF](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/PythonTF-Issue%23165/CompElement/src/main/java/org/eso/ias/asce/transfer/PythonExecutorTF.java) that delegates each call to the python code.
+Before running each method, the java parameters are translated into proper python object and when the python code returns a value, it is translated back to a java object before being communicated to the computing element.
+For this reason execution of the python TF is the less performant method provided by the IAS: the most performant is the native scala, java is a bit slower due to the traqnslation of scala data structures into java; python is even slower because of the translation of java data structures in python data structures.
+
 
 
