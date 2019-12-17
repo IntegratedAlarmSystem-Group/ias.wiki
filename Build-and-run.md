@@ -29,6 +29,7 @@ The following tools must be installed on the linux box:
 * [kafka](https://kafka.apache.org/) v2.12-2.3.0 (but it works also with v2.12-2.0.0)
 * Oracle 11 Xe (optional) if you want to use the RDB implementation of the CDB. Installation instructions in [[ConfigurationDatabase]]
 * [jep](https://github.com/ninia/jep/wiki/How-Jep-Works) if you want to write transfer functions in the python programming language
+* [kafka-python](https://github.com/dpkp/kafka-python) to use IAS kafka clients fro python
 
 ### Environment
 
