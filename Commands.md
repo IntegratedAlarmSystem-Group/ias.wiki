@@ -1,1 +1,4 @@
-Since v11 (@see [Issue #61](https://github.com/IntegratedAlarmSystem-Group/ias/issues/61)), the IAS supports commands and the command/reply pattern in java and scala.
+Since v11 (@see [Issue #61](https://github.com/IntegratedAlarmSystem-Group/ias/issues/61)), the IAS supports the sending of commands and the command/reply pattern in java and scala.
+
+Commands are published in the `CmdTopic` kafka topic and replies in `ReplyTopic`.
+There is a set of available commands as you can see in [`CommandType.java`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/CommandType.java) and in [`IasCommandType.py`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/python/IasCmdReply/IasCommandType.py), each of which with parameters and a optional map of properties.
