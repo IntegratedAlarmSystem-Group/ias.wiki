@@ -1,4 +1,8 @@
 Since v11 (@see [Issue #61](https://github.com/IntegratedAlarmSystem-Group/ias/issues/61)), the IAS supports the sending of commands and the command/reply pattern in java and scala.
 
-Commands are published in the `CmdTopic` kafka topic and replies in `ReplyTopic`.
+Commands are published in the `CmdTopic` kafka topic and replies in `ReplyTopic` as JSON strings, as usual.
 There is a set of available commands as you can see in [`CommandType.java`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/CommandType.java) and in [`IasCommandType.py`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/python/IasCmdReply/IasCommandType.py), each of which with parameters and a optional map of properties.
+
+To send a command the user must provide the ID of the destination (`*` for broadcast) and optionally parameters  and properties. The receivers of the commands must filter out the commands sent to other destinations and process its owns.
+Processing of commands happens by instantiating an object of [`CommandManager`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/CommandManager.java) that takes care of connecting to the command and reply topics and filters out undesired messages. The `CommandManager` forward commands to a listener for execution; there is a default command executor, [`DefaultCommandExecutor`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/DefaultCommandExecutor.java) that can be extend to customize commands.
+
