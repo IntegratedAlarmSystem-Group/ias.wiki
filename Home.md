@@ -27,6 +27,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
     * [[Long term database]]
     * [[Self monitoring]]
     * [[Web server sender]]
+    * [[Commands]]
 * Administration and deployment wiki pages
     * [[Kafka configuration]]
 * [&brvbar;AS configuration (CDB+TFs) howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
