@@ -1,0 +1,1 @@
+Since v11 (@see [Issue #61](https://github.com/IntegratedAlarmSystem-Group/ias/issues/61)), the IAS supports commands and the command/reply pattern in java and scala.
