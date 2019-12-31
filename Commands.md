@@ -4,7 +4,6 @@ Commands are published in the `CmdTopic` kafka topic and replies in `ReplyTopic`
 There is a set of available commands as you can see in [`CommandType.java`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/CommandType.java) and in [`IasCommandType.py`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/python/IasCmdReply/IasCommandType.py), each of which with parameters and a optional map of properties.
 
 To send a command the user must provide the ID of the destination (`*` for broadcast) and optionally parameters  and properties. The receivers of the commands must filter out the commands sent to other destinations and process its owns.
-Processing of commands happens by instantiating an object of [`CommandManager`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/CommandManager.java) that takes care of connecting to the command and reply topics and filters out undesired messages. The `CommandManager` forward commands to a listener for execution; there is a default command executor, [`DefaultCommandExecutor`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/DefaultCommandExecutor.java) that can be extended to customize commands.
 
 A python command, `iasSendCmd`, allows to send commands from the command line: use the `-h` switch for help and a list of supported comands. The script sends a command and exit: if you need to check for the reply you have to monitor the reply topic for example with the following command:
 `iasDumpKafkaTopic -t reply|jq`.
@@ -16,3 +15,9 @@ There is a java class that helps writing java and scala tools that send commands
 Objects of the [`CommandSender`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/CommandSender.java) connects to the command and reply topic upon initialization.
 
 The `CommandSender`allows to send commands synchronously and asynchronously: in the former case the sender sends a command and blocks until receives a reply or get a timeout; in the latter case sends a command but do not wait for the reply from the destination.
+
+## Add command processing capability to a tool
+
+There is a support class for tools that receives commands and send replies after execution: processing of commands happens by instantiating an object of [`CommandManager`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/CommandManager.java) that takes care of connecting to the command and reply topics and filters out undesired messages. The `CommandManager` forward commands to a listener for execution; there is a default command executor, [`DefaultCommandExecutor`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/DefaultCommandExecutor.java) that can be extended to customize commands.
+
+The executor of a command can optionally request the `CommandManager`to shutdown or restart the process itself.
