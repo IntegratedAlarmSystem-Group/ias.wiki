@@ -20,7 +20,7 @@ The `CommandSender`allows to send commands synchronously and asynchronously: in 
 
 There is a support class for tools that receives commands and send replies after execution: processing of commands happens by instantiating an object of [`CommandManager`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/CommandManager.java) that takes care of connecting to the command and reply topics and filters out undesired messages. The `CommandManager` forward commands to a listener for execution; there is a default command executor, [`DefaultCommandExecutor`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/DefaultCommandExecutor.java) that can be extended to customize commands.
 
-The executor of a command can optionally request the `CommandManager`to shutdown or restart the process itself.
+The executor of a command can optionally request the `CommandManager`to shutdown or restart the process itself and must implement the `AutoCloseable` interface.
 
 ### Important note about restarting
 
