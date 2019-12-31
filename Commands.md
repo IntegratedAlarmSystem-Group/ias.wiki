@@ -8,3 +8,11 @@ Processing of commands happens by instantiating an object of [`CommandManager`](
 
 A python command, `iasSendCmd`, allows to send commands from the command line: use the `-h` switch for help and a list of supported comands. The script sends a command and exit: if you need to check for the reply you have to monitor the reply topic for example with the following command:
 `iasDumpKafkaTopic -t reply|jq`.
+
+## Write tools that send commands
+
+There is a java class that helps writing java and scala tools that send commands and wait for the reply from the sender (not for broadcast messages).
+
+Objects of the [`CommandSender`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/feature/CmdKafkaTopic-Issue%2361/CommandsAndReplies/src/main/java/org/eso/ias/command/CommandSender.java) connects to the command and reply topic upon initialization.
+
+The `CommandSender`allows to send commands synchronously and asynchronously: in the former case the sender sends a command and blocks until receives a reply or get a timeout; in the latter case sends a command but do not wait for the reply from the destination.
