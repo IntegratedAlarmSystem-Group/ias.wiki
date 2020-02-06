@@ -26,7 +26,7 @@ The following tools must be installed on the linux box:
 * [scala](http://www.scala-lang.org/) v.2.12.10 (successfully tested also with v2.12.6)
 * python 3.5
 * [zookeeper](https://zookeeper.apache.org/) (shipped with kafka)
-* [kafka](https://kafka.apache.org/) v2.12-2.3.0 (but it works also with v2.12-2.0.0)
+* [kafka](https://kafka.apache.org/) v2.12-2.4.0 (but it works also with v2.2 and 2.3)
 * Oracle 11 Xe (optional) if you want to use the RDB implementation of the CDB. Installation instructions in [[ConfigurationDatabase]]
 * [jep](https://github.com/ninia/jep/wiki/How-Jep-Works) if you want to write transfer functions in the python programming language
 * [kafka-python](https://github.com/dpkp/kafka-python) to use IAS kafka clients for python
