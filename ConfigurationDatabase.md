@@ -229,3 +229,16 @@ Version 5 introduced a set of classes to access the CDB in the oracle server.
 You need to have [cx_Oracle](http://www.oracle.com/technetwork/articles/dsl/python-091105.html) installed. You ca find [here](https://cx-oracle.readthedocs.io/en/latest/installation.html#installing-cx-oracle-on-linux) the installation instructions.
 We use the [Alchemy](http://www.sqlalchemy.org/) ORM to provide a mapping between database tables and python.
 You need to install the [oracle instant client](http://www.oracle.com/technetwork/database/database-technologies/instant-client/downloads/index.html) that is required by cx_Oracle; we are currently using `oracle-instantclient11.2-basiclite-11.2.0.4.0-1.x86_64.rpm`.
+
+# External `CdbReader` implementations.
+
+As of Release 11, we discovered that some customer of the IAS wants to read the IAS configuration from their proprietary tools instead of using JSON or RDB.
+They can do that by providing their implementation of the [`CdbReader`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/main/java/org/eso/ias/cdb/CdbReader.java) that msut also be used by the core of the IAS i.e. Converters, Supervisors and so on.
+
+Follow these steps to provide a custom implementation of the `CdbReader`:
+- provide your implementation of the `CdbReader`in a jar file, for example `net.third.party.cdb.Reader`
+- put the jar (and all its deps) in the desired folder, lets call is `ExtJar`
+- define the `IAS_EXTERNAL_JARS` environment variabl to point to the `ExtJar`
+- run IAS tools with the following in the command line: `-cdbClass net.third.party.cdb.Reader`
+
+See [Issue #178](https://github.com/IntegratedAlarmSystem-Group/ias/issues/178) for further details.
