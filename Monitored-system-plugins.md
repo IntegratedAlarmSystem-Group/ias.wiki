@@ -54,16 +54,16 @@ The configuration of a plugin consists at least of
 
 All those values need to be send to the plugin API. For plugins collecting a few number of monitor point values they can be hardcoded but for more complex situation it is better to have the configuration saved somewhere and read at startup or when convenient for the implementation.
 
-There are cases of plugins that cannot access the &brvbar;AS Configuraton DataBase (CDB) for example those that cannot access the network where the &brvbar;AS CDB runs so it does not make sense to provide a plugin configuration into the CDB.
-A plugin that runs as a component of a monitored system generally stores its configuration the configuration database of the monitored system. For example, a ALMA Common Software (ACS) Component its configuration in the ACS configuration database.
+There are situations in which plugins cannot access the &brvbar;AS Configuraton DataBase (CDB) for example those that cannot access the network where the &brvbar;AS CDB: in this case the configuration can be passed as JSON files. Starting from release 11.1, the plugins that can access the IAS CDB, the configuration can be read from the CDB using the unique ID of the plugin as a key.
+A plugin that runs as a component of a monitored system can store its configuration in the configuration database of the monitored system: for example, a ALMA Common Software (ACS) Component its configuration in the ACS configuration database.The IAS does not provide support for such a case being the monitored system unknown to the alarm system.
 
-The &brvbar;AS plugin API allows the developer to hardcode the configuration or store it as his/her prefers. The only support provided by the plugin API is the reading of the configuration from a user provided JSON file.
+The &brvbar;AS plugin API allows the developer to hardcode the configuration or store it as his/her prefers. The support provided by the plugin API is reading of the configuration from a user provided JSON file or from the IAS CDB (starting from v11.1).
 
-The user defined properties red from the JSON configuration file are saved in the System properties if not already present (i.e. java properties passed in the command line override the user defined properties set in the JSON configuration file).
+The user defined properties read from the JSON configuration file are saved in the System properties if not already present (i.e. java properties passed in the command line override the user defined properties set in the JSON configuration file).
 
 ### Configuration in a JSON file
 
-The configuration can be passed to the &brvbar;AS plugin API with a single JSON files with the following format:
+The configuration can be passed to the &brvbar;AS plugin API with a single JSON file with the following format:
 * plugin ID: the unique ID of this plugin i.e. there is only one plugin in the &brvbar;AS with this ID
 * sink server host and port: the host and port to send monitor point values and alarms to i.e. the BSDB; they way the host and port will be finally used depends on the adopted framework, if any
 * an array of user defined properties composed of key and value
@@ -86,6 +86,11 @@ Examples of valid and not valid JSON configuration files can be read from `plugi
 
 The time interval for the plugin is used to periodically send the value of a monitor point if its value did not change. Before sending, the validity is evaluated against the actual time stamp.
 In addition, each monitor point has a refresh rate in the configuration that is the rate at which the monitored system or the device produces a new sample. The implementation of the plugin, is supposed to offer a new value before the refresh rate elapses otherwise the monitor point will be marked as invalid when sent to the BSDB.
+
+### Configuration in the IAS CDB
+
+The configuration of the plugin can be read from the IAS CDB with the API provided by [`CdbReader`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/main/java/org/eso/ias/cdb/CdbReader.java) and [`CdbWriter`]https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/main/java/org/eso/ias/cdb/CdbWriter.java). It is available on both JSON and RDB implementations of the CDB.
+Reading the configuration is done passing the unique ID of the plugin. A constructor of the [`Plugin`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/plugin/src/main/java/org/eso/ias/plugin/Plugin.java) gets, as parameters, the data structure read from the CDB: the plugin configuration itself plus the global configuration of the IAS needed to get the URL of the BSDB, the HB frequency and so on.
 
 ### Runtime configuration
 
