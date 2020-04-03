@@ -89,7 +89,7 @@ In addition, each monitor point has a refresh rate in the configuration that is 
 
 ### Configuration in the IAS CDB
 
-The configuration of the plugin can be read from the IAS CDB with the API provided by [`CdbReader`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/main/java/org/eso/ias/cdb/CdbReader.java) and [`CdbWriter`]https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/main/java/org/eso/ias/cdb/CdbWriter.java). It is available on both JSON and RDB implementations of the CDB.
+The configuration of the plugin can be read from the IAS CDB with the API provided by [`CdbReader`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/main/java/org/eso/ias/cdb/CdbReader.java) and [`CdbWriter`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/main/java/org/eso/ias/cdb/CdbWriter.java). It is available on both JSON and RDB implementations of the CDB.
 Reading the configuration is done passing the unique ID of the plugin. A constructor of the [`Plugin`](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/plugin/src/main/java/org/eso/ias/plugin/Plugin.java) gets, as parameters, the data structure read from the CDB: the plugin configuration itself plus the global configuration of the IAS needed to get the URL of the BSDB, the HB frequency and so on.
 
 ### Runtime configuration
