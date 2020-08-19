@@ -15,3 +15,6 @@ The virtual appliance has gnome graphic environment but it is a minimal installa
 # Required tools
 
 ## Open JDK 11.x
+
+As root: ```dnf install java-11-openjdk```
+
