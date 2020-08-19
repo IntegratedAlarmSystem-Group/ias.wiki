@@ -6,4 +6,4 @@ Here we describe also the porting of the software to the new versions of the too
 
 # New operating system Centos 8.2
 
-We downloaded a new clean VirtualBox virtual machine from [linuxvmimages](https://www.linuxvmimages.com/images/centos-8/) with graphical support needed to run the IDE.
+We downloaded a new clean VirtualBox virtual machine from [linuxvmimages](https://www.linuxvmimages.com/images/centos-8/) with graphical support needed to run the IDE. Read the [instructions](https://www.linuxvmimages.com/how-to-use/how-to-import-vm-images-in-virtualbox/) to import the OVA in VirtualBox.
