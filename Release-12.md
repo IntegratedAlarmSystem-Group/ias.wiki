@@ -34,5 +34,8 @@ We install al the required tools from the dnf repos whenever possible. If a tool
   * download scala 2.13.x binaries from [scala-lang](https://www.scala-lang.org/download/)
   * uncompress the archive in ```/opt```
   * update the ```PATH``` environment variable in the ```.bash_profile```
+* kafka
+  * download the [kafka](https://kafka.apache.org/) version for scala 2.13 (2.6.0 as of today)
+  * uncompress the archibe in ```/opt```
 
 # Build the IAS
