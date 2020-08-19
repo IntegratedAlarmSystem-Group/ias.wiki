@@ -14,7 +14,6 @@ The virtual appliance has gnome graphic environment but it is a minimal installa
 
 # Required tools
 
-## Open JDK 11.x
-
-As root: ```dnf install java-11-openjdk```
+* Open JDK 11.x: as root: ```dnf install java-11-openjdk```
+* python3 (v3.6.8) is already installed but there is no symbolic link/alias to ```python```: you have to customize the system to invoke python3 as ```python```
 
