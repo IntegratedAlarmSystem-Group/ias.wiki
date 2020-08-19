@@ -20,6 +20,7 @@ We install al the required tools from the dnf repos whenever possible. If a tool
 
 * operating system tools
   * yum-utils (optional)
+  * git (if you want to build the IAS)
 * java
   * Open JDK 11.x: as root: ```dnf install java-11-openjdk```  and ```dnf install java-11-openjdk-devel```
   * ant: the version provided by the dnf repo requires jdk 8 i.e. installing would downgrade jdk to v1.8
