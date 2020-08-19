@@ -1,0 +1,9 @@
+# Introduction
+
+This wiki page describes all the steps to install and run the IAS with CentOS 8. 
+Upgrading of operating systems and tools (jdk, python, scala, kafka...) will be delivered with release 12. 
+Here we describe also the porting of the software to the new versions of the tools.
+
+# New operating system Centos 8.2
+
+We downloaded a new clean VirtualBox virtual machine from [linuxvmimages](https://www.linuxvmimages.com/images/centos-8/) with graphical support needed to run the IDE.
