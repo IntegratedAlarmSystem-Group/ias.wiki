@@ -52,6 +52,7 @@ The following environment variables must be set before building the IAS
 * ```IAS_ROOT```: the root of IAS where the jars are installed
 
 ## Build process
+* create the ```$IAS_ROOT``` folder: ```mkdir $IAS_ROOT```
 * clone the IAS repo from [github](https://github.com/IntegratedAlarmSystem-Group/ias)
 * ```cd ias```
 * prepare the envirnment sourcing ```ias/Tools/config/ias-bash-profile.sh```
