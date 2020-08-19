@@ -43,4 +43,16 @@ We install al the required tools from the dnf repos whenever possible. If a tool
 
 If you do not want to build the IAS but only run it, you can skip this step and install the jars provided for the IAS [release 12](https://github.com/IntegratedAlarmSystem-Group/ias/releases).
 
+## Environment variables
+
+The following environment variables must be set before building the IAS
+* ```JAVA_HOME```
+* ```JRE_HOME```
+* ```SCALA_HOME```
+* ```IAS_ROOT```: the root of IAS where the jars are installed
+
+## Build process
 * clone the IAS repo from [github](https://github.com/IntegratedAlarmSystem-Group/ias)
+* ```cd ias```
+* prepare the envirnment sourcing ```ias/Tools/config/ias-bash-profile.sh```
+* ```ant build```
