@@ -43,7 +43,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 ### Milestones
 * :heavy_check_mark: [Release 11.1](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v11.1) - Apr 2020
 * :heavy_check_mark: [Release 11](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v11) - Mar 2020
-* :heavy_check_mark: [[Release 10.1]] - May 2019
+* :heavy_check_mark: [Release 10.1](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/10.1) - May 2019
 * :heavy_check_mark: [[Release 10.x]] - March 2019
 * :heavy_check_mark: [[Release 9.x]] - March 2019
 * :heavy_check_mark: [[Release 8.x]] - December 2018
