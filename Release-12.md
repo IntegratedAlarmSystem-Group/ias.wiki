@@ -12,6 +12,8 @@ Before running the virtual machine set 2 network adapters: host-only and NAT. Af
 
 The virtual appliance has gnome graphic environment but it is a minimal installation.
 
+It is recommended to install the  Extra Packages for Enterprise Linux (EPEL): ```dnf install epel-repo```
+
 # Required tools
 
 We install al the required tools from the dnf repos whenever possible. If a tool needs to be installed manually, we will install it in ```/opt```.
