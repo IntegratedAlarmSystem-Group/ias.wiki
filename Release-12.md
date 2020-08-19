@@ -13,3 +13,5 @@ Before running the virtual machine set 2 network adapters: host-only and NAT. Af
 The virtual appliance has gnome graphic environment but it is a minimal installation.
 
 # Required tools
+
+## Open JDK 11.x
