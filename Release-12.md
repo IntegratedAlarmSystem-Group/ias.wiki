@@ -18,6 +18,8 @@ It is recommended to install the  Extra Packages for Enterprise Linux (EPEL): ``
 
 We install al the required tools from the dnf repos whenever possible. If a tool needs to be installed manually, we will install it in ```/opt```.
 
+* operating system tools
+  * yum-utils (optional)
 * java
   * Open JDK 11.x: as root: ```dnf install java-11-openjdk```  and ```dnf install java-11-openjdk-devel```
   * ant: the version provided by the dnf repo requires jdk 8 i.e. installing would downgrade jdk to v1.8
