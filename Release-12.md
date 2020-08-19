@@ -4,8 +4,12 @@ This wiki page describes all the steps to install and run the IAS with CentOS 8.
 Upgrading of operating systems and tools (jdk, python, scala, kafka...) will be delivered with release 12. 
 Here we describe also the porting of the software to the new versions of the tools.
 
-# Setting the Centos 8.2 virtual machine
+# Centos 8.2 virtual machine
 
 We downloaded a new clean VirtualBox virtual machine from [linuxvmimages](https://www.linuxvmimages.com/images/centos-8/) with graphical support needed to run the IDE. Read the [instructions](https://www.linuxvmimages.com/how-to-use/how-to-import-vm-images-in-virtualbox/) to import the OVA in VirtualBox.
 
 Before running the virtual machine set 2 network adapters: host-only and NAT. After starting the appliance, check that all the networks are connected then, as root, update the operating system and reboot.
+
+The virtual appliance has gnome graphic environment but it is a minimal installation.
+
+# Required tools
