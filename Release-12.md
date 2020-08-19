@@ -31,7 +31,8 @@ We install al the required tools from the dnf repos whenever possible. If a tool
     * there is no symbolic link/alias to ```python```: you have to customize the system to invoke python3 as ```python``` for example setting an alias in ```.bashrc``` or setting ```alternatives``` with ```alternatives --set python /usr/bin/python3```
     * repeat the same procedure for ```pip3``` 
 * scala (the version in the repository is 2.10.0 that is too old for the IAS: we install a version from scala-lang website)
-  * download scala binaries from [scala-lang](https://www.scala-lang.org/download/)
+  * download scala 2.13.x binaries from [scala-lang](https://www.scala-lang.org/download/)
   * uncompress the archive in ```/opt```
+  * update the ```PATH``` environment variable in the ```.bash_profile```
 
 # Build the IAS
