@@ -27,6 +27,7 @@ We install al the required tools from the dnf repos whenever possible. If a tool
     * download the latest ant binary version from [apache](https://ant.apache.org/): v1.10.8 as of today
     * uncompress the archive in opt, it will create the folder ```/opt/apache-ant-1.10.8```
     * ensure the newly created folder is in the path by setting the ```PATH``` environment variable in the ```.bash_profile```
+  * ant-contrib: copying the jar in ```ANT_HOME/lib```
 * python
   * python v3.6.8 is already installed
     * there is no symbolic link/alias to ```python```: you have to customize the system to invoke python3 as ```python``` for example setting an alias in ```.bashrc``` or setting ```alternatives``` with ```alternatives --set python /usr/bin/python3```
