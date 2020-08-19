@@ -32,3 +32,4 @@ We install al the required tools from the dnf repos whenever possible. If a tool
     * repeat the same procedure for ```pip3``` 
 * scala (the version in the repository is 2.10.0 that is too old for the IAS: we install a version from scala-lang website)
 
+# Build the IAS
