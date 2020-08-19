@@ -6,7 +6,9 @@ The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) (&
 
 The &brvbar;AS source code is released under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
 
-To install and run the &brvbar;AS, read the [[installation howto|Build-and-run]].
+To install and run the &brvbar;AS, (&brvbar;AS versions before and including 11.1) read the [[installation howto|Build-and-run]]. 
+From release 12, the &brvbar;AS runs with a CentOS 8.2 and new version of the tools. 
+The porting effort as well as the guide for installing and runnning &brvbar;AS with the new operating system can be found [here](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-12).
 
 Developer and user help will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki):
 * API of the latest release:
