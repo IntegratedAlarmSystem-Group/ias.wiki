@@ -24,6 +24,8 @@ We install al the required tools from the dnf repos whenever possible. If a tool
   * Open JDK 11.x: as root: ```dnf install java-11-openjdk```  and ```dnf install java-11-openjdk-devel```
   * ant: the version provided by the dnf repo requires jdk 8 i.e. installing would downgrade jdk to v1.8
     * download the latest ant binary version from [apache](https://ant.apache.org/): v1.10.8 as of today
+    * uncompress the archive in opt, it will create the folder ```/opt/apache-ant-1.10.8```
+    * ensure the newly created folder is in the path by setting the ```PATH``` environment variable in the ```.bash_profile```
 * python
   * python v3.6.8 is already installed
     * there is no symbolic link/alias to ```python```: you have to customize the system to invoke python3 as ```python``` for example setting an alias in ```.bashrc``` or setting ```alternatives``` with ```alternatives --set python /usr/bin/python3```
