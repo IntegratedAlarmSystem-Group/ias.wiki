@@ -39,3 +39,7 @@ We install al the required tools from the dnf repos whenever possible. If a tool
   * uncompress the archibe in ```/opt```
 
 # Build the IAS
+
+If you do not want to build the IAS but only run it, you can skip this step and install the jars provided for the IAS [release 12](https://github.com/IntegratedAlarmSystem-Group/ias/releases).
+
+* clone the IAS repo from [github](https://github.com/IntegratedAlarmSystem-Group/ias)
