@@ -20,16 +20,13 @@ We install al the required tools from the dnf repos whenever possible. If a tool
 
 * operating system tools
   * yum-utils (optional)
+* building tools (optional, if you want to build the IAS from the sources)
   * git (if you want to build the IAS)
+  * [Waf](https://waf.io/) build tool (ant has been replaced by Waf because ant does not support scala compilation since scala version 2.13)
 * java
   * Open JDK 11.x: as root: ```dnf install java-11-openjdk```  and ```dnf install java-11-openjdk-devel```
-  * ant: the version provided by the dnf repo requires jdk 8 i.e. installing would downgrade jdk to v1.8
-    * download the latest ant binary version from [apache](https://ant.apache.org/): v1.10.8 as of today
-    * uncompress the archive in opt, it will create the folder ```/opt/apache-ant-1.10.8```
-    * ensure the newly created folder is in the path by setting the ```PATH``` environment variable in the ```.bash_profile```
-  * ant-contrib: copying the jar in ```ANT_HOME/lib```
 * python
-  * python v3.6.8 is already installed
+  * python v3.6.8 is already part of the operating system
     * there is no symbolic link/alias to ```python```: you have to customize the system to invoke python3 as ```python``` for example setting an alias in ```.bashrc``` or setting ```alternatives``` with ```alternatives --set python /usr/bin/python3```
     * repeat the same procedure for ```pip3``` 
 * scala (the version in the repository is 2.10.0 that is too old for the IAS: we install a version from scala-lang website)
@@ -53,8 +50,7 @@ The following environment variables must be set before building the IAS
 * ```IAS_ROOT```: the root of IAS where the jars are installed
 
 ## Build process
-* create the ```$IAS_ROOT``` folder: ```mkdir $IAS_ROOT```
 * clone the IAS repo from [github](https://github.com/IntegratedAlarmSystem-Group/ias)
 * ```cd ias```
-* prepare the envirnment sourcing ```ias/Tools/config/ias-bash-profile.sh```
-* ```ant build```
+* prepare the environment sourcing ```ias/Tools/config/ias-bash-profile.sh```
+
