@@ -59,8 +59,8 @@ Gradle will download and install all the required java packages from maven repos
 
 # Changes from previous version
 * the structure of ```$IAS_ROOT/lib``` has been changed:
-** IAS jar files are installed in ```$IAS_ROOT/lib```
-** IAS external jar files are installed ```$IAS_ROOT/lib/ExtLibs```
-** python files are installed in ```$IAS_ROOT/libb/python3.6/site-packages```
+  * IAS jar files are installed in ```$IAS_ROOT/lib```
+  * IAS external jar files are installed ```$IAS_ROOT/lib/ExtLibs```
+  * python files are installed in ```$IAS_ROOT/libb/python3.6/site-packages```
 * python 3 is invoked as ```python3``` to avoid confusion with other installed versions of python
 * it is not needed anymore to set the programing language in the ```iasRun``` command (i.e. ```-l``` command line parameter must be removed)
