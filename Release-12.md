@@ -4,7 +4,7 @@ This wiki page describes all the steps to install and run the IAS.
 Upgrading of operating systems and tools (jdk, python, scala, kafka...) will be delivered with release 12. 
 Here we describe also the porting of the software to the new versions of the tools.
 
-# Required tools
+## Required tools
 
 Required tools are installed through operating system tools like `dnf` or `apt`. Release 12 has been tested with Centos and Ubuntu.
 Tools that require a manual installation will be put in ```/opt``` but you can freely choose a different folder.
@@ -20,7 +20,7 @@ The following tools must be installed
   * download the [kafka](https://kafka.apache.org/) version for scala 2.13 (3.3.1 as of today)
   * uncompress the archive in `/opt`
 
-# Enviroment
+## Enviroment
 * Setup the environment variables
     * `IAS_ROOT`: the folder where IAS binaries and configuration files are installed (the IAS_ROOT can be downloaded from [github](https://github.com/IntegratedAlarmSystem-Group/ias/releases))
     * `KAFKA_HOME`: the folder where kafka has been installed
