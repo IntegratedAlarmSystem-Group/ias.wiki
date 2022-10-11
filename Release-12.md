@@ -35,11 +35,11 @@ The following tools must be installed
 Gradle will download and install all the required java packages from maven repository.
 Binaries and configuration files will be installed into the `$IAS_ROOT`
 
-# Changes from previous version
+## Changes from previous version
 * no need to define `JAVA_HOME` and `JRE_HOME` environment variables
 * the structure of `$IAS_ROOT/lib` has been changed:
   * IAS jar files are installed in `$IAS_ROOT/lib`
   * external jars are installed `$IAS_ROOT/lib/ExtLibs`
   * python files are installed in `$IAS_ROOT/lib/python3.x/site-packages`
-* python 3 is invoked as `python3` to avoid confusion with other installed versions of python
-* it is not needed anymore to set the programing language in the ```iasRun``` command (i.e. `-l|--language` command line parameter must not be used)
+* python code is invoked as `python3` to avoid confusion with other installed versions of python
+* it is not needed anymore to set the programming language in the `iasRun` command: `-l|--language` command line parameter must not be used
