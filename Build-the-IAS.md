@@ -4,7 +4,8 @@ The steps reported below are for v12+; you can find the instruction for or older
 # Prerequisite
 
 The following are needed to build the &brvbar;AS from github sources:
-- clone &brvbar;AS from github: it will create a folder named `ias`
+- clone &brvbar;AS from github: `git clone https://gitlab.com/acaproni/homecockpit.git`
+- checkout the version to build from the [&brvbar;AS releases](https://github.com/IntegratedAlarmSystem-Group/ias/releases): for example `git checkout tags/v12.0 -b release/Release12.0` 
 - download and install [apache kafka](https://kafka.apache.org): we install kafka in `/opt` but it is not mandatory. The version of kafka to install can be found in `ias/settings.gradle.kts`
 - define the `KAFKA_HOME` environment variable to the folder where you installed kafka for example `/opt/kafka` 
 - java sdk (v11+, openjdk 11 recommended) must be installed from the operating system
