@@ -24,22 +24,15 @@ The following tools must be installed
 * Setup the environment variables
     * `IAS_ROOT`: the folder where IAS binaries and configuration files are installed (the IAS_ROOT can be downloaded from [github](https://github.com/IntegratedAlarmSystem-Group/ias/releases))
     * `KAFKA_HOME`: the folder where kafka has been installed
+    * `JAVA_HOME`: the folder where java has been installed
 * source `ias/Tools/config/ias-bash-profile.sh`
 
-## Build process
-* clone the IAS repo from [github](https://github.com/IntegratedAlarmSystem-Group/ias)
-* `cd ias`
-* prepare the environment sourcing `ias/Tools/config/ias-bash-profile.sh`
-* run `./gradlew build install`
-
-Gradle will download and install all the required java packages from maven repository.
-Binaries and configuration files will be installed into the `$IAS_ROOT`
-
 ## Changes from previous version
-* no need to define `JAVA_HOME` and `JRE_HOME` environment variables
+* no need to define `JRE_HOME` environment variable
 * the structure of `$IAS_ROOT/lib` has been changed:
   * IAS jar files are installed in `$IAS_ROOT/lib`
   * external jars are installed `$IAS_ROOT/lib/ExtLibs`
   * python files are installed in `$IAS_ROOT/lib/python3.x/site-packages`
 * python code is invoked as `python3` to avoid confusion with other installed versions of python
 * it is not needed anymore to set the programming language in the `iasRun` command: `-l|--language` command line parameter must not be used
+* the struct of the modules of the sub-projects has been changed to adhere to gradle standards
