@@ -11,10 +11,11 @@ The following are needed to build the &brvbar;AS from github sources:
 - define the `JAVA_HOME` environment variable to the folder where jdk has been installed, for example `/etc/alternatives/java_sdk`
 - download and install [scala](https://www.scala-lang.org): we install scala in `opt` but it is not mandatory. The version of scala to install must be equal or greater than the one in `ias/settings.gradle.kts`
 - define the `SCALA_HOME` environment variable to the folder where scala has been installed, for example `/opt/scala`
+- install [jep](https://github.com/ninia/jep) 
 - define the `IAS_ROOT` environment variable to the path of an empty folder where the binaries will be installed
 - source `ias/Tools/config/ias-bash-profile.sh`
 
-Preparing the environment is usually delegated to `.bash_profile` or `.bashrc`. The following is an example:
+Preparing the environment is usually delegated to `.bash_profile` or `.bashrc` like for example:
 ```
 # User specific environment and startup programs
 export SCALA_HOME=/opt/scala
