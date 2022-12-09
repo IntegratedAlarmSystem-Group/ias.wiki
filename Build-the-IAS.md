@@ -4,7 +4,12 @@ The steps reported below are for v12+; you can find the instruction for or older
 # Prerequisite
 
 The following are needed to build the &brvbar;AS from the sources:
+- download and install [apache kafka](https://kafka.apache.org): we install kafka in `/opt` but it is not mandatory. The version of kafka to install can be found in `ias/settings.gradle.kts`
+- define the `KAFKA_HOME` environment variable to the folder where you installed kafka for example `/opt/kafka`
+- java sdk (v11+, openjdk 11 recommended) must be installed from the operating system
+- define the `JAVA_HOME` environment variable to the folder where jdk has been installed, for example `/etc/alternatives/java_sdk`
 - define the `IAS_ROOT` environment variable to the path of an empty folder where the binaries will be installed
+
 # Build system
 
 &brvbar;AS uses [`gradle`](https://gradle.org) to build the sources. , &brvbar;AS provides a script to be used while writing of the `build.xml` files of each modules. The purpose of the script is, from one side, to shorten and simplify the build configuration of each module and from the other side, to ensure that all the builds and folders are consistent along the project.
