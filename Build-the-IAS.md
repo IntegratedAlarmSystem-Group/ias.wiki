@@ -3,7 +3,8 @@ The steps reported below are for v12+; you can find the instruction for or older
 
 # Prerequisite
 
-The following are needed to build the &brvbar;AS from the sources:
+The following are needed to build the &brvbar;AS from github sources:
+- clone &brvbar;AS from github: it will create a folder named `ias`
 - download and install [apache kafka](https://kafka.apache.org): we install kafka in `/opt` but it is not mandatory. The version of kafka to install can be found in `ias/settings.gradle.kts`
 - define the `KAFKA_HOME` environment variable to the folder where you installed kafka for example `/opt/kafka` 
 - java sdk (v11+, openjdk 11 recommended) must be installed from the operating system
@@ -11,6 +12,23 @@ The following are needed to build the &brvbar;AS from the sources:
 - download and install [scala](https://www.scala-lang.org): we install scala in `opt` but it is not mandatory. The version of scala to install must be equal or greater than the one in `ias/settings.gradle.kts`
 - define the `SCALA_HOME` environment variable to the folder where scala has been installed, for example `/opt/scala`
 - define the `IAS_ROOT` environment variable to the path of an empty folder where the binaries will be installed
+- source `ias/Tools/config/ias-bash-profile.sh`
+
+Preparing the environment is usually delegated to `.bash_profile` or `.bashrc`. The following is an example:
+```
+# User specific environment and startup programs
+export SCALA_HOME=/opt/scala
+export JAVA_HOME=/etc/alternatives/java_sdk
+export KAFKA_HOME=/opt/kafka
+
+export PATH=$PATH:$SCALA_HOME/bin
+
+export LD_LIBRARY_PATH="/usr/local/lib64/python3.6/site-packages/jep:$LD_LIBRARY_PATH"
+
+export IAS_ROOT=$HOME/IasRoot
+
+. ias-bash-profile.sh
+```
 
 # Build system
 
