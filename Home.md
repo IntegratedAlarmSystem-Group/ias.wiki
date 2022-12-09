@@ -16,7 +16,7 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
   * [scaladoc](https://integratedalarmsystem-group.github.io/apidocs/scala/index.html) 
   * [pydoc](https://integratedalarmsystem-group.github.io/apidocs/python) 
 * Developer wiki pages
-    * [[Build system and module structure|Build-with-ant]]
+    * [[Build system and module structure|Build-the-IAS]]
     * [[Deployment]]
     * [[Configuration database|ConfigurationDatabase]]
     * [[Plugins|Monitored-system-plugins]]: how to feed the IAS with alarms and monitor points
