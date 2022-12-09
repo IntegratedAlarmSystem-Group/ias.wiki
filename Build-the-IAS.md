@@ -93,3 +93,35 @@ or
 
 The latter is suggested as it builds the sources and takes care of all the dependencies before running the tests.
 
+## Customization of the build of a sub-project
+
+The build settings of each sub-projects goes in `<SubProject>/build.gradle.kts`.
+It includes the &brvbar;AS plugin for the build and the plugins for the all the programming languages used by the sub-project but plugin that is entirely handled by the &brvbar;AS plugin.
+For example:
+```
+plugins {
+    scala
+    java
+    `java-library-distribution`
+    id("org.eso.ias.build.plugin")
+}
+```
+
+Dependency from other sub-project and third-party tools is as in the following example: 
+```
+dependencies {
+    val g = project.gradle
+    if (g is ExtensionAware) {
+      val extension = g as ExtensionAware
+      implementation(extension.extra["scala-library"].toString())
+      implementation(extension.extra["scalatest"].toString())
+      ...
+      implementation("com.datastax.cassandra:cassandra-driver-core:3.6.0")
+    }
+
+    implementation(project(":Tools"))
+    implementation(project(":Cdb"))
+}
+```
+
+Global dependency from external tools are taken from extensions.extra (and defined in `ias/settings.gradle.kts`) while third-party tools used exclusively by a sub-project are specified in `<SubProject>/build.gradle.kts`
