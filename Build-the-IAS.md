@@ -34,9 +34,13 @@ export IAS_ROOT=$HOME/IasRoot
 
 # Build system
 
-&brvbar;AS uses [`gradle`](https://gradle.org) to build the sources. , &brvbar;AS provides a script to be used while writing of the `build.xml` files of each modules. The purpose of the script is, from one side, to shorten and simplify the build configuration of each module and from the other side, to ensure that all the builds and folders are consistent along the project.
+&brvbar;AS uses [`gradle`](https://gradle.org) to build the sources: there is no need to install gradle as `gradlew` is part of the sources
 
-Each `build.xml` in the &brvbar;AS must include the build script, `CommonAnt.xml` and invoke the targets it provides for cleaning, building and installing.
+To build and install &brvbar;AS in `IAS_ROOT`:
+```
+>cd ias
+>./gradlew build install
+```
 
 ## &brvbar;AS module structure
 
