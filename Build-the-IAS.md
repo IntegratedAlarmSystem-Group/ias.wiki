@@ -1,9 +1,13 @@
 This page describes how to build the &brvbar;AS from the command line.
 The steps reported below are for v12+; you can find the instruction for or older versions (i.e. before v12) in [[How-to-build-an-older-release]].
 
+# Prerequisite
+
+The following are needed to build the &brvbar;AS from the sources:
+- define the `IAS_ROOT` environment variable to the path of an empty folder where the binaries will be installed
 # Build system
 
-`ant` is the tool used to build, &brvbar;AS provides a script to be used while writing of the `build.xml` files of each modules. The purpose of the script is, from one side, to shorten and simplify the build configuration of each module and from the other side, to ensure that all the builds and folders are consistent along the project.
+&brvbar;AS uses [`gradle`](https://gradle.org) to build the sources. , &brvbar;AS provides a script to be used while writing of the `build.xml` files of each modules. The purpose of the script is, from one side, to shorten and simplify the build configuration of each module and from the other side, to ensure that all the builds and folders are consistent along the project.
 
 Each `build.xml` in the &brvbar;AS must include the build script, `CommonAnt.xml` and invoke the targets it provides for cleaning, building and installing.
 
