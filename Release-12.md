@@ -13,7 +13,7 @@ The following tools must be installed
 * JDK 11.x: we use the open jdk distribution
 * python v3.6 is normally part of the operating system (IAS run python by using the `python3` in bash)
 * scala must be installed only if you need to build the sources 
-  * download scala 3.x binaries from [scala-lang](https://www.scala-lang.org/download/) (v3.2.0 as of today)
+  * download scala 3.x binaries from [scala-lang](https://www.scala-lang.org/download/) (v3.2.1 as of today)
   * uncompress the archive in `/opt`
   * update the `PATH` environment variable in the `.bash_profile`
 * kafka
