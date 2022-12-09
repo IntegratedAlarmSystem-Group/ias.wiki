@@ -48,7 +48,7 @@ To build and install &brvbar;AS in `IAS_ROOT`:
 ## &brvbar;AS module structure and build process details
 
 &brvbar;AS sources are composed of a main project, `ias` and many subproject.
-The build is orchestrated by a gradle kotlin plugin in `ias/buildSrc` whose usage is transparent during the build process.
+The build is orchestrated by a gradle kotlin plugin (org.eso.ias.build.plugin) whose sources are in `ias/buildSrc`; the usage of the plugin is transparent during the build process.
 
 All the sources files in a subproject are in the `src/main` or `src/test`: those folders contain a subfolder for each programming language of the subproject for example `src/main/scala` or `src/main/python`. &brvbar;AS supports java, scala, python. 
 
