@@ -1,5 +1,5 @@
 This page describes how to build the &brvbar;AS from the command line.
-The steps reported below are for v12+; you can find the instruction for or older versions (i.e. before v12) in
+The steps reported below are for v12+; you can find the instruction for or older versions (i.e. before v12) in [[How-to-build-an-older-release]].
 
 # Build system
 
