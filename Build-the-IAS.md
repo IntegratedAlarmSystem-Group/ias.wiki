@@ -1,6 +1,8 @@
 This page describes how to build the &brvbar;AS from the command line.
 The steps reported below are for v12+; you can find the instruction for or older versions (i.e. before v12) in [[How-to-build-an-older-release]].
 
+&brvbar;AS has been tested in the ubuntu and fedora core linux distributions.
+
 # Prerequisite
 
 The following are needed to build the &brvbar;AS from github sources:
@@ -10,6 +12,7 @@ The following are needed to build the &brvbar;AS from github sources:
 - define the `KAFKA_HOME` environment variable to the folder where you installed kafka for example `/opt/kafka` 
 - java sdk (v11+, openjdk 11 recommended) must be installed from the operating system
 - define the `JAVA_HOME` environment variable to the folder where jdk has been installed, for example `/etc/alternatives/java_sdk`
+- ensure python v3 is installed from the operating system
 - download and install [scala](https://www.scala-lang.org): we install scala in `opt` but it is not mandatory. The version of scala to install must be equal or greater than the one in `ias/settings.gradle.kts`
 - define the `SCALA_HOME` environment variable to the folder where scala has been installed, for example `/opt/scala`
 - install [jep](https://github.com/ninia/jep) 
@@ -44,48 +47,20 @@ To build and install &brvbar;AS in `IAS_ROOT`:
 
 ## &brvbar;AS module structure
 
-All the sources files are in the `src` or `test` folder of the module depending on the programming language. &brvbar;AS supports java, scala, python scripts and python modules. 
+&brvbar;AS sources are composed of a main project, `ias` and many subproject.
+The build is orchestrated by a gradle kotlin plugin in `ias/buildSrc` whose usage is transparent during the build process.
+
+All the sources files in a subproject are in the `src/main` or `src/test`: those folders contain a subfolder for each programming language of the subproject for example `src/main/scala` or `src/main/python`. &brvbar;AS supports java, scala, python. 
 
 The structure of a module is fixed. To create a new module, use `iasCreateModule.py` with the name of the module. The script creates all the folders and add the LGPL v3 license file.
 
 The structure of a module is defined in the `FoldersOfAModule.template` template files in that changing the name and position of the folders can be done by customizing the template without any change in the `iasCreateModule.py` script.
 
-The following is the structure of a &brvbar;AS module name `iasmodule`:
-```
-iasmodule
- +| src
-   +| main
-      +| scala
-      +| java
-      +| python
-      +| resources
-       | build.xml
-    +| test
-      +| scala
-      +| java
-      +| python
-      +| resources
-       | build.xml
-   +| cdb
-     +| Supervisor
-     +| Dasus
-     +| Asce
-     +| Iasio
- +| extTools
- +| bin
- +| lib
-   +| python
-   +| ExtTools
- +| classes
- +| config
- +| logs
-```
+`src/main` contains the sources of the module in one folder for each supported programming language. Python scripts go in the `python` folder while python modules go in a sub folder of the `python` folder itself.
 
-`src` contains the sources of the module in one folder for each supported programming language. Python scripts go in the `python` folder while python modules go in a sub folder of the `python` folder itself.
+The `src/main/resources` contains files to be added to the jar during the build, like xml configuration files. The path given in `resources` is preserved in the jar file.
 
-The `resources` folder contains files to be added to the jar, like xml configuration files. The path the have in `resources` is preserved in the jar file.
-
-`build.xml` is the user provided script for the building. It basically is a customization of the build script provided by the &brvbar;AS.
+Sub project building customization is in `<SubProject>/build.gradle.kts`.
 
 `test` folders contain source for testing and a [[configuration database|ConfigurationDatabase]] to be used for testing.
 
