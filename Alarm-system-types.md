@@ -1,7 +1,7 @@
 Monitor point values and alarms are collected from the remote monitored system by plugins and sent to the back stage database (BSDB) of the integrated alarm system. 
 Such values are converted to the datatype used by the core of the IAS before being digested by ASCEs and DASUs.
 
-Monitor point and values produced by plugins and those produced by ASCEs and DASUs are sent around as JSON formatted strings. 
+Monitor points and values produced by plugins and those produced by ASCEs and DASUs are sent in the BSDB as JSON formatted strings. 
 
 The format of the JSON strings sent by plugins and those circulating into the BSDB are different as they cover different purposes.
 
