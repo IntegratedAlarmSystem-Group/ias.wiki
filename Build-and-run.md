@@ -21,7 +21,6 @@ The bug has been fixed but you need to install a newer version of ant:
 The following tools must be installed on the linux box:
 * ant
 * ant-contrib
-* maven
 * java jdk 1.8 (at the present we adopt [OpenJDk](http://openjdk.java.net/))
 * [scala](http://www.scala-lang.org/) v.2.12.10 (successfully tested also with v2.12.6)
 * python 3.5
