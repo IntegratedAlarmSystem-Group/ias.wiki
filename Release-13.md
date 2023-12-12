@@ -14,6 +14,12 @@ Having a local installation might be useful for developing and debugging.
 
 In these notes, we assume a local installation of scala to be in /opt/scala.
 
+## Python
+
+python is usually already installed otherwise it must be installed from the operating system.
+IAS needs python 3+ with the exclusion of v3.12 because, at the time of writing, it does not allow to build/deploy PySide6 GUIs like the AlamrGUI.
+If you do not need the GUI, then python 3.12 can also be used.
+
 ## Kafka
 Download and install [kafka](https://kafka.apache.org). A local installation is useful as some IAS software delegates to kafka software.
 A remote installation suffices to run the alarm system.
