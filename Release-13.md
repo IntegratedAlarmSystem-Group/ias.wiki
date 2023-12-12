@@ -22,3 +22,5 @@ The IasRoot of a IAS release is available on [github](https://github.com/Integra
 This installation is suggested for expert user as it did not show missing dependencies.
 
 For less expert users of the IAs, we suggest to build the IAS from the sources that can be downloaded from the the [IAS releases page](https://github.com/IntegratedAlarmSystem-Group/ias/releases) on from the git url in [github](https://github.com/IntegratedAlarmSystem-Group/ias).
+
+These notes show the steps to build the IAS from the sources, assuming they have been already downloaded.
