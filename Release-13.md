@@ -16,3 +16,5 @@ Download and install [kafka](https://kafka.apache.org). A local installation is 
 A remote installation suffices to run the alarm system.
 
 In these notes, we assume a local installation of kafka to be in /opt/kafka.
+
+A basic configuration for kafka is provided by IAS: it is not suitable for running in operation but can be used for developing and debugging.
