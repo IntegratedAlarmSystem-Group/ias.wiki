@@ -26,5 +26,8 @@ For less expert users of the IAs, we suggest to build the IAS from the sources t
 These notes show the steps to build the IAS from the sources, assuming they have been already downloaded.
 
 Before building ensure the environment has the following variables:
+
+| Variable   | Value     |
+|------------|-----------|
 | SCALA_HOME | /opt/scala|
 | KAFKA_HOME | opt/scala |
