@@ -32,7 +32,7 @@ A basic configuration for kafka is provided by IAS: it is not suitable for runni
 ## Other dependencies
 - [confluent-kafka](https://github.com/confluentinc/confluent-kafka-python) is needed to connect to kafka from python
 - [jep](https://github.com/ninia/jep) is required to run python code from java.
-- PySide6 is needed for python GUIs
+- [PySide6](https://pypi.org/project/PySide6/) is needed for python GUIs
 
 # Installation
 The IasRoot of a IAS release is available on [github](https://github.com/IntegratedAlarmSystem-Group/ias/releases): to install it is enough to unzip the archive and setup the environment.
