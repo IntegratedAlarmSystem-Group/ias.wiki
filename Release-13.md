@@ -36,9 +36,13 @@ Before building ensure the environment has the following variables:
 
 | Variable   | Value     |
 |------------|-----------|
+| JAVA_HOME  | /usr/lib/jvm/java-17-openjdk-amd64 |
 | SCALA_HOME | /opt/scala|
 | KAFKA_HOME | opt/scala |
 | IAS_ROOT   | $HOME/IasRoot |
+
+JAVA_HOME depends on where it has been installed from th eoperating system tool. 
+It varies depending on the linux distribution and other factors as such the usage of alternatives.
 
 IAS_ROOT is the folder where IAS binaries will be installed. 
 
