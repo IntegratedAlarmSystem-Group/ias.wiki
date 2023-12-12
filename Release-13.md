@@ -31,3 +31,4 @@ Before building ensure the environment has the following variables:
 |------------|-----------|
 | SCALA_HOME | /opt/scala|
 | KAFKA_HOME | opt/scala |
+| IAS_ROOT   | $HOME/IasRoot |
