@@ -59,3 +59,32 @@ To build the sources execute:
 > cd ias
 > ./gradlew build install
 ```
+
+## Post installation tasks
+
+### Environment
+To setup your environment to run IAS tools, you need to source ``$IAS_ROOT/config/ias-bash-profile.sh``: we suggest to source by adding a line to .bashrc or .bash_profile.
+
+### Kafka and zookeeper
+
+If you do not already have a configuration for zookeeper and kafka, you can use the configurations provided by IAS:
+```
+>sudo su -
+...
+>cp $IAS_ROOT/config/zoo.cfg /opt/kafka/config/zookeeper.properties
+>cp $IAS_ROOT/config/kafka-server.properties /opt/kafka/config/server.properties
+```
+
+A script, to be executed as root, help running the kafka and zookeeper services needed by the IAS:
+```
+> sudo su -
+...
+>export KAFKA_HOME=/opt/kafka
+>$IAS_ROOT/bin/startIasServices
+$IAS_ROOT/bin/startIasServices
+Cleaning folders...
+Starting zookeeper...
+Starting kafka...
+Done
+>
+```
