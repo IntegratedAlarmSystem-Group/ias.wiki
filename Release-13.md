@@ -1,5 +1,3 @@
-# Installation
-
 # Prerequisites
 
 ## Scala
@@ -18,3 +16,9 @@ A remote installation suffices to run the alarm system.
 In these notes, we assume a local installation of kafka to be in /opt/kafka.
 
 A basic configuration for kafka is provided by IAS: it is not suitable for running in operation but can be used for developing and debugging.
+
+# Installation
+The IasRoot of a IAS release is available on [github](https://github.com/IntegratedAlarmSystem-Group/ias/releases): to install it is enough to unzip the archive and setup the environment.
+This installation is suggested for expert user as it did not show missing dependencies.
+
+For less expert users of the IAs, we suggest to build the IAS from the sources that can be downloaded from the the [IAS releases page](https://github.com/IntegratedAlarmSystem-Group/ias/releases) on from the git url in [github](https://github.com/IntegratedAlarmSystem-Group/ias).
