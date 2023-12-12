@@ -75,7 +75,7 @@ If you do not already have a configuration for zookeeper and kafka, you can use 
 >cp $IAS_ROOT/config/kafka-server.properties /opt/kafka/config/server.properties
 ```
 
-A script, to be executed as root, help running the kafka and zookeeper services needed by the IAS:
+If you do not want to configure kafka and zookeper as linux serviuces, a script, to be executed as root, helps running kafka and zookeeper needed by the IAS:
 ```
 > sudo su -
 ...
