@@ -41,10 +41,10 @@ Before building ensure the environment has the following variables:
 | KAFKA_HOME | opt/scala |
 | IAS_ROOT   | $HOME/IasRoot |
 
-JAVA_HOME depends on where it has been installed from the operating system tool. 
+``JAVA_HOME`` depends on where it has been installed from the operating system tool. 
 It varies depending on the linux distribution and other factors as such the usage of alternatives.
 
-IAS_ROOT is the folder where IAS binaries will be installed. 
+``IAS_ROOT`` is the folder where IAS binaries will be installed. 
 
 ## Build
 
