@@ -36,3 +36,11 @@ Before building ensure the environment has the following variables:
 | IAS_ROOT   | $HOME/IasRoot |
 
 IAS_ROOT is the folder where IAS binaries will be installed. 
+
+## Build
+
+To build the sources execute:
+```
+> cd ias
+> ./gradlew build install
+```
