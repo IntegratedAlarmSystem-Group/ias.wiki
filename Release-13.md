@@ -29,6 +29,11 @@ In these notes, we assume a local installation of kafka to be in /opt/kafka.
 
 A basic configuration for kafka is provided by IAS: it is not suitable for running in operation but can be used for developing and debugging.
 
+## Other dependencies
+- [confluent-kafka]() is needed to connect to kafka from python
+- [jep](https://github.com/ninia/jep) is required to run python code from java.
+- PySide6 is needed for python GUIs
+
 # Installation
 The IasRoot of a IAS release is available on [github](https://github.com/IntegratedAlarmSystem-Group/ias/releases): to install it is enough to unzip the archive and setup the environment.
 This installation is suggested for expert user as it did not show missing dependencies.
