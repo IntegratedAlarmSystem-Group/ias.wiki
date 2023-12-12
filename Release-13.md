@@ -18,7 +18,7 @@ In these notes, we assume a local installation of scala to be in /opt/scala.
 
 python is usually already installed otherwise it must be installed from the operating system.
 IAS needs python 3+.
-Python 3.12, at the time of writing, does not allow to build/deploy PySide6 GUIs like the AlarmGUI because pyside6-deploy .
+Python 3.12, at the time of writing, does not allow to build/deploy PySide6 GUIs like the AlarmGUI because Nuitka on which pyside6-deploy depends has not yet been ported to python 3.12 (@see [Nuitka Isuue#2433](https://github.com/Nuitka/Nuitka/issues/2433)).
 If you do not need the GUI, then python 3.12 can also be used.
 
 ## Kafka
