@@ -24,3 +24,7 @@ This installation is suggested for expert user as it did not show missing depend
 For less expert users of the IAs, we suggest to build the IAS from the sources that can be downloaded from the the [IAS releases page](https://github.com/IntegratedAlarmSystem-Group/ias/releases) on from the git url in [github](https://github.com/IntegratedAlarmSystem-Group/ias).
 
 These notes show the steps to build the IAS from the sources, assuming they have been already downloaded.
+
+Before building ensure the environment has the following variables:
+| SCALA_HOME | /opt/scala|
+| KAFKA_HOME | opt/scala |
