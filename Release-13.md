@@ -1,5 +1,10 @@
 # Prerequisites
 
+## Java
+Java is needed to run the IAS. It can be installed from the operating system (i.e. apt/dnf/yum...).
+
+At the time of writing, we install java v17.
+
 ## Scala
 Install scala 3.x from the operating system or from the [scala web site](https://www.scala-lang.org/download/3.3.1.html).
 The latest version of scala, at the time of writing these notes, is 3.3.1.
