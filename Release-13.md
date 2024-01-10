@@ -50,7 +50,7 @@ Before building ensure the environment has the following variables:
 |------------|-----------|
 | JAVA_HOME  | /usr/lib/jvm/java-17-openjdk-amd64 |
 | SCALA_HOME | /opt/scala|
-| KAFKA_HOME | opt/scala |
+| KAFKA_HOME | opt/kafka |
 | IAS_ROOT   | $HOME/IasRoot |
 
 ``JAVA_HOME`` depends on where it has been installed from the operating system tool. 
