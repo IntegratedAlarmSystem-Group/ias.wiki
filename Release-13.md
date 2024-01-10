@@ -31,7 +31,7 @@ A basic configuration for kafka is provided by IAS: it is not suitable for runni
 
 ## Other dependencies
 - [confluent-kafka](https://github.com/confluentinc/confluent-kafka-python) is needed to connect to kafka from python
-- [jep](https://github.com/ninia/jep) is required to run python code from java. IAS is configured for jep version 4.2.0: if you want to use another version you have to set it in ``ias/CompElement/build.gradle.kts``
+- [jep](https://github.com/ninia/jep) is required to execute python code from java. IAS 13 uses jep version 4.2.0: if you want to use another version, edit ``ias/CompElement/build.gradle.kts``
 - [PySide6](https://pypi.org/project/PySide6/) is needed for python GUIs
 
 # Installation
