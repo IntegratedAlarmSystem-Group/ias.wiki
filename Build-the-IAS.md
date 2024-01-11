@@ -1,49 +1,4 @@
-This page describes how to build the &brvbar;AS from the command line.
-The steps reported below are for v12+; you can find the instruction for or older versions (i.e. before v12) in [[How-to-build-an-older-release]].
-
-&brvbar;AS has been tested in the ubuntu and fedora core linux distributions.
-
-# Prerequisite
-
-The following are needed to build the &brvbar;AS from github sources:
-- clone &brvbar;AS from github: `git clone https://gitlab.com/acaproni/homecockpit.git`
-- checkout the version to build from the [&brvbar;AS releases](https://github.com/IntegratedAlarmSystem-Group/ias/releases): for example `git checkout tags/v12.0 -b release/Release12.0` 
-- download and install [apache kafka](https://kafka.apache.org): we install kafka in `/opt` but it is not mandatory. The version of kafka to install can be found in `ias/settings.gradle.kts`
-- define the `KAFKA_HOME` environment variable to the folder where you installed kafka for example `/opt/kafka` 
-- java sdk (v11+, openjdk 11 recommended) must be installed from the operating system
-- define the `JAVA_HOME` environment variable to the folder where jdk has been installed, for example `/etc/alternatives/java_sdk`
-- ensure python v3 is installed from the operating system
-- download and install [scala](https://www.scala-lang.org): we install scala in `opt` but it is not mandatory. The version of scala to install must be equal or greater than the one in `ias/settings.gradle.kts`
-- define the `SCALA_HOME` environment variable to the folder where scala has been installed, for example `/opt/scala`
-- install [jep](https://github.com/ninia/jep) 
-- define the `IAS_ROOT` environment variable to the path of an empty folder where the binaries will be installed
-- source `ias/Tools/config/ias-bash-profile.sh`
-
-Preparing the environment is usually delegated to `.bash_profile` or `.bashrc` like for example:
-```
-# User specific environment and startup programs
-export SCALA_HOME=/opt/scala
-export JAVA_HOME=/etc/alternatives/java_sdk
-export KAFKA_HOME=/opt/kafka
-
-export PATH=$PATH:$SCALA_HOME/bin
-
-export LD_LIBRARY_PATH="/usr/local/lib64/python3.6/site-packages/jep:$LD_LIBRARY_PATH"
-
-export IAS_ROOT=$HOME/IasRoot
-
-. ias-bash-profile.sh
-```
-
-# Build system
-
-&brvbar;AS uses [`gradle`](https://gradle.org) to build the sources: there is no need to install gradle as `gradlew` is part of the sources
-
-To build and install &brvbar;AS in `IAS_ROOT`:
-```
->cd ias
->./gradlew build install
-```
+The following wiki describe the build and installation for release 13+: https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-13
 
 ## &brvbar;AS module structure and build process details
 
@@ -65,7 +20,7 @@ Sub-project building customization is given in `<SubProject>/build.gradle.kts`.
 `src/test` folders contain source for testing and a [[configuration database|ConfigurationDatabase]] to be used for testing, if needed.
 Test sources are built by the gradle build task
 
-External jars are downloaded and from maven and installed in `$IAS_ROOT/lib/ExtLibs` during the build.
+Gradle downloads external jars from maven and installes in `$IAS_ROOT/lib/ExtLibs`.
 The dependency of the sub-project from third-party jars is defined in `<SubProject>/build.gradle.kts`, the version of third party tools shared between sub-projects is defined in `ias/settings.gradle.kts`.
 
 The build kotlin plugin generates a `<SubProject>/build` forlder during the build of a sub-project.The folder contains all the atrifacts produced by the sub-project, including third-party jars downloaded from maven.
