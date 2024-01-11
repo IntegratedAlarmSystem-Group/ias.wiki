@@ -56,7 +56,9 @@ Before building and running IAS, ensure that the environment has the following v
 ``JAVA_HOME`` depends on where it has been installed from the operating system tool. 
 It varies depending on the linux distribution and other factors as such the usage of alternatives.
 
-``IAS_ROOT`` is the folder where IAS binaries will be installed. 
+``IAS_ROOT`` is the folder where IAS binaries will be installed.
+
+You might need to logout and login again after setting the defintion of these environment variable in `.bashrc` or `.bash_profile`.
 
 ## Build
 
