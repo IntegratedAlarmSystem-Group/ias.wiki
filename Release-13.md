@@ -72,6 +72,15 @@ To build the sources execute:
 ### Environment
 
 Before running IAS, you need to source ``$IAS_ROOT/config/ias-bash-profile.sh``: we suggest to source by adding a line to `.bashrc` or `.bash_profile`.
+Sourcing ``$IAS_ROOT/config/ias-bash-profile.sh`` shall generate an output like this:
+```
+Setting IAS environment...
+IAS environment ready
+  ROOT: /home/ubuntu/IasRoot
+  LOGS: /home/ubuntu/IasRoot/logs
+  TMP: /home/ubuntu/IasRoot/tmp
+  CONFIG: /home/ubuntu/IasRoot/config
+```
 
 ### Kafka and zookeeper
 
