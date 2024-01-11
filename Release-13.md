@@ -60,6 +60,7 @@ It varies depending on the linux distribution and other factors as such the usag
 
 ## Build
 
+The latest release is in the git master branch.
 To build the sources execute:
 ```
 > cd ias
