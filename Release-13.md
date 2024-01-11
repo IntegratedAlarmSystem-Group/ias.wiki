@@ -44,7 +44,7 @@ These notes show the steps to build the IAS from the sources, assuming they have
 
 ## Environment
 
-Before building ensure the environment has the following variables:
+Before building and running IAS, ensure that the environment has the following variables (we suggest to have the environment variable set in `.bashrc` or `.bash_profile`.
 
 | Variable   | Value     |
 |------------|-----------|
