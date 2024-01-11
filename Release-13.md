@@ -70,7 +70,8 @@ To build the sources execute:
 ## Post installation tasks
 
 ### Environment
-To setup your environment to run IAS tools, you need to source ``$IAS_ROOT/config/ias-bash-profile.sh``: we suggest to source by adding a line to .bashrc or .bash_profile.
+
+Before running IAS, you need to source ``$IAS_ROOT/config/ias-bash-profile.sh``: we suggest to source by adding a line to `.bashrc` or `.bash_profile`.
 
 ### Kafka and zookeeper
 
