@@ -30,7 +30,7 @@ In these notes, we assume a local installation of kafka to be in /opt/kafka.
 A basic configuration for kafka is provided by IAS: it is not suitable for running in operation but can be used for developing and debugging.
 
 ## Other dependencies
-- [confluent-kafka](https://github.com/confluentinc/confluent-kafka-python) is needed to connect to kafka from python
+- [confluent-kafka](https://github.com/confluentinc/confluent-kafka-python) is needed to connect to kafka from python; it can be installed with [pip](https://docs.confluent.io/kafka-clients/python/current/overview.html).
 - [jep](https://github.com/ninia/jep) is required to execute python code from java. IAS 13 uses jep version 4.2.0: if you want to use another version, edit ``ias/CompElement/build.gradle.kts``
 - [PySide6](https://pypi.org/project/PySide6/) is needed for python GUIs. Ensure to have PySide6 executable in the path
 
