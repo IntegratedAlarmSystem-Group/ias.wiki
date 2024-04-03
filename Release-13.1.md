@@ -94,19 +94,17 @@ If you do not already have a configuration for kafka, you can use the configurat
 ```
 >sudo su -
 ...
->cp $IAS_ROOT/config/zoo.cfg /opt/kafka/config/zookeeper.properties
->cp $IAS_ROOT/config/kafka-server.properties /opt/kafka/config/server.properties
+>cp $IAS_ROOT/config/kafka_kraft_server.properties /opt/kafka/config/kraft/server.properties
 ```
 
-If you do not want to configure kafka and zookeper as linux serviuces, a script, to be executed as root, helps running kafka and zookeeper needed by the IAS:
+If you do not want to configure kafka and zookeper as linux services, a script helps running kafka:
+
 ```
-> sudo su -
-...
->export KAFKA_HOME=/opt/kafka
 >$IAS_ROOT/bin/startIasServices
-Cleaning folders...
-Starting zookeeper...
+Cleaning /var/lib/kafkadata...
 Starting kafka...
+Cluster ID: 3EZ-Zl4cQ3y5yhzhxbcYCg
+metaPropertiesEnsemble=MetaPropertiesEnsemble(metadataLogDir=Optional.empty, dirs={/var/lib/kafkadata: EMPTY})
+Formatting /var/lib/kafkadata with metadata.version 3.7-IV4.
 Done
->
 ```
