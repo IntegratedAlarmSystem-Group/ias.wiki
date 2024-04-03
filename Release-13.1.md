@@ -84,9 +84,13 @@ IAS environment ready
   CONFIG: /home/ubuntu/IasRoot/config
 ```
 
-### Kafka and zookeeper
+### Kafka
 
-If you do not already have a configuration for zookeeper and kafka, you can use the configurations provided by IAS:
+Starting with this release running zookeeper is not needed anymore as kafka has been updated to work without zookeeper.
+The procedure described below assumes that you want to run kafka stand alone. 
+If you prefer the old way then refer to the installation instruction of release 13.0.
+
+If you do not already have a configuration for kafka, you can use the configurations provided by IAS:
 ```
 >sudo su -
 ...
