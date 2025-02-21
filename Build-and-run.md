@@ -17,18 +17,11 @@ The following tools must be installed on the linux box:
 
 ### Environment
 
-Some environment variable must be set to let the build succeed:
-- `JAVA_HOME`
-- `JRE_HOME`
-- `IAS_ROOT`: IAS Integration area
-- `KAFKA_HOME`: optional, for usage of ias debugging tools that make use of kafka.
-- `LD_LIBRARY_PATH` must point to the folder where jep is installed, if you plan to write transfer functions in python
+The `IAS_ROOT` environment variable must be set to a folder to let the build succeed. This folder is the integration area where the build process installs the libraries (jars and python). The structure of the folder is generated at build time.
 
-&brvbar;AS binaries will be installed in the IAS_ROOT folder. The structure of the folder is generated at build time.
+Before building the sources or running the IAS, you must source the `ias-bash-profile.sh` that you can find in `Tools/config`
 
-In addition to that environment variables, before building the sources or runnning the IAS, you must source the `ias-bash-profile.sh` that you can find in `Tools/config`
-
-To build the &brvbar;AS, cd into the main folder of the project and launch `ant build`. It will go through all the source modules, build and install in the integration area.
+To build the &brvbar;AS, cd into the `ias`  folder, checked out by github, and launch `./gradle build`. It will go through all the source modules, build and install all the atrifacts in the integration area.
 
 ### Installation of kafka and zookeeper
 
