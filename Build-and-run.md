@@ -4,38 +4,22 @@ This twiki pages explains how to install and run the &brvbar;AS after you checko
 
 ## Prerequisites
 
-&brvbar;AS is built on CentOS, v7.7 64bit, at the time of writing. The is proved to work with CentOS (7.5+).
-
-:exclamation: the version of ant shipped with **CentOS 7.6**  (1.9.4-2) has a [bug](https://bz.apache.org/bugzilla/show_bug.cgi?id=56641) untarring files that affects the build of the &brvbar;AS.
-The bug has been fixed but you need to install a newer version of ant:
-1. [Download](http://ant.apache.org/bindownload.cgi) a binary distribution of ant from ant website (I have installed v1.10.7)
-1. as root, extract the tar file in `/opt`
-1. as root copy `ant-contrib.jar` in the `lib` folder of ant uncompressed in the previous step: `cp /usr/share/java/ant/ant-contrib.jar /opt/apache-ant-1.10.7/lib/`
-1. edit the user `.bash_profile` by exporting `ANT_HOME`and by adding ANT_HOME/bin to the PATH
-  * export ANT_HOME="/opt/apache-ant-1.10.7"
-  * export PATH="$ANT_HOME/bin:$PATH"
-
+&brvbar;AS is built on Fedora core 40, 64bit, at the time of writing.
 
 ### Dependencies
 
 The following tools must be installed on the linux box:
-* ant
-* ant-contrib
-* java jdk 1.8 (at the present we adopt [OpenJDk](http://openjdk.java.net/))
-* [scala](http://www.scala-lang.org/) v.2.12.10 (successfully tested also with v2.12.6)
-* python 3.5
-* [zookeeper](https://zookeeper.apache.org/) (shipped with kafka)
-* [kafka](https://kafka.apache.org/) v2.12-2.4.0 (but it works also with v2.2 and 2.3)
-* Oracle 11 Xe (optional) if you want to use the RDB implementation of the CDB. Installation instructions in [[ConfigurationDatabase]]
+* java jdk 21 (at the present we adopt [OpenJDk](http://openjdk.java.net/))
+* python 3.x
+* [apache kafka](https://kafka.apache.org/)
 * [jep](https://github.com/ninia/jep/wiki/How-Jep-Works) if you want to write transfer functions in the python programming language
-* [kafka-python](https://github.com/dpkp/kafka-python) to use IAS kafka clients for python
+* [confluent kafka python](https://github.com/confluentinc/confluent-kafka-python) to use IAS kafka clients for python
 
 ### Environment
 
 Some environment variable must be set to let the build succeed:
 - `JAVA_HOME`
 - `JRE_HOME`
-- `SCALA_HOME`
 - `IAS_ROOT`: IAS Integration area
 - `KAFKA_HOME`: optional, for usage of ias debugging tools that make use of kafka.
 - `LD_LIBRARY_PATH` must point to the folder where jep is installed, if you plan to write transfer functions in python
