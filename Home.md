@@ -4,7 +4,7 @@
 
 The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) (&brvbar;AS) is an open source project developed at the [European Southern Observatory](http://www.eso.org) for the [Atacama Large Millimiter/submillimiter Array](http://www.almaobservatory.org/).
 
-The &brvbar;AS source code is released under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
+The &brvbar;AS source code is released under the [LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
 
 To install and run the &brvbar;AS, (versions before and including 11.2) read the [[installation howto|Build-and-run]] wiki. 
 From release 12 onward, the &brvbar;AS runs with new versions of the tools. 
