@@ -10,6 +10,14 @@
   - collects the outputs of the DASU
   - publishes the output of the DASUS to the BSDB
 
+## Supervisor: processing IASIOs
+
+The Supervisor enters a loop to process the inputs:
+- Get inputs from BSDB
+- Forward the inputs to the DASUs (that send the outputs to the BSDB)
+- Jump at the beginning of the loop
+
+The picture below shows the computation for a Supervisor with three DASUs
 
 
 
