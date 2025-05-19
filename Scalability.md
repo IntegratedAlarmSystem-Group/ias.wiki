@@ -23,3 +23,4 @@ The picture below shows the computation for a Supervisor with three DASUs
 
 ### Issues
 - IASIOs are processed sequentially: when processing the inputs, the time to generate the output from one DASU is done by the sum of the times need to generate the output from previous DASUs (in the picture, the time to produce output of DASU-3 = Tdasu1+Tdasu2+Tdasu3): **To be improved by [#248](https://github.com/IntegratedAlarmSystem-Group/ias/issues/248)**
+- If a DASU needs the ouput produced by another DASU running in the same Supervisor, the situation becomes even worst as the time to push the output from the BSDB and that to get it from the BSDB must be added: **can be resolved/mitigated by  deployment** locating a DASU that need the output produced by another DASU in different Supervisors.
