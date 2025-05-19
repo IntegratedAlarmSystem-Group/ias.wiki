@@ -1,4 +1,4 @@
-The alarm system computing element (ASCE) runs inside the DASU. Its main task is to run the inputs against a user provided transfer function (TF) to generate the new ouput.
+The alarm system computing element (ASCE) runs inside the DASU. Its main task is to run the user provided transfer function (TF) against the inputs to generate the new output.
 
 The ASCE generates a new output when the DASU sends a new set of inputs (IASIOs):
 * received from other ASCEs running in the same DASU
