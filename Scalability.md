@@ -20,3 +20,6 @@ The Supervisor enters a loop to process the inputs:
 The picture below shows the computation for a Supervisor with three DASUs
 
 ![SupervisorScalability](https://github.com/user-attachments/assets/de7806da-d689-4b34-ae3d-a7577f197bb1)
+
+**Issues**
+- IASIOs are processed sequentially: when processing the inputs, the time to generate the output from one DASU is done by the sum of the times need to generate the output from previous DASUs (in the picture, the time to produce output of DASU-3 = Tdasu1+Tdasu2+Tdasu3) 
