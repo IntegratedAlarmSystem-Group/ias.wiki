@@ -19,5 +19,4 @@ The Supervisor enters a loop to process the inputs:
 
 The picture below shows the computation for a Supervisor with three DASUs
 
-
-
+![SupervisorScalability](https://github.com/user-attachments/assets/de7806da-d689-4b34-ae3d-a7577f197bb1)
