@@ -21,6 +21,10 @@ The picture below shows the computation for a Supervisor with three DASUs
 
 ![SupervisorScalability](https://github.com/user-attachments/assets/de7806da-d689-4b34-ae3d-a7577f197bb1)
 
+The DASU has a throttling time (default 250ms) to avoid calculating the outputs too often using too much CPU. If the Supervisor sends the inputs to each DASU after the throttling time expires, the behavior is exactly the one described in the picture upon.
+If the Supervisor sends the input to the DASU before the throttling time expires, the DASU return immediately and schedule a task for producing the input at the end of the throttling time.
+If the Supervisor is busy with too many DASUs deployed or one of its DASUs is slow producing the output, the latter situation will never happen.
+
 ### Issues
 - IASIOs are processed sequentially: when processing the inputs, the time to generate the output from one DASU is done by the sum of the times need to generate the output from previous DASUs (in the picture, the time to produce output of DASU-3 = Tdasu1+Tdasu2+Tdasu3): **To be improved by [#248](https://github.com/IntegratedAlarmSystem-Group/ias/issues/248)**
 - If a DASU needs the ouput produced by another DASU running in the same Supervisor, the situation becomes even worst as the time to push the output from the BSDB and that to get it from the BSDB must be added: **can be resolved/mitigated by  deployment** locating a DASU that need the output produced by another DASU in different Supervisors.
