@@ -14,7 +14,7 @@ With this trick it is possible to run the DASUs as stand alone processes instead
 The Supervisor itself implements the `OutputPublisher`and `InputSubscriber` interfaces to pass to the constructor of the DASUs. In this way the DASUs publishes the outputs in the Supervisor interface and the Supervisor, in turn, forward them to its publisher i.e. to kafka BSDB. There is almost no computation in the forwarding.
 The Supervisor gets the data from its consumer i.e. from the Kafka BSDB, and forward them to the listeners of the DASUs. The only computation consists in partitioning the received IASIOs to send them only to the DASUs that expect such inputs.
 
-There is essentially nothing complicate in the implementation of the Supervisor apart of this trick is clear.
+The Supervisor accepts the following properties that forwards to each DASU:
 
 | Property | Default Value | Type | Meaning |
 | -------- | --------------| ---- | ------- |
