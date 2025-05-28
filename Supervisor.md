@@ -18,7 +18,7 @@ The Supervisor gets the data from its consumer i.e. from the Kafka BSDB, and for
 
 The Supervisor instantiates a thread for each DASU to let it produce the output from the inputs (@see [#248](https://github.com/IntegratedAlarmSystem-Group/ias/issues/248)): the DASUs generate the outputs concurrently.
 The Supervisor has a pool of threads whose size is set in the CDB setting the optional parameter `maxThreads` (default 512): whenever it has to send the inputs o the DAUS, it gets a thread from the pool and assign the task of producing the output to that thread.
-The production of the output by the DASUs is triggered by the reception of new inputs. To avoid that the the DASUs run too often there time that the Supervisor waits before two consecutive runs of the DASU. Such parameter, `throttlingTime` can be set in the CDB (default 250ms).
+The production of the output by the DASUs is triggered by the reception of new inputs. To avoid that the the DASUs run too often there time that the Supervisor waits before two consecutive runs of the DASU. Such parameter, `throttlingTime` can be customized in the CDB (default 250ms).
 
 The number of DASUs deployed in the Supervisor affects its performances. As a rule of thumb, DASUs that generate output that is used by other DASUs shall not be deployed in the same Supervisor. See also the discussion in [[Scalability]].
 
