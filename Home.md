@@ -43,6 +43,11 @@ Developer and user help will be offered in the [wiki pages](https://github.com/I
 [[IAS git branching]] wiki page describes the actual git branching schema and the purpose of each branch.
 
 ### Milestones
+* :heavy_check_mark: [Release 13.1.4]() - Jan 2025
+* :heavy_check_mark: [Release 13.1.3](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.1.3) - Jun 2025
+* :heavy_check_mark: [Release 13.1.2](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.1.2) - Mar 2025
+* :heavy_check_mark: [Release 13.1.1](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.1.1) - Oct 2024
+* :heavy_check_mark: [Release 13.1](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/13.1) - Apr 2024
 * :heavy_check_mark: [Release 13.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.0.0) - Dec 2023
 * :heavy_check_mark: [Release 12.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v12.0) - Oct 2022
 * :heavy_check_mark: [Release 11.2](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v11.2) - Oct 2022
