@@ -1,10 +1,10 @@
-# How to build and run the &brvbar;AS
+# How to build and run the IAS
 
-This twiki pages explains how to install and run the &brvbar;AS after you checkout the sources from the repository.
+This twiki pages explains how to install and run the IAS after you checkout the sources from the repository.
 
 ## Prerequisites
 
-&brvbar;AS is built on Fedora core 40, 64bit, at the time of writing.
+IAS is built on Fedora core 40, 64bit, at the time of writing.
 
 ### Dependencies
 
@@ -21,7 +21,7 @@ The `IAS_ROOT` environment variable must be set to a folder to let the build suc
 
 Before building the sources or running the IAS, you must source the `ias-bash-profile.sh` that you can find in `Tools/config`
 
-To build the &brvbar;AS, cd into the `ias`  folder, checked out by github, and launch `./gradle build`. It will go through all the source modules, build and install all the atrifacts in the integration area.
+To build the IAS, cd into the `ias`  folder, checked out by github, and launch `./gradle build`. It will go through all the source modules, build and install all the atrifacts in the integration area.
 
 ### Installation of kafka
 
@@ -29,9 +29,9 @@ For the installation of kafka refer to the [kafka documentation](https://kafka.a
 
 For performance reasons, kafka must be depoloyied in a high speed, low latency hard disk installed in the server. Remotely mounted folders must not be used. The biggest amount of RAM in the server the better as kafka largely uses available RAM to improve performances.
 
-The BSDB is composed of several kafka queues and having kafka running is a prerequisite: Kafka server must be started before running any other tool of the &brvbar;AS.
+The BSDB is composed of several kafka queues and having kafka running is a prerequisite: Kafka server must be started before running any other tool of the IAS.
 
-There is no need to shutdown kafka after shutting down &brvbar;AS components like converters and Supervisors: kafka is a daemon service always running and ready to support communications of the core.
+There is no need to shutdown kafka after shutting down IAS components like converters and Supervisors: kafka is a daemon service always running and ready to support communications of the core.
 
 All the monitor points and alarms as well as the heartbeats are pushed in the BSDB as human readable JSON strings to ease debugging.
 
@@ -44,7 +44,7 @@ To run the integration tests of a module, execute `runIntTests.sh`.
 
 IAS uses [ScalaTest](http://www.scalatest.org/) for scala tests, [junit](http://junit.org/junit4/) for java and unittest for python.
 
-## Run the &brvbar;AS
+## Run the IAS
 
 Prerequisite to run the &brvbar;AS:
 * A running instance of kafka
@@ -56,20 +56,20 @@ Prerequisite to run the &brvbar;AS:
 * start the Supervisor: `iasSupervisor SupervisoID -jcdb /usr/src/cdb/ -Dorg.eso.ias.kafka.brokers=${KAFKA_SERVER}:9092`
 * start optional core components like the web server sender (mandatory to have alarms displayed in the browser), the email sender, the LTDB feeder 
 
-To check if the &brvbar;AS components are running and producing monitor points and alarms you must check what is pushed in the BSDB with the `iasLogDumper`
+To check if the IAS components are running and producing monitor points and alarms you must check what is pushed in the BSDB with the `iasLogDumper`
 
-## Stop the &brvbar;AS
+## Stop the IAS
 
 The IAS is designed in such a way that each part can be stopped and restarted independently. 
 Stopping a Supervisor will kill all the DASUs and ASCEs deployed into it and the alarms they produce will be marked invalid in the panels. If the Supervisor is started again, it will restart all the DASUs and ASCEs and after few moments all the alarms they produce will appear valid in the panels.
 
-To stop the &brvbar;AS you need to kill the Supervisors, converters and optional components or their docker containers. &brvbar;AS core components catch the kill signal and free the allocated resources before termination.
+To stop the IAS you need to kill the Supervisors, converters and optional components or their docker containers. IAS core components catch the kill signal and free the allocated resources before termination.
 
 Plugins must also be killed or their containers terminated.
 
 ## Change of CDB configuration
 
-&brvbar;AS components read the configuration only once at start time: changing the CDB requires to restart all affected core components.
+IAS components read the configuration only once at start time: changing the CDB requires to restart all affected core components.
 * Converter: need to be restarted if the definition of a IASIO has been changed in the CDB.
 * Supervisor: need to be restarted if the change in the configuration affects the inputs of the DASUs/ASCEs or the output they produce; changes in the properties or the class of the TF executed by ASCEs needs a restarting of the Supervisor as well
 * restarting optional tools depends on what they do and we cannot give a rule here. However, the IAS is designed so that each part can be shut down and restarted independently without affecting the others. 
