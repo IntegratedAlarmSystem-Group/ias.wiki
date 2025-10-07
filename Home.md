@@ -59,6 +59,15 @@ When an abnormal situation is detected, the alarm system sets the related alarm;
 Each alarm has a priority, one between LOW, MEDIUM, HIGH and CRITICAL. 
 The priority reflects the entity of the problem and the urgency for the operator to start the counter-action.
 
+An alarm has an Acknowledge flag to notify the operator if it is a new alarm or one alarm that he as already received. 
+This flag allows the operator to focus on new events.
+When the operator gets an alarm and starts the counteraction, he is expected to acknowledge the alarm. 
+The acknowledgement is normally done through a GUI and the event stored in a database.
+
+The alarm is implemented with the state machine below:
+
+<img width="611" height="581" alt="AlarmState" src="https://github.com/user-attachments/assets/e4cc9922-c4fc-4ff8-89c2-4614c000e6da" />
+
 ## Developer notes
 
 To install and run the &brvbar;AS, (versions before and including 11.2) read the [[installation howto|Build-and-run]] wiki. 
