@@ -24,7 +24,7 @@ To install and run the &brvbar;AS, (versions before and including 11.2) read the
 From release 12 onward, the &brvbar;AS runs with new versions of the tools. 
 The porting effort as well as the guide for installing and running &brvbar;AS with the new operating system can be found [here](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-12).
 
-Developer and user help will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki):
+Support to developers and users will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki):
 * API of the latest release:
   * [javadoc](https://integratedalarmsystem-group.github.io/apidocs/java/index.html) 
   * [scaladoc](https://integratedalarmsystem-group.github.io/apidocs/scala/index.html) 
