@@ -9,16 +9,19 @@ The &brvbar;AS is open source, released under the [LGPL v3](https://www.gnu.org/
 ## What is the IAS?
 
 The IAS is a distributed software system that gets data points and generates alarms when abnormal conditions are detected.
-Data points are provided by IAS plugins. 
-Example of plugins can be processes getting node values from an OPC-UA server or getting values from a MODUBUS.
+The purpose of the alarm system is to notify the user of abnormal situations so that they can easily found the root cause of a cascade of problems.
+
+The data points are provided to the alarm system by a set of plugins plugins. 
+Example of plugins are processes getting node values from an OPC-UA server or processing getting values from a MODUBUS server.
 The alarm system processes the data provided by the plugins and generates (sets) alarms when the data shows an abnormal situation; in the same way if the data shows that the abnormal situation has been fixed, the IAS clears the alarms. 
 In the context of the IAS, the code that detects abnormal and normal (nominal) situations is called Transfer Function (TF): each TF gets data point in inputs and produces an alarm that can be clear or set.
 
-There is no command to generate an alarm: alarms are only set and clear by applying TFs to the values provided by the plugins.
+There is no command to send to the alarm system to let it generate an alarm: alarms are only set and clear by the alarm system by applying TFs to the values provided by the plugins.
+IN this way the alarms always reflect the situation of the monitored system.
 
-The IAS provide a simple GUI that shows the alarms in a form of a table.
+To browse the alarm, the IAS provides a simple GUI in form of a table.
 
-The picture belows shows an high level view of the IAS. Two plugins get data point from a OPC and a modbus server respectively. The plugins sends the data point to the IAS that process them with 2 transfer function each of which produces an alarm (that can be set or clear).
+The picture below shows an high level view of the IAS. Two plugins get data point from a OPC and a modbus server respectively. The plugins sends the data point to the IAS that process them with 2 transfer function each of which produces an alarm (that can be set or clear).
 Finally the alarms is shown to the user in a simple GUI.
 
 <img width="272" height="555" alt="IASHighLevelDesc" src="https://github.com/user-attachments/assets/a178faa2-7b4f-4abc-b6ec-1000a48cf20a" />
