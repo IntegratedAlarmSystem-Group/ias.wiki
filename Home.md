@@ -8,7 +8,7 @@ The &brvbar;AS is open source, released under the [LGPL v3](https://www.gnu.org/
 
 ## What is the IAS?
 
-The IAS is a distributed software system that gets data points and generates alarms when abnormal conditions are detected.
+The IAS is a distributed software system that gets data points from a monitored system (an observatory or a plant for example) and generates alarms when abnormal conditions are detected.
 The purpose of the alarm system is to notify the user of abnormal situations so that they can easily found the root cause of a cascade of problems.
 
 The data points are provided to the alarm system by a set of plugins plugins. 
@@ -25,6 +25,11 @@ The picture below shows an high level view of the IAS. Two plugins get data poin
 Finally the alarms is shown to the user in a simple GUI.
 
 <img width="272" height="555" alt="IASHighLevelDesc" src="https://github.com/user-attachments/assets/a178faa2-7b4f-4abc-b6ec-1000a48cf20a" />
+
+## What is NOT the IAS?
+
+The alarm system is not a process that performs actions to resolve abnormal situations. 
+The purpose of the alarm system is only to show abnormal situations to the users.
 
 ### What is needed to produce an alarm
 
@@ -43,6 +48,16 @@ The TFs are not processes, but are executed inside IAS software tools called Ala
 
 Finally, the IAS configuration must be provided with a set of text files (yams of json) to put all together.
 For example the configuration must describe the expected data values produced by the plugins, the alarms produced by the TF, which ASCEs and DASUs runs the TFs.
+
+### What is an alarms
+
+An alarm is a notification to the user that an abnormal situation has been detected in the monitored system: the user is expected to take counter-actions to resolve the problem. 
+A problem that does not require an intervention from the user is not an alarm and shall not be shown to the user to avoid distracting during operations.
+
+When an abnormal situation is detected, the alarm system sets the related alarm; when the monitored system returned in a nominal state, the alarm system clears the alarm.
+
+Each alarm has a priority, one between LOW, MEDIUM, HIGH and CRITICAL. 
+The priority reflects the entity of the problem and the urgency for the operator to start the counter-action.
 
 ## Developer notes
 
