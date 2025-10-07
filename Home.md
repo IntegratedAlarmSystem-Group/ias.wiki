@@ -9,7 +9,7 @@ The &brvbar;AS is open source, released under the [LGPL v3](https://www.gnu.org/
 ## What is the IAS?
 
 The IAS is a distributed software system that gets data points from a monitored system (an observatory or a plant for example) and generates alarms when abnormal conditions are detected.
-The purpose of the alarm system is to notify the user of abnormal situations so that they can easily found the root cause of a cascade of problems.
+The purpose of the alarm system is to notify the users of abnormal situations so that they can easily found the root cause of a cascade of problems.
 
 The data points are provided to the alarm system by a set of plugins plugins. 
 Example of plugins are processes getting node values from an OPC-UA server or processing getting values from a MODUBUS server.
