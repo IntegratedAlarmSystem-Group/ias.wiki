@@ -2,9 +2,23 @@
 
 ## General information
 
-The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) (&brvbar;AS) is an open source project developed at the [European Southern Observatory](http://www.eso.org) for the [Atacama Large Millimiter/submillimiter Array](http://www.almaobservatory.org/).
+The [Integrated Alarm system](https://integratedalarmsystem-group.github.io/) (&brvbar;AS or IAS) is an open source project developed at the [European Southern Observatory](http://www.eso.org) for the [Atacama Large Millimiter/submillimiter Array](http://www.almaobservatory.org/).
 
-The &brvbar;AS source code is released under the [LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
+The &brvbar;AS is open source, released under the [LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
+
+## What is the IAS?
+
+The IAS is a distributed software system that gets data points and generates alarms when abnormal conditions are detected.
+Data points are provided by IAS plugins. 
+Example of plugins can be processes getting node values from an OPC-UA server or getting values from a MODUBUS.
+The alarm system processes the data provided by the plugins and generates (sets) alarms when the data shows an abnormal situation; in the same way if the data shows that the abnormal situation has been fixed, the IAS clears the alarms. 
+In the context of the IAS, the code that detects abnormal and normal (nominal) situations is called Transfer Function (TF): each TF gets data point in inputs and produces an alarm that can be clear or set.
+
+There is no command to generate an alarm: alarms are only set and clear by applying TFs to the values provided by the plugins.
+
+The IAS provide a simple GUI that shows the alarms in a form of a table.
+
+
 
 To install and run the &brvbar;AS, (versions before and including 11.2) read the [[installation howto|Build-and-run]] wiki. 
 From release 12 onward, the &brvbar;AS runs with new versions of the tools. 
