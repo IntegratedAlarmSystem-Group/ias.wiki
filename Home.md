@@ -18,7 +18,10 @@ There is no command to generate an alarm: alarms are only set and clear by apply
 
 The IAS provide a simple GUI that shows the alarms in a form of a table.
 
+The picture belows shows an high level view of the IAS. Two plugins get data point from a OPC and a modbus server respectively. The plugins sends the data point to the IAS that process them with 2 transfer function each of which produces an alarm (that can be set or clear).
+Finally the alarms is shown to the user in a simple GUI.
 
+<img width="272" height="555" alt="IASHighLevelDesc" src="https://github.com/user-attachments/assets/a178faa2-7b4f-4abc-b6ec-1000a48cf20a" />
 
 To install and run the &brvbar;AS, (versions before and including 11.2) read the [[installation howto|Build-and-run]] wiki. 
 From release 12 onward, the &brvbar;AS runs with new versions of the tools. 
