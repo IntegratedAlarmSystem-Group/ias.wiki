@@ -23,6 +23,26 @@ Finally the alarms is shown to the user in a simple GUI.
 
 <img width="272" height="555" alt="IASHighLevelDesc" src="https://github.com/user-attachments/assets/a178faa2-7b4f-4abc-b6ec-1000a48cf20a" />
 
+### What is needed to produce an alarm
+
+The following must be provided in order to let the IAS able to produce alarms from sources (OPC and modbus in our example):
+- plugins: executables that gets data points from the servers and sends them to the alarm system
+- transfer functions to let the IAS able to process the values received from the plugins and generate alarms
+- alarm system configuration
+
+The IAS allows to write plugins in python and java providing a framework to easily interface with the alarm system so that developer can focus on getting data values for their sources.
+
+The IAS provides a set of reusable transfer functions that can be used by just configuring them.
+As an example, the IAS provides a TF to generate an alarms if a value becomes greater or lower than a given threshold.
+Developers can write additional TFs in python, scala or java to process the inputs in the most appropriate way for their environment.
+
+The TFs are not processes, but are executed inside IAS software tools called Alarm System Computing Elements (ASCE) that, in turn run into Distributed Alarm System Units (DASU).
+
+Finally, the IAS configuration must be provided with a set of text files (yams of json) to put all together.
+For example the configuration must describe the expected data values produced by the plugins, the alarms produced by the TF, which ASCEs and DASUs runs the TFs.
+
+## Developer notes
+
 To install and run the &brvbar;AS, (versions before and including 11.2) read the [[installation howto|Build-and-run]] wiki. 
 From release 12 onward, the &brvbar;AS runs with new versions of the tools. 
 The porting effort as well as the guide for installing and running &brvbar;AS with the new operating system can be found [here](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-12).
