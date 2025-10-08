@@ -104,6 +104,8 @@ To install and run the &brvbar;AS, (versions before and including 11.2) read the
 From release 12 onward, the &brvbar;AS runs with new versions of the tools. 
 The porting effort as well as the guide for installing and running &brvbar;AS with the new operating system can be found [here](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-12).
 
+[[IAS git branching]] wiki page describes the actual git branching schema and the purpose of each branch.
+
 Support to developers and users will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki):
 ### API documentation
   * [javadoc](https://integratedalarmsystem-group.github.io/apidocs/java/index.html) 
@@ -111,30 +113,8 @@ Support to developers and users will be offered in the [wiki pages](https://gith
   * [pydoc](https://integratedalarmsystem-group.github.io/apidocs/python) 
 
 ------
-## Project development and progress
 
-[[IAS git branching]] wiki page describes the actual git branching schema and the purpose of each branch.
 
-### Milestones
-* Release 13.1.5
-* :heavy_check_mark: [Release 13.1.4](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.1.4.2) - Jun 2025
-* :heavy_check_mark: [Release 13.1.3](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.1.3) - Mar 2025
-* :heavy_check_mark: [Release 13.1.2](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.1.2) - Jan 2025
-* :heavy_check_mark: [Release 13.1.1](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.1.1) - Oct 2024
-* :heavy_check_mark: [Release 13.1](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/13.1) - Apr 2024
-* :heavy_check_mark: [Release 13.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.0.0) - Dec 2023
-* :heavy_check_mark: [Release 12.0](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v12.0) - Oct 2022
-* :heavy_check_mark: [Release 11.2](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v11.2) - Oct 2022
-* :heavy_check_mark: [Release 11.1](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v11.1) - Apr 2020
-* :heavy_check_mark: [Release 11](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v11) - Mar 2020
-* :heavy_check_mark: [Release 10.1](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/10.1) - May 2019
-* :heavy_check_mark: [[Release 10.x]] - March 2019
-* :heavy_check_mark: [[Release 9.x]] - March 2019
-* :heavy_check_mark: [[Release 8.x]] - December 2018
-* :heavy_check_mark: [[Release 7.x]] - November 2018
-* :heavy_check_mark: [[Release 6.x]] - October 2018
-* :heavy_check_mark: [[Release 5.x]] - September 2018
-* :heavy_check_mark: [[Release 4.x]] - July 2018
-* :heavy_check_mark: [[Release 3.x]] - June 2018
+
 
 ------
