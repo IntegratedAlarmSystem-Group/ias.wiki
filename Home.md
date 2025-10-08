@@ -78,7 +78,7 @@ The alarm is implemented with the state machine below:
 
 ### Detailed information
 
-Further information of topics mentioned above can be fond in these wiki pages:
+Further information about the topics mentioned above can be fond in these wiki pages:
 * [[Build system and module structure|Build-the-IAS]]
 * [[Deployment]]
 * [[Configuration database|ConfigurationDatabase]]
