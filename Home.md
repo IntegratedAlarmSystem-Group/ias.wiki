@@ -79,24 +79,24 @@ The alarm is implemented with the state machine below:
 ### Detailed information
 
 Further information of topics mentioned above can be fond in these wiki pages:
-    * [[Build system and module structure|Build-the-IAS]]
-    * [[Deployment]]
-    * [[Configuration database|ConfigurationDatabase]]
-    * [[Plugins|Monitored-system-plugins]]: how to feed the IAS with alarms and monitor points
-    * [[Covert raw monitor point and values in &brvbar;AS data type|Raw-type-converter]]
-    * [[Computing-Element-(ASCE)]]
-    * [[Distributed Alarm System Unit|Distributed-Alarm-System-Unit]]
-    * [[Supervisor]]
-    * [[Validity]]
-    * [[IasValueProcessor]]
-    * [[Long term database]]
-    * [[Self monitoring]]
-    * [[Web server sender]]
-    * [[Commands]]
-    * [&brvbar;AS configuration (CDB+TFs) howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
-    * [[Transfer function in python]]
-    * [FAQ - troubleshooting](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/FAQ---Frequently-asked-questions-and-troubleshooting)
-    * [[Hardware requirements]]
+* [[Build system and module structure|Build-the-IAS]]
+* [[Deployment]]
+* [[Configuration database|ConfigurationDatabase]]
+* [[Plugins|Monitored-system-plugins]]: how to feed the IAS with alarms and monitor points
+* [[Covert raw monitor point and values in &brvbar;AS data type|Raw-type-converter]]
+* [[Computing-Element-(ASCE)]]
+* [[Distributed Alarm System Unit|Distributed-Alarm-System-Unit]]
+* [[Supervisor]]
+* [[Validity]]
+* [[IasValueProcessor]]
+* [[Long term database]]
+* [[Self monitoring]]
+* [[Web server sender]]
+* [[Commands]]
+* [&brvbar;AS configuration (CDB+TFs) howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
+* [[Transfer function in python]]
+* [FAQ - troubleshooting](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/FAQ---Frequently-asked-questions-and-troubleshooting)
+* [[Hardware requirements]]
 
 ## Developer notes
 
