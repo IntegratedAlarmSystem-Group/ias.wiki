@@ -138,7 +138,3 @@ Support to developers and users will be offered in the [wiki pages](https://gith
 * :heavy_check_mark: [[Release 3.x]] - June 2018
 
 ------
-
-## Other telecons and events
-* [[ALMA-demo-05-Feb-2018]]
-* [[Telecon with ASTRI CTA]]
