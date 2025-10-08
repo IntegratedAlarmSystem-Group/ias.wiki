@@ -57,7 +57,7 @@ The TFs are not processes, but are executed inside IAS software tools called Ala
 Finally, the IAS configuration must be provided with a set of text files (yaml of json) to put all together.
 For example the configuration must describe the expected data values produced by the plugins, the alarms produced by the TF, which ASCEs runs in the DASUs and which TF runs in an ASCE.
 
-### What is an alarms
+### What an alarm is
 
 An alarm is a notification to the user that an abnormal situation has been detected in the monitored system: the user is expected to take counter-actions to resolve the problem. 
 A problem that does not require an intervention from the user is not an alarm and shall not be shown to the user to avoid distracting during operations.
@@ -115,6 +115,7 @@ Support to developers and users will be offered in the [wiki pages](https://gith
 [[IAS git branching]] wiki page describes the actual git branching schema and the purpose of each branch.
 
 ### Milestones
+* Release 13.1.5
 * :heavy_check_mark: [Release 13.1.4](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.1.4.2) - Jun 2025
 * :heavy_check_mark: [Release 13.1.3](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.1.3) - Mar 2025
 * :heavy_check_mark: [Release 13.1.2](https://github.com/IntegratedAlarmSystem-Group/ias/releases/tag/v13.1.2) - Jan 2025
@@ -134,69 +135,6 @@ Support to developers and users will be offered in the [wiki pages](https://gith
 * :heavy_check_mark: [[Release 5.x]] - September 2018
 * :heavy_check_mark: [[Release 4.x]] - July 2018
 * :heavy_check_mark: [[Release 3.x]] - June 2018
-
-### Minutes of meetings
-#### 2019
-* [Meeting 14 Mar 2019](Meeting-14-Mar-2019)
-* [Meeting 05 Feb 2019](Meeting-05-Feb-2019)
-* [Meeting 31 Jan 2019](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Meeting-31-Jan-2019---Operators-feedback-report)
-* [Meeting 25 Jan 2019](Meeting-25-Jan-2019)
-* [Meeting 18 Jan 2019](Meeting-18-Jan-2019)
-#### 2018
-* [Meeting 28 Nov 2018](Meeting-28-Nov-2018)
-* [Meeting 21 Nov 2018](Meeting-21-Nov-2018)
-* [Meeting 25 Oct 2018](Meeting-25-Oct-2018)
-* [Meeting 17 Oct 2018](Meeting-17-Oct-2018)
-* [Meeting 10 Oct 2018](Meeting-10-Oct-2018)
-* [Meeting 03 Oct 2018](Meeting-03-Oct-2018)
-* [Meeting 28 Aug 2018](Meeting-28-Aug-2018)
-* [Meeting 16 Aug 2018](Meeting-16-Aug-2018)
-* [Meeting 17 Jul 2018](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Meeting-17-Jul-2018)
-* [Meeting 28 Jun 2018](Meeting-28-Jun-2018)
-* [Meeting 21 Jun 2018 - ALMA wiki](https://ictwiki.alma.cl/twiki/bin/view/Management/UIRevisionMeeting20180621)
-* ~~[Meeting 14 Jun 2018](Meeting-14-Jun-2018)~~
-* [Meeting 07 Jun 2018](Meeting-07-Jun-2018)
-* [Meeting 29 May 2018](Meeting-29-May-2018)
-* [Meeting 24 May 2018](Meeting-24-May-2018)
-* [Meeting 17 May 2018](Meeting-17-May-2018)
-* [Meeting 10 May 2018](Meeting-10-May-2018)
-* [Meeting 04 May 2018](Meeting-04-May-2018)
-* [Meeting 25 Apr 2018](Meeting-25-April-2018)
-* [Meeting 20 Apr 2018](Meeting-20-April-2018): Presentation to Lidia
-* [Meeting 17 Apr 2018](Meeting-17-April-2018)
-* [Meeting 10 Apr 2018](Meeting-10-April-2018)
-* [Installation of the first version of the IAS at the OSF](Meeting-2018-04-03-(install))
-* [Meeting 27 Mar 2018](Meeting-27-March-2018)
-* [Meeting 20 Mar 2018](Meeting-20-March-2018)
-* [Meeting 15 Mar 2018](Meeting-15-March-2018)
-* [Meeting 06 Mar 2018](Meeting-06-March-2018)
-* [Meeting 27 Feb 2018](Meeting-27-February-2018)
-* [Meeting 20 Feb 2018](Meeting-20-February-2018)
-* [Meeting 13 Feb 2018](Meeting-13-February-2018)
-* ~~Meeting 05 Feb 2018~~: not held to show the demo
-* [Meeting 30 Jan 2018](Meeting-30-January-2018)
-* [Meeting 23 Jan 2018](Meeting-23-January-2018)
-* [Meeting 18 Jan 2018](Meeting-18-January-2018)
-* [Meeting 09 Jan 2018](Meeting-09-January-2018)
-* [Videoconf 04 Jan 2018](Videoconf-2018-01-04)
-#### 2017
-* [Videoconf 20 Dic 2017](Videoconf-2017-12-20)
-* [[Videoconf 11 Dec 2017]]
-* [[Videoconf 04 Dec 2017]]
-* [Videoconf 27 Nov 2017](Videoconf-2017-11-27)
-* [Videoconf 20 Nov 2017](Videoconf-2017-11-20)
-* [Videoconf 13 Nov 2017](Videoconf-2017-11-13)
-* [Videoconf 07 Nov 2017](Videoconf-2017-11-07)
-* [[Videocon 17 Oct 2017]]
-* [[Videocon 16 Oct 2017]]
-* [[Videocon 26 Sep 2017]]
-* [[Videocon 21 Sep 2017]]
-* [[Videocon 12 Sep 2017]]
-* [[Videocon 07 Sep 2017]]
-
-## Duty trips
-
-* [[OSF April 2018]]
 
 ------
 
