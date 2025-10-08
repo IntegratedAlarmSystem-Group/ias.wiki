@@ -76,18 +76,9 @@ The alarm is implemented with the state machine below:
 
 <img width="611" height="581" alt="AlarmState" src="https://github.com/user-attachments/assets/e4cc9922-c4fc-4ff8-89c2-4614c000e6da" />
 
-## Developer notes
+### Detailed information
 
-To install and run the &brvbar;AS, (versions before and including 11.2) read the [[installation howto|Build-and-run]] wiki. 
-From release 12 onward, the &brvbar;AS runs with new versions of the tools. 
-The porting effort as well as the guide for installing and running &brvbar;AS with the new operating system can be found [here](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-12).
-
-Support to developers and users will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki):
-* API of the latest release:
-  * [javadoc](https://integratedalarmsystem-group.github.io/apidocs/java/index.html) 
-  * [scaladoc](https://integratedalarmsystem-group.github.io/apidocs/scala/index.html) 
-  * [pydoc](https://integratedalarmsystem-group.github.io/apidocs/python) 
-* Developer wiki pages
+Further information of topics mentioned above can be fond in these wiki pages:
     * [[Build system and module structure|Build-the-IAS]]
     * [[Deployment]]
     * [[Configuration database|ConfigurationDatabase]]
@@ -102,12 +93,22 @@ Support to developers and users will be offered in the [wiki pages](https://gith
     * [[Self monitoring]]
     * [[Web server sender]]
     * [[Commands]]
-* Administration and deployment wiki pages
-    * [[Kafka configuration]]
-* [&brvbar;AS configuration (CDB+TFs) howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
-* [[Transfer function in python]]
-* [FAQ - troubleshooting](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/FAQ---Frequently-asked-questions-and-troubleshooting)
-* [[Hardware requirements]]
+    * [&brvbar;AS configuration (CDB+TFs) howto](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Transfer-functions-how-to)
+    * [[Transfer function in python]]
+    * [FAQ - troubleshooting](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/FAQ---Frequently-asked-questions-and-troubleshooting)
+    * [[Hardware requirements]]
+
+## Developer notes
+
+To install and run the &brvbar;AS, (versions before and including 11.2) read the [[installation howto|Build-and-run]] wiki. 
+From release 12 onward, the &brvbar;AS runs with new versions of the tools. 
+The porting effort as well as the guide for installing and running &brvbar;AS with the new operating system can be found [here](https://github.com/IntegratedAlarmSystem-Group/ias/wiki/Release-12).
+
+Support to developers and users will be offered in the [wiki pages](https://github.com/IntegratedAlarmSystem-Group/ias/wiki):
+### API documentation
+  * [javadoc](https://integratedalarmsystem-group.github.io/apidocs/java/index.html) 
+  * [scaladoc](https://integratedalarmsystem-group.github.io/apidocs/scala/index.html) 
+  * [pydoc](https://integratedalarmsystem-group.github.io/apidocs/python) 
 
 ------
 ## Project development and progress
