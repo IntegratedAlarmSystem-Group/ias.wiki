@@ -10,7 +10,7 @@ IAS is built on Fedora core 40, 64bit, at the time of writing.
 
 The following tools must be installed on the linux box:
 * java jdk 21 (at the present we adopt [OpenJDk](http://openjdk.java.net/))
-* python 3.x
+* python 3.11
 * [apache kafka](https://kafka.apache.org/)
 * [jep](https://github.com/ninia/jep/wiki/How-Jep-Works) if you want to write transfer functions in the python programming language
 * [confluent kafka python](https://github.com/confluentinc/confluent-kafka-python) to use IAS kafka clients for python
