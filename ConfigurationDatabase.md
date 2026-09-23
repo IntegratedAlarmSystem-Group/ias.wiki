@@ -1,12 +1,310 @@
-# Motivation 
+The CDB stores the full system topology and parameters for the Integrated Alarm System. It is a file-based database under a `CDB/` directory that supports **JSON** (`.json`) and **YAML** (`.yaml`) interchangeably — the format is auto-detected per file, and mixing formats within the same tree is allowed. An RDB (Hibernate/Oracle/PostgreSQL) backend also exists as a fallback, activated when no `-jCdb` flag is given.
 
-The configuration database stores configuration properties of the various items of the &brvbar;AS.
-IAS ships three implementations of the CDB:
-- relational database
-- JSON files
-- YAML files
+**CLI access:** `-jCdb <path>` or `-j <path>` to use JSON/YAML; `-cdbClass <class>` for a custom Java `CdbReader` implementation.
 
-## RDB
+Enum `CdbFolders` in `Cdb/src/main/java/org/eso/ias/cdb/structuredtext/CdbFolders.java` defines the nine recognized subdirectories.
+
+# CDB on files
+
+## CDB Readers (`CdbReaderFactory`)
+
+Three backends, selected by CLI parameters:
+
+| Priority | Flag | Backend |
+|---|---|---|
+| 1 | `-cdbClass <class>` | Custom Java `CdbReader` (dynamic instantiation) |
+| 2 | `-jCdb <path>` or `-j <path>` | JSON/YAML structured-text reader |
+| 3 | (none) | RDB (Hibernate) — default fallback - deprecated |
+
+## Directory Layout
+
+```
+CDB/
+  ias.json                       — global IAS configuration
+  SUPERVISOR/<SupID>.json        — supervisor instances
+  DASU/<DasuID>.json             — distributed alarm supernodes
+  ASCE/<AsceID>.json             — computing elements
+  IASIO/iasios.json              — I/O point registry
+  TF/tfs.json                    — transfer function classes
+  TEMPLATE/templates.json        — instance templates
+  PLUGIN/<PluginID>.json         — external monitor plugins
+  CLIENT/<ClientId>.conf         — client-specific configuration
+```
+
+File names encode the entity ID (e.g., `DasuTemperature.json` → ID = `DasuTemperature`). Consolidated files (`ias.json`, `tfs.json`, `templates.json`, `iasios.json`) contain arrays or a single object.
+
+---
+
+## 1. ROOT — `CDB/ias.json`
+
+**Single object.** Global system-wide settings. No cross-references.
+
+| Field | Type | Description |
+|---|---|---|
+| `logLevel` | String | System-wide log level (`"INFO"`, `"DEBUG"`, `"ERROR"`) |
+| `refreshRate` | String | Global refresh interval in seconds |
+| `validityThreshold` | String | Seconds before a data point is considered stale |
+| `hbFrequency` | String | Heartbeat frequency in seconds |
+| `bsdbUrl` | String | Kafka/BSDB backend URL, e.g. `"localhost:9092"` |
+| `smtp` | String | Email credentials: `"user:password@smtp.server"` (optional) |
+| `props` | Array | Arbitrary `{name, value}` property pairs |
+
+**Example:**
+```json
+{
+  "logLevel": "INFO",
+  "refreshRate": "5",
+  "validityThreshold": "11",
+  "hbFrequency": "10",
+  "bsdbUrl": "127.0.0.1:9092",
+  "smtp": "acaproni:pswd@smtp.test.org",
+  "props": [
+    { "name": "PropName1", "value": "PropValue1" }
+  ]
+}
+```
+
+---
+
+## 2. SUPERVISOR — `CDB/SUPERVISOR/<SupID>.json`
+
+**One file per supervisor.** Defines which DASUs to deploy on a given host.
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | String | Unique supervisor ID |
+| `hostName` | String | Hostname where the supervisor runs |
+| `logLevel` | String | Per-supervisor log level |
+| `dasusToDeploy` | Array | DASU deployment entries |
+
+Each `dasusToDeploy` entry:
+
+| Field | Type | Description |
+|---|---|---|
+| `dasuId` | String | Reference to a DASU in `CDB/DASU/` |
+| `templateId` | String \| null | Reference to a Template, or `null` |
+| `instance` | String \| null | Instance number within the template range |
+
+**Example:**
+```json
+{
+  "id": "SupervisorWithTemplates",
+  "hostName": "almaias.eso.org",
+  "logLevel": "INFO",
+  "dasusToDeploy": [
+    { "dasuId": "DasuTemplateID1", "templateId": "temp-ID1", "instance": "3" },
+    { "dasuId": "Dasu1", "templateId": null, "instance": null }
+  ]
+}
+```
+
+**Cross-references:** `dasuId` → `DASU`, `templateId` → `TEMPLATE`
+
+---
+
+## 3. DASU — `CDB/DASU/<DasuID>.json`
+
+**One file per DASU.** A Distributed Alarm Supernode aggregates outputs from child ASCEs into a single alarm output.
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | String | Unique DASU ID |
+| `asceIDs` | Array<String> | ASCE IDs belonging to this DASU |
+| `outputId` | String | IASIO ID for the aggregated alarm output |
+| `logLevel` | String (optional) | Per-DASU log level |
+| `templateId` | String (optional) | Reference to a Template for instantiation |
+
+**Example:**
+```json
+{
+  "id": "DasuTemperature",
+  "asceIDs": ["AsceTemperature"],
+  "outputId": "TemperatureAlarm",
+  "logLevel": "ERROR"
+}
+```
+
+**Cross-references:** `asceIDs[]` → `ASCE`, `outputId` → `IASIO`, `templateId` → `TEMPLATE`
+
+---
+
+## 4. ASCE — `CDB/ASCE/<AsceID>.json`
+
+**One file per ASCE.** The fundamental alarm processing unit: reads input IASIOs, applies a Transfer Function, writes an output IASIO.
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | String | Unique ASCE ID |
+| `dasuID` | String | Parent DASU this ASCE belongs to |
+| `outputID` | String | IASIO ID written by this ASCE |
+| `transferFunctionID` | String | FQCN of the TF class |
+| `inputIDs` | Array<String> | IASIO IDs read as inputs |
+| `props` | Array | TF config: `{name, value}` pairs (e.g. `"org.eso.ias.tf.minmaxthreshold.highOn": "30"`) |
+| `templatedInputs` | Array (optional) | Dynamic inputs: `{iasioId, templateId, instanceNum}` |
+| `templateId` | String (optional) | Reference to a Template for instantiation |
+
+**Example:**
+```json
+{
+  "id": "AsceTemperature",
+  "dasuID": "DasuTemperature",
+  "outputID": "TemperatureAlarm",
+  "transferFunctionID": "org.eso.ias.asce.transfer.impls.MinMaxThresholdTF",
+  "inputIDs": ["Temperature"],
+  "props": [
+    { "name": "org.eso.ias.tf.minmaxthreshold.highOn",  "value": "30" },
+    { "name": "org.eso.ias.tf.minmaxthreshold.highOff", "value": "15" },
+    { "name": "org.eso.ias.tf.minmaxthreshold.lowOn",   "value": "-20" },
+    { "name": "org.eso.ias.tf.minmaxthreshold.lowOff",  "value": "-10" }
+  ]
+}
+```
+
+**Cross-references:** `dasuID` → `DASU`, `outputID` → `IASIO`, `inputIDs[]` → `IASIO`, `transferFunctionID` → `TF`, `templatedInputs` → `IASIO` + `TEMPLATE`
+
+---
+
+## 5. IASIO — `CDB/IASIO/iasios.json`
+
+**Consolidated file (array).** Registry of all I/O data points — sensor readings, computed values, and alarm outputs.
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | String | Unique I/O point ID (e.g. `"Temperature"`, `"/test/alarm8"`) |
+| `iasType` | String | Data type: `ALARM`, `BOOLEAN`, `DOUBLE`, `LONG`, `INT`, `SHORT`, `BYTE` |
+| `shortDesc` | String (optional) | Human-readable description |
+| `docUrl` | String (optional) | Documentation URL |
+| `canShelve` | Boolean/String (optional) | Whether alarms can be shelved |
+| `sound` | String (optional) | Alarm sound: `"NONE"`, `"TYPE2"`, etc. |
+| `emails` | String (optional) | Email addresses for notifications |
+| `templateId` | String (optional) | Reference to a Template |
+
+**Example:**
+```yaml
+---
+- id: "OUTID-DASU1"
+  shortDesc: "Output ID for DASU1"
+  iasType: "ALARM"
+  docUrl: "http://wiki.alma.cl/temp"
+- id: "Temperature"
+  shortDesc: "Temperature input"
+  iasType: "DOUBLE"
+- id: "SoundInput"
+  iasType: "ALARM"
+  sound: "TYPE2"
+  canShelve: "true"
+  emails: "alerts@example.org"
+```
+
+**Referenced by:** `DASU.outputId`, `ASCE.outputID`, `ASCE.inputIDs[]`, `PLUGIN.values[].id`
+
+---
+
+## 6. TF — `CDB/TF/tfs.json`
+
+**Consolidated file (array).** Registry of transfer function classes available to ASCEs.
+
+| Field | Type | Description |
+|---|---|---|
+| `className` | String | FQCN of the TF implementation class |
+| `implLang` | String | `"SCALA"` or `"JAVA"` — routes to the correct classloader |
+
+**Example:**
+```json
+[
+  { "className": "org.eso.ias.asce.transfer.impls.MinMaxThresholdTF", "implLang": "SCALA" },
+  { "className": "org.eso.ias.transfer.MinMaxBool", "implLang": "JAVA" }
+]
+```
+
+**Referenced by:** `ASCE.transferFunctionID`
+
+---
+
+## 7. TEMPLATE — `CDB/TEMPLATE/templates.json`
+
+**Consolidated file (array).** Enables bulk instantiation of DASUs/ASCEs/IASIOs by cloning IDs across a numeric range.
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | String | Unique template ID |
+| `min` | String | Minimum instance number (inclusive) |
+| `max` | String | Maximum instance number (inclusive) |
+
+When a SUPERVISOR deploys a DASU with a `templateId` + `instance`, the Supervisor generates concrete IDs suffixed with `[!#n!]` for each instance in the `[min, max]` range.
+
+**Example:**
+```json
+[
+  { "id": "temp-ID1", "min": "1", "max": "5" },
+  { "id": "temp-ID2", "min": "0", "max": "10" }
+]
+```
+
+**Referenced by:** `SUPERVISOR.dasusToDeploy[].templateId`, `DASU.templateId`, `ASCE.templateId`, `ASCE.templatedInputs[].templateId`, `IASIO[].templateId`
+
+---
+
+## 8. PLUGIN — `CDB/PLUGIN/<PluginID>.json`
+
+**One file per plugin.** Defines an external data source that polls or receives instrument data and publishes it to the IAS message bus.
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | String | Unique plugin ID |
+| `monitoredSystemId` | String | Monitored system identifier (e.g. `"ACS"`, `"LCU"`) |
+| `props` | Array | `{name, value}` plugin-specific configuration |
+| `values` | Array | I/O values produced by this plugin |
+
+Each `values` entry:
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | String | IASIO ID produced by this value |
+| `refreshTime` | String | Polling/refresh interval in milliseconds |
+| `filter` | String | Filter applied (e.g. `"Average"`) |
+| `filterOptions` | String (optional) | Filter parameters (e.g. `"1, 150, 5"`) |
+
+**Example:**
+```yaml
+---
+id: "PluginIDForTesting"
+monitoredSystemId: "ACS"
+props:
+  - name: "a-key"
+    value: "itsValue"
+values:
+  - id: "AlarmID"
+    refreshTime: "500"
+    filter: "TheFilter"
+    filterOptions: "Options"
+```
+
+**Cross-references:** `values[].id` → `IASIO`
+
+---
+
+## 9. CLIENT — `CDB/CLIENT/<ClientId>.conf`
+
+**Extension point.** Reserved for client-specific configuration. Convention is `<ClientId>.conf`, but JSON/YAML files are also supported. Schema is not yet fully defined.
+
+---
+
+## Data Flow
+
+```
+PLUGIN  →  produces IASIO values
+  ↓
+ASCE    →  reads input IASIOs, applies TF, writes output IASIO
+  ↓
+DASU    →  aggregates ASCE outputs into a single alarm IASIO
+  ↓
+SUPERVISOR → orchestrates deployment of DASUs on a host
+```
+
+================
+
+# RDB (deprecated)
 
 Browsing the web for free of charge RDB, it seems that oracle and postgres are the best alternatives (MySQL passed under Oracle' wings but the community now complains that it is too slow fixing bugs and inefficient while postgres is gaining momentum).
 I am personally in favor of postgres but considering that we already use oracle in ALMA, the latter could be the best choice.
@@ -25,7 +323,7 @@ There will be 2 areas in the server:
 
 Internally, the CDB implementation uses hibernate whose properties are defined in `hibernate.cfg.xml`.
 
-### Installation of Oracle Xe 
+## Installation of Oracle Xe 
 You can skip this chapter if want to use the JSON implementation only.
 
 We follow the Oracle xe installation procedure described [here](http://www.davidghedini.com/pg/entry/install_oracle_11g_xe_on): 
@@ -50,13 +348,13 @@ create user iastest identified by test;
 grant CREATE SESSION, ALTER SESSION, CREATE DATABASE LINK, CREATE MATERIALIZED VIEW, CREATE PROCEDURE, CREATE PUBLIC SYNONYM, CREATE ROLE, CREATE SEQUENCE, CREATE SYNONYM, CREATE TABLE, CREATE TRIGGER, CREATE TYPE, CREATE VIEW, UNLIMITED TABLESPACE to iastest; 
 ```
 
-### Tables 
+## Tables 
 
 The tables are created by the [CreateTables.sql](https://github.com/IntegratedAlarmSystem-Group/ias/blob/develop/Cdb/src/resources/org/eso/ias/rdb/sql/CreateTables.sql) script.
 
 [[https://github.com/IntegratedAlarmSystem-Group/ias/wiki/img/RCDB.png|alt=Schema of the RDB CDB]]
 
-### IAS 
+## IAS 
 
 This table contains global IAS properties
 * id PK, string): the identifier of the IAS
@@ -68,7 +366,7 @@ This table contains global IAS properties
 The log level will be used by all other components unless overridden locally i.e. a DASU logs at the minimum log level between the log level defined in the IAS and those defined in the DASU.
 The log level defaults is set in the logback config file.
 
-#### TEMPLATE_DEF
+## TEMPLATE_DEF
 
 The definition of a template that states the min and max number of the instances:
 * template_id (PK, String): the identifier of the template
@@ -77,14 +375,14 @@ The definition of a template that states the min and max number of the instances
 
 For a given template, the possible concrete instances belogn to [min, max]. See the replication chapter for further details.
 
-#### SUPERVISOR 
+## SUPERVISOR 
 
 The supervisor is needed if we want to allow to run more than one DASU in a single JVM. In principle if we are happy with only one DASU running as a single process we could simplify the deployment. 
 * supervisor_id: (PK, String) unique identifier 
 * hostName: the Host to run the JVM process
 * logLevel (String): the log level
 
-#### DASUS_TO_DEPLOY
+## DASUS_TO_DEPLOY
 
 The DASUS to deploy in a supervisor
 * id (PK, integer): the identifier
@@ -95,7 +393,7 @@ The DASUS to deploy in a supervisor
 
 The instance must be not null when the template_id is not null. The instance must also belong to the [min,max] interval defined in the template.
 
-#### DASU 
+## DASU 
 
 The following fields needs to be stored for each DASU 
 * dasu_id: (PK, String) the unique identifier of the DASU
@@ -103,11 +401,11 @@ The following fields needs to be stored for each DASU
 * output_id: (FK, String) the ID of the IASIO produced buy the DASU (note that it matches with the output produced by one ASCE running in the DASU)
 * template_id (FK, string, optional): the ID of the template, if any
 
-#### TRANSFER_FUNC
+## TRANSFER_FUNC
 * className_id (PK, String): the name of the class
 * implLang: the implementation language of the class to run (can be either scala or java)
 
-#### ASCE 
+## ASCE 
 
 The following fields need to be stored for each ASCE 
 * asce_id: (PK, String) the unique identifier of the ASCE
@@ -116,14 +414,14 @@ The following fields need to be stored for each ASCE
 * transf_fun_id: (FK, String) the identifier of the transfer function
 * template_id (FK, string, optional): the ID of the template, if any
 
-#### PROPERTY
+## PROPERTY
 
 The user defined properties in the form name,value to pass java properties around different IAS tools.
 * id: (PK, String)
 * Name: (string) The name of the property
 * Value: (string) the value of the property. The type of this values must be translated by the ASCE when it reads the property. 
 
-#### IASIO
+## IASIO
 * io_id: (PK, String) the unique ID of the IASIO
 * shortdesc: (String) human readable description of the monitor point
 * iasType: (FK) one of the types recognized by the IAS core
@@ -131,11 +429,11 @@ The user defined properties in the form name,value to pass java properties aroun
 * canShelve (boolean, number(1)): `true` (default) if the alarm can be shelved
 * template_id (FK, optional): the ID of the template, if any
 
-#### CLIENT_CONFIG
+## CLIENT_CONFIG
 * client_id: the identifier of the client
 * config (CLOB): the configuration of the client represented as a string whose format can be selected by each client
 
-### Replication by templates
+# Replication by templates
 
 Very often there is the need to monitor different instances of the same equipment. For example in ALMA there are identical antennas or identical weather stations. 
 They are indistinguishable one another and must be monitored in the very same way to generate the very same set of alarms.
@@ -163,7 +461,7 @@ At the time of writing the pattern is to transform the identifier `name` of a in
 
 More information about templates can be found in [Issue #80](https://github.com/IntegratedAlarmSystem-Group/ias/issues/80) and [Issue #124](https://github.com/IntegratedAlarmSystem-Group/ias/issues/124).
 
-### Transfer function for templates
+## Transfer function for templates
 
 The transfer function gets a map of inputs and outputs that depends on the number of instance i.e. known only at run-time.
 The typical usage to get a input is to access the map passing the identifier of the IASValue in input.
@@ -174,22 +472,6 @@ The code of the TF does not need to know if a IASValue is templated or not becau
 We _strongly_ recommend to get the inputs by calling `getValue(...)` instead of accessing the map directly.
 
 However, there could be cases where this is not needed like the `MinMaxThreshold` that expects to receive only one input and does not really care if it is generated out of a template or not. Tis rule generally applies to generic, reusable transfer functions.
-
-## CDB on JSON or YAML files 
-
-This chapter describes the implementation over JSON and YAML files being the latter available since vv12.0.
-We describe the JSON implementation only as the YAML implementation consists of a one-to-one conversion of JSON files into YAML and many examples are available in the CDB shipped by the test folders of the source of &brvbar;AS.
-
-JSON/YAML files resemble the structure of the tables we described upon and subject to change if we modify the tables.
-At a first glance:
-* `CDB/ias.json`: array of properties for the ias in the form &lt;name,value>*
-* `CDB/Supervisor/SupervisorID.json`: an entry for the supervisor having as ID the name of the file (this implicitly avoid duplication as the files system does not allow 2 files with the same name in the folder). It contains at least the name of the host to deploy the supervisor
-* `CDB/DASU/DasuId.json`: Each entry contains at least the name of the supervisor that runs the DASU
-* `CDB/ASCE/AsceId.json`: one entry for each ASCE with the name of the files equal top the ID of the ASCE. It contains at least the ID of the DASU that runs the ASCE, the name of the TF class, the IDs of the IASIOs in input and the output. It might also contain a array of properties in the form &lt;name, value&gt;*
-* `CDB/TF/fts.json`: the definition of the transfer function
-* `CDB/IASIO/IASIO.json`: a single file with all IASIOs: an array of &lt;ID, type, refreshRate>*
-* `CDB/TEMPLATE/templates.json`: the definition of the templates for replication
-* `CDB/CLIENT/ClientId.conf`: each entry contains the configuration of the a client whose ID is the name of the file plus the extension; the format of the configuration is undefined (i.e. not JSON) to leave each client free to select the best solution
 
 # Using python with the CDB (oracle implementation)
 
